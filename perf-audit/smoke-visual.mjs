@@ -8,6 +8,8 @@ import { join } from 'node:path';
 import { chromium } from '@playwright/test';
 
 const [baseUrl, outDir] = process.argv.slice(2);
+// Long enough for the slowest entrance animation to finish when motion is on.
+const SETTLE_MS = process.env.SMOKE_MOTION === 'full' ? 3000 : 1500;
 mkdirSync(outDir, { recursive: true });
 
 const pages = [
@@ -27,7 +29,8 @@ for (const viewport of [
   for (const { name, path } of pages) {
     const context = await browser.newContext({
       viewport: { width: viewport.width, height: viewport.height },
-      reducedMotion: 'reduce',
+      // SMOKE_MOTION=full exercises the real animations instead of the reduced-motion path.
+      reducedMotion: process.env.SMOKE_MOTION === 'full' ? 'no-preference' : 'reduce',
     });
     // Third-party captcha renders a nondeterministic iframe — keep it out of the comparison.
     await context.route(/challenges\.cloudflare\.com/, (route) => route.abort());
@@ -43,7 +46,7 @@ for (const viewport of [
       }
     });
     await page.goto(`${baseUrl}${path}`, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(SETTLE_MS);
     await page.screenshot({ path: join(outDir, `${viewport.label}-${name}.png`), fullPage: true });
 
     if (name === 'create-account') {
@@ -59,6 +62,20 @@ for (const viewport of [
       } else {
         errors.push('date picker trigger not found');
       }
+    }
+    if (name === 'login') {
+      // Client-side navigation between auth screens runs the page
+      // transition (AnimatePresence) — check it settles on the new page.
+      await page
+        .getByRole('link', { name: /criar conta/i })
+        .first()
+        .click();
+      await page.waitForURL('**/create-account');
+      await page.waitForTimeout(SETTLE_MS);
+      await page.screenshot({
+        path: join(outDir, `${viewport.label}-login-to-create-account.png`),
+        fullPage: true,
+      });
     }
     report[`${viewport.label}-${name}`] = errors;
     await context.close();
