@@ -55,6 +55,13 @@ import { getCurrentUserServer, getNavigationFlagsServer } from '@/lib/api/server
  * this logic on the client.
  */
 export default async function AuthenticatedLayout({ children }: { children: ReactNode }) {
+  // Started before `/me` is awaited, not after: the flags endpoint is
+  // public and doesn't depend on who the user is, so waiting for `/me`
+  // first only stacked a second backend round trip onto every `/app`
+  // navigation. It never rejects (falls back to
+  // `FALLBACK_NAVIGATION_FLAGS`), so the redirect/error branches below
+  // can return early without leaving an unhandled rejection behind.
+  const navigationFlagsPromise = getNavigationFlagsServer();
   const result = await getCurrentUserServer();
 
   if (result.status === 'unauthenticated') {
@@ -82,7 +89,7 @@ export default async function AuthenticatedLayout({ children }: { children: Reac
     );
   }
 
-  const navigationFlags = await getNavigationFlagsServer();
+  const navigationFlags = await navigationFlagsPromise;
 
   const requestedItem =
     requestedPath &&
