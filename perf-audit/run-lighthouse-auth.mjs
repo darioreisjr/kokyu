@@ -46,14 +46,49 @@ const page = await context.newPage();
 await page.goto(`${baseUrl}/login`, { waitUntil: 'domcontentloaded' });
 await page.getByLabel(/e-mail/i).fill(env.LH_EMAIL);
 await page.getByLabel(/senha/i).first().fill(env.LH_PASSWORD);
-const submit = page.getByRole('button', { name: /^entrar$/i });
-await submit.click();
+
+// The form doesn't wait for the captcha: submitting before Turnstile has
+// issued its token gets the sign-in rejected. Wait for the token first.
+const captchaReady =
+  process.env.LH_MANUAL_LOGIN === '1'
+    ? true
+    : await page
+        .waitForFunction(
+          () => {
+            const input = document.querySelector('input[name="cf-turnstile-response"]');
+            return Boolean(input && input.value);
+          },
+          undefined,
+          { timeout: 60_000 },
+        )
+        .then(() => true)
+        .catch(() => false);
+// LH_MANUAL_LOGIN=1: Turnstile shows its interactive challenge to automated
+// browsers, so a person clears it and clicks "Entrar" in the open window.
+const manualLogin = process.env.LH_MANUAL_LOGIN === '1';
+if (manualLogin) {
+  console.log(
+    'Waiting up to 5 min: tick the captcha and click "Entrar" in the Chrome window that opened.',
+  );
+} else {
+  if (!captchaReady) console.warn('Turnstile token not detected after 60s; submitting anyway.');
+  await page.getByRole('button', { name: /^entrar$/i }).click();
+}
 try {
-  await page.waitForURL((url) => url.pathname.startsWith('/app'), { timeout: 60_000 });
+  await page.waitForURL((url) => url.pathname.startsWith('/app'), {
+    timeout: manualLogin ? 300_000 : 60_000,
+  });
 } catch {
+  const shot = join(tmpdir(), 'lh-auth-login-failure.png');
+  await page.screenshot({ path: shot, fullPage: true });
+  const alertText = await page
+    .getByRole('alert')
+    .allInnerTexts()
+    .catch(() => []);
   console.error(
     `Login did not reach /app (still on ${new URL(page.url()).pathname}). ` +
-      'The captcha may have blocked the automated browser, or the credentials are wrong.',
+      `Captcha token: ${captchaReady ? 'yes' : 'no'}. ` +
+      `Alerts on the page: ${JSON.stringify(alertText)}. Screenshot: ${shot}`,
   );
   await browser.close();
   process.exit(1);

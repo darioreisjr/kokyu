@@ -220,13 +220,15 @@ ganho desta rodada nas rotas públicas é o CLS.
 
 ## 7. Produção
 
-Release `54d4c11` (PR #21), deploy de produção na Vercel em 2026-11-28. Smoke em produção: rotas públicas sem erros novos
+Release `54d4c11` (PR #21), servido em produção por **https://kokyu.darioreis.dev** desde 2026-11-28. Smoke no deploy do release: rotas públicas sem erros novos
 de console ou de página, container do Turnstile com 72,59 px e preferências salvas aplicadas antes do primeiro paint.
 
-### Lighthouse em produção (rotas públicas, mobile, mediana de 3 execuções)
+### Lighthouse: deploy anterior × deploy do release (rotas públicas, mobile, mediana de 3 execuções)
 
-"Antes" é o deploy de produção anterior ao release (`kokyu-m08qx85bc`, imutável na Vercel); "depois" é o deploy do
-release (`kokyu-9s2s2nizh`). As duas medições foram feitas na mesma sessão, da mesma máquina, pela internet.
+Comparação feita nas URLs de deploy da Vercel, não no domínio de produção: "antes" é o deploy que estava em produção
+antes do release (`kokyu-m08qx85bc.vercel.app`, imutável), "depois" é o deploy do release (`kokyu-9s2s2nizh.vercel.app`).
+Mesmo código e infraestrutura que o domínio real, mas outro hostname: é a única forma de medir o "antes" depois que o
+domínio passou a apontar para o release. As duas medições foram feitas na mesma sessão, da mesma máquina, pela internet.
 
 | Rota               | Nota    | LCP               | TBT            | CLS               | TTI               |
 | ------------------ | ------- | ----------------- | -------------- | ----------------- | ----------------- |
@@ -241,9 +243,23 @@ interativa (TTI) caiu em todas as rotas. O TBT varia bastante entre execuções 
 483–642 ms depois), então diferenças pequenas não são conclusivas. Dados em `lighthouse-prod-before.json` e
 `lighthouse-prod-after.json`.
 
+### Lighthouse no domínio de produção (`kokyu.darioreis.dev`, depois do release)
+
+| Rota               | Nota | LCP    | TBT    | CLS   | TTI    |
+| ------------------ | ---- | ------ | ------ | ----- | ------ |
+| `/login`           | 71   | 4,66 s | 420 ms | 0,005 | 4,66 s |
+| `/create-account`  | 71   | 4,89 s | 407 ms | 0,000 | 4,90 s |
+| `/forgot-password` | 75   | 4,51 s | 334 ms | 0,000 | 4,51 s |
+
+Mediana de 3 execuções; dados em `lighthouse-prod-domain.json`. Os valores batem com os do deploy do release na tabela
+anterior (LCP e CLS iguais; TBT dentro da variação entre execuções).
+
 ### Rotas `/app` em produção
 
-**Não medido.** Exige uma conta de teste. O script `perf-audit/run-lighthouse-auth.mjs` entra pelo formulário real
-(Chrome, para o Turnstile liberar) e roda o Lighthouse com a sessão; credenciais em `.env.lighthouse.local`
-(`LH_EMAIL`, `LH_PASSWORD`), ignorado pelo git. Comparação prevista: deploy anterior × deploy do release, nas rotas
-`/app`, `/app/habitos` e `/app/treinamento`.
+**Ainda não medido.** Exige login com uma conta de teste no domínio real: o Turnstile de produção mostra o desafio
+interativo para navegador automatizado, e os deploys `*.vercel.app` não servem para `/app` (o login e o backend só
+funcionam em `kokyu.darioreis.dev`). O script `perf-audit/run-lighthouse-auth.mjs` com `LH_MANUAL_LOGIN=1` abre o
+Chrome com o formulário preenchido, espera uma pessoa resolver o captcha e entrar, e depois mede sozinho; credenciais
+em `.env.lighthouse.local` (ignorado pelo git). Não existe mais um "antes" medível no domínio real (ele já aponta
+para o release); a comparação dessas rotas é a do bundle: First Load JS de `/app`, `/app/habitos` e `/app/treinamento`
+−31 % em relação ao baseline.
