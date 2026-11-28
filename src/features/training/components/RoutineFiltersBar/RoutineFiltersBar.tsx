@@ -1,6 +1,6 @@
 'use client';
 
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 import FormControl from '@mui/material/FormControl';
 import InputAdornment from '@mui/material/InputAdornment';
 import InputLabel from '@mui/material/InputLabel';
@@ -47,7 +47,7 @@ export function RoutineFiltersBar({
           input: {
             startAdornment: (
               <InputAdornment position="start">
-                <SearchRoundedIcon fontSize="small" />
+                <SearchOutlinedIcon fontSize="small" />
               </InputAdornment>
             ),
           },

@@ -136,10 +136,9 @@ export function MissionDetailPage({ missionId }: MissionDetailPageProps) {
               }}
             />
             <Typography
-              variant="h4"
+              variant="h2"
               component="h1"
               sx={{
-                fontWeight: 700,
                 textDecoration: mission.status === 'completed' ? 'line-through' : 'none',
               }}
             >

@@ -54,7 +54,7 @@ export function SessionCheckError() {
         textAlign: 'center',
       }}
     >
-      <Typography variant="displaySmall" component="h1">
+      <Typography variant="h2" component="h1">
         Não foi possível verificar sua sessão
       </Typography>
       <Alert severity="error" sx={{ maxWidth: 480 }}>

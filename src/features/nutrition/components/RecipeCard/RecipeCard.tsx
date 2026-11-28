@@ -1,7 +1,7 @@
 'use client';
 
-import RestaurantRoundedIcon from '@mui/icons-material/RestaurantRounded';
-import StarRoundedIcon from '@mui/icons-material/StarRounded';
+import RestaurantOutlinedIcon from '@mui/icons-material/RestaurantOutlined';
+import StarOutlinedIcon from '@mui/icons-material/StarOutlined';
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
@@ -44,7 +44,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
     >
       <Box
         sx={(theme) => ({
-          aspectRatio: '4 / 3',
+          aspectRatio: '16 / 9',
           backgroundColor: themePalette(theme).kokyu.background.subtle,
           display: 'flex',
           alignItems: 'center',
@@ -55,13 +55,13 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
         })}
       >
         {!recipe.imageUrl ? (
-          <RestaurantRoundedIcon
+          <RestaurantOutlinedIcon
             aria-hidden="true"
-            sx={(theme) => ({ fontSize: 40, color: themePalette(theme).kokyu.text.disabled })}
+            sx={(theme) => ({ fontSize: 24, color: themePalette(theme).kokyu.text.muted })}
           />
         ) : null}
       </Box>
-      <Stack spacing={0.75} sx={{ padding: 2 }}>
+      <Stack spacing={1} sx={{ padding: 4 }}>
         <Stack
           direction="row"
           spacing={1}
@@ -71,7 +71,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
             {recipe.name}
           </Typography>
           {recipe.favorite ? (
-            <StarRoundedIcon
+            <StarOutlinedIcon
               aria-label="Favorita"
               fontSize="small"
               sx={(theme) => ({ color: themePalette(theme).kokyu.feedback.warning, flexShrink: 0 })}
@@ -88,7 +88,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
         {recipe.tags.length > 0 ? (
           <Typography
             variant="labelSmall"
-            sx={(theme) => ({ color: themePalette(theme).kokyu.text.disabled })}
+            sx={(theme) => ({ color: themePalette(theme).kokyu.text.muted })}
           >
             {recipe.tags.join(' · ')}
           </Typography>

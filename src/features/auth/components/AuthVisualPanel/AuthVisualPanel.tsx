@@ -4,15 +4,9 @@ import Typography from '@mui/material/Typography';
 
 import { KokyuLogo } from '@/design-system/components';
 // This illustration is the one place allowed to reach past the semantic
-// layer: it exists specifically to *show* a Kokyu color family, not to
-// represent a reusable UI state. See docs/design-system.md.
-import {
-  fuji,
-  hinokami,
-  neutral,
-  tanjiro,
-  type ColorScale,
-} from '@/design-system/tokens/primitives/colors';
+// layer: it is Kokyu's brand panel (ink rings around the ember), not a
+// reusable UI state. See docs/design-system.md.
+import { hinokami, sumi, tanjiro, type ColorScale } from '@/design-system/tokens/primitives/colors';
 import { darkColorTokens } from '@/design-system/tokens/semantic/colors';
 
 import { RecoveryOrb } from '../RecoveryOrb/RecoveryOrb';
@@ -20,8 +14,9 @@ import { RecoveryOrb } from '../RecoveryOrb/RecoveryOrb';
 export type AuthVisualVariant = 'login' | 'createAccount' | 'forgotPassword';
 
 export interface AuthVisualPanelProps {
-  /** Selects the color family pairing — differentiates screens without a new layout. */
+  /** Selects the ember tone — differentiates screens without a new layout. */
   variant: AuthVisualVariant;
+  /** Kept for API compatibility; the wordmark already names the product, so it isn't rendered. */
   eyebrow: string;
   headline: string;
   body: string;
@@ -31,20 +26,51 @@ export interface AuthVisualPanelProps {
   reducedMotion?: boolean;
 }
 
-const VARIANT_FAMILIES: Record<AuthVisualVariant, { primary: ColorScale; secondary: ColorScale }> =
-  {
-    // Energy and progress — the login screen's established identity.
-    login: { primary: hinokami, secondary: fuji },
-    // Evolution and growth, a touch more positive — first breath of a new account.
-    createAccount: { primary: tanjiro, secondary: fuji },
-    // Same family as login — recovery stays on the sign-in side of the flow.
-    forgotPassword: { primary: hinokami, secondary: fuji },
-  };
+const EMBER: Record<AuthVisualVariant, ColorScale> = {
+  // The brand ember — sign-in and recovery stay on the same side of the flow.
+  login: hinokami,
+  // A first breath of a new account — evolution, a touch greener.
+  createAccount: tanjiro,
+  forgotPassword: hinokami,
+};
+
+/** Radii of the traced rings, outermost first — the logo's single circle, repeated as breath. */
+const RING_RADII = [232, 184, 140, 100, 64];
 
 /**
- * Desktop-only decorative half of the auth screens. Purely
- * presentational, server-rendered, no client state — built from
- * gradients and geometric shapes only, no character artwork.
+ * Ink rings around one ember, traced in hairlines of the sumi ramp. The
+ * outer ring keeps the logo's open gap — one breath, never quite closed.
+ */
+export function InkRings({ ember }: { ember: ColorScale }) {
+  return (
+    <Box
+      component="svg"
+      viewBox="0 0 520 520"
+      aria-hidden="true"
+      sx={{ display: 'block', width: '100%', height: '100%' }}
+    >
+      {RING_RADII.map((radius, index) => (
+        <circle
+          key={radius}
+          cx="260"
+          cy="260"
+          r={radius}
+          fill="none"
+          stroke={index === 0 ? sumi[600] : sumi[700]}
+          strokeWidth="1"
+          strokeDasharray={index === 0 ? `${radius * 5.4} ${radius * 0.88}` : undefined}
+          transform="rotate(-62 260 260)"
+        />
+      ))}
+      <circle cx="260" cy="260" r="28" fill={sumi[900]} stroke={sumi[600]} strokeWidth="1" />
+      <circle cx="260" cy="260" r="9" fill={ember[400]} />
+    </Box>
+  );
+}
+
+/**
+ * Desktop-only brand half of the auth screens. Purely presentational,
+ * server-rendered, no client state.
  *
  * Deliberately locked to the dark token set regardless of the active
  * color scheme: this is Kokyu's fixed brand panel, not themable UI —
@@ -53,13 +79,13 @@ const VARIANT_FAMILIES: Record<AuthVisualVariant, { primary: ColorScale; seconda
  */
 export function AuthVisualPanel({
   variant,
-  eyebrow,
   headline,
   body,
   flexBasis = '1 1 50%',
   reducedMotion,
 }: AuthVisualPanelProps) {
-  const { primary, secondary } = VARIANT_FAMILIES[variant];
+  const ember = EMBER[variant];
+  const rings = <InkRings ember={ember} />;
 
   return (
     <Box
@@ -74,76 +100,51 @@ export function AuthVisualPanel({
         overflow: 'hidden',
         width: '100%',
         minHeight: '100%',
-        padding: 8,
-        backgroundColor: darkColorTokens.background.default,
-        backgroundImage: `radial-gradient(circle at 15% 20%, ${primary[900]} 0%, transparent 45%),
-          radial-gradient(circle at 85% 80%, ${secondary[950]} 0%, transparent 50%)`,
+        padding: { md: 10, lg: 12 },
+        backgroundColor: sumi[1000],
+        color: darkColorTokens.text.primary,
+        borderInlineEnd: `1px solid ${darkColorTokens.border.subtle}`,
       }}
     >
-      {variant === 'forgotPassword' ? (
-        <RecoveryOrb color={primary} reducedMotion={reducedMotion} />
-      ) : (
-        <Box
-          sx={{
-            position: 'absolute',
-            top: '8%',
-            insetInlineEnd: '-10%',
-            width: 380,
-            height: 380,
-            borderRadius: '50%',
-            background: `radial-gradient(circle, color-mix(in srgb, ${primary[500]} 55%, transparent) 0%, transparent 70%)`,
-            filter: 'blur(2px)',
-            animation: 'kokyu-breathe 7s ease-in-out infinite',
-          }}
-        />
-      )}
       <Box
         sx={{
           position: 'absolute',
-          bottom: '5%',
-          insetInlineStart: '-8%',
-          width: 320,
-          height: 320,
-          borderRadius: '50%',
-          background: `radial-gradient(circle, color-mix(in srgb, ${secondary[500]} 50%, transparent) 0%, transparent 70%)`,
-          animation: 'kokyu-breathe-slow 9s ease-in-out infinite',
-        }}
-      />
-      <Box
-        component="svg"
-        viewBox="0 0 200 200"
-        aria-hidden="true"
-        sx={{
-          position: 'absolute',
-          insetInlineEnd: '6%',
-          bottom: '10%',
-          width: 220,
-          height: 220,
-          opacity: 0.18,
+          top: '50%',
+          insetInlineEnd: '-14%',
+          width: 'min(72%, 560px)',
+          aspectRatio: '1',
+          transform: 'translateY(-58%)',
         }}
       >
-        <circle cx="100" cy="100" r="90" fill="none" stroke={primary[300]} strokeWidth="1" />
-        <circle cx="100" cy="100" r="65" fill="none" stroke={primary[300]} strokeWidth="1" />
-        <circle cx="100" cy="100" r="40" fill="none" stroke={primary[300]} strokeWidth="1" />
+        {variant === 'forgotPassword' ? (
+          <RecoveryOrb color={ember} reducedMotion={reducedMotion}>
+            {rings}
+          </RecoveryOrb>
+        ) : (
+          rings
+        )}
       </Box>
 
-      <KokyuLogo size="lg" />
+      <KokyuLogo size="md" />
 
-      <Stack spacing={2} sx={{ position: 'relative', maxWidth: 440 }}>
+      <Stack spacing={3} sx={{ position: 'relative', maxWidth: 420 }}>
         <Typography
-          variant="labelMedium"
+          component="p"
           sx={{
-            color: primary[300],
-            textTransform: 'uppercase',
-            letterSpacing: '0.16em',
+            fontFamily: 'var(--font-kokyu-display)',
+            fontWeight: 500,
+            fontSize: { md: '2.25rem', lg: '2.75rem' },
+            lineHeight: 1.08,
+            letterSpacing: '-0.02em',
+            color: darkColorTokens.text.primary,
           }}
         >
-          {eyebrow}
-        </Typography>
-        <Typography variant="displaySmall" component="p" sx={{ color: neutral[0] }}>
           {headline}
         </Typography>
-        <Typography variant="body1" sx={{ color: darkColorTokens.text.secondary }}>
+        <Typography
+          variant="body1"
+          sx={{ color: darkColorTokens.text.secondary, maxWidth: '36ch' }}
+        >
           {body}
         </Typography>
       </Stack>

@@ -2,7 +2,9 @@
 
 import Box from '@mui/material/Box';
 import { useEffect, useState } from 'react';
+import { KokyuEmber } from '@/design-system/components';
 import { themePalette } from '@/design-system/theme/useThemePalette';
+import { hinokami } from '@/design-system/tokens/primitives/colors';
 import { scheduleTokens } from '@/design-system/tokens/component/schedule';
 import { minutesToTime } from '@/shared/scheduling/utils/timeHelpers';
 
@@ -46,47 +48,38 @@ export function NowIndicator({
         display: 'flex',
         alignItems: 'center',
         pointerEvents: 'none',
-        transition: 'top 0.3s ease-in-out',
+        transition: 'top 360ms cubic-bezier(0.22, 1, 0.36, 1)',
       }}
     >
-      {/* Time Pill Badge */}
+      {/* Time label — mono, quiet; the ember carries the color. */}
       <Box
         sx={(theme) => ({
-          backgroundColor: themePalette(theme).kokyu.action.primary,
-          color: themePalette(theme).kokyu.action.primaryContrast,
-          borderRadius: '4px',
-          px: 0.75,
-          py: 0.25,
-          fontSize: '0.65rem',
-          fontWeight: 700,
-          letterSpacing: 0.5,
-          boxShadow: theme.shadows[1],
+          fontFamily: 'var(--font-kokyu-mono)',
+          fontVariantNumeric: 'tabular-nums',
+          fontSize: '0.6875rem',
+          lineHeight: 1,
+          paddingInline: 0.5,
+          paddingBlock: 0.5,
+          borderRadius: 1,
+          color: themePalette(theme).kokyu.text.primary,
+          backgroundColor: themePalette(theme).kokyu.background.default,
           zIndex: 2,
         })}
       >
         {timeText}
       </Box>
 
-      {/* Pulse Dot */}
-      <Box
-        sx={(theme) => ({
-          width: 8,
-          height: 8,
-          borderRadius: '50%',
-          backgroundColor: themePalette(theme).kokyu.action.primary,
-          ml: 0.5,
-          boxShadow: `0 0 0 3px ${themePalette(theme).kokyu.action.primary}40`,
-        })}
-      />
+      {/* The ember — Kokyu's signature, marking "now". */}
+      <KokyuEmber size={8} />
 
-      {/* Indicator Line */}
+      {/* Indicator line */}
       <Box
-        sx={(theme) => ({
+        sx={{
           flex: 1,
-          height: '2px',
-          backgroundColor: themePalette(theme).kokyu.action.primary,
-          opacity: 0.9,
-        })}
+          height: '1px',
+          backgroundColor: hinokami[400],
+          opacity: 0.6,
+        }}
       />
     </Box>
   );

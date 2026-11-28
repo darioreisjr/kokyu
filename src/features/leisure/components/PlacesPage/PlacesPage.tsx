@@ -1,6 +1,6 @@
 'use client';
 
-import PlaceRoundedIcon from '@mui/icons-material/PlaceRounded';
+import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
@@ -113,7 +113,7 @@ export function PlacesPage() {
         sx={{ justifyContent: 'space-between', alignItems: { sm: 'flex-end' } }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="displaySmall" component="h1">
+          <Typography variant="h2" component="h1">
             Lugares & Passeios
           </Typography>
           <Typography
@@ -175,7 +175,7 @@ export function PlacesPage() {
 
       {status === 'ready' && places.length === 0 ? (
         <EmptyState
-          icon={PlaceRoundedIcon}
+          icon={PlaceOutlinedIcon}
           title="Salve lugares que você quer conhecer."
           action={
             <KokyuButton variant="contained" onClick={() => setAddOpen(true)}>

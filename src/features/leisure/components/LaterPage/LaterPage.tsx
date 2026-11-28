@@ -1,10 +1,10 @@
 'use client';
 
 import ArchiveOutlinedIcon from '@mui/icons-material/ArchiveOutlined';
-import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
-import InboxRoundedIcon from '@mui/icons-material/InboxRounded';
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
+import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
+import PlayArrowOutlinedIcon from '@mui/icons-material/PlayArrowOutlined';
 import Alert from '@mui/material/Alert';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
@@ -110,7 +110,7 @@ function LaterItemRow({
                 onStart();
               }}
             >
-              <PlayArrowRoundedIcon fontSize="small" sx={{ marginRight: 1 }} /> Iniciar
+              <PlayArrowOutlinedIcon fontSize="small" sx={{ marginRight: 1 }} /> Iniciar
             </MenuItem>
             <MenuItem
               onClick={() => {
@@ -126,7 +126,7 @@ function LaterItemRow({
                 onRemove();
               }}
             >
-              <DeleteOutlineRoundedIcon fontSize="small" sx={{ marginRight: 1 }} /> Excluir
+              <DeleteOutlineOutlinedIcon fontSize="small" sx={{ marginRight: 1 }} /> Excluir
             </MenuItem>
           </Menu>
         </Stack>
@@ -262,7 +262,7 @@ export function LaterPage() {
         sx={{ justifyContent: 'space-between', alignItems: { sm: 'flex-end' } }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="displaySmall" component="h1">
+          <Typography variant="h2" component="h1">
             Para depois
           </Typography>
           <Typography
@@ -294,7 +294,7 @@ export function LaterPage() {
 
       {status === 'ready' && laterItems.length === 0 ? (
         <EmptyState
-          icon={InboxRoundedIcon}
+          icon={InboxOutlinedIcon}
           title="Sua lista está vazia."
           action={
             <KokyuButton variant="contained" onClick={() => setQuickCaptureOpen(true)}>

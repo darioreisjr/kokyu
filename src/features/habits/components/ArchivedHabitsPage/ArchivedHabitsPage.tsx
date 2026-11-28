@@ -8,8 +8,8 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import ArchiveRoundedIcon from '@mui/icons-material/ArchiveRounded';
-import UnarchiveRoundedIcon from '@mui/icons-material/UnarchiveRounded';
+import ArchiveOutlinedIcon from '@mui/icons-material/ArchiveOutlined';
+import UnarchiveOutlinedIcon from '@mui/icons-material/UnarchiveOutlined';
 
 import { EmptyState } from '@/design-system/components';
 import { themePalette } from '@/design-system/theme/useThemePalette';
@@ -34,8 +34,8 @@ export function ArchivedHabitsPage() {
     <Container maxWidth="lg" sx={{ py: 3 }}>
       <Stack spacing={3}>
         <Stack spacing={0.5}>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
-            Hábitos Arquivados
+          <Typography variant="h2" component="h1">
+            Hábitos arquivados
           </Typography>
           <Typography variant="body1" color="text.secondary">
             Hábitos que você concluiu ou decidiu pausar por tempo indeterminado. O histórico é
@@ -49,7 +49,7 @@ export function ArchivedHabitsPage() {
           </Stack>
         ) : archivedHabits.length === 0 ? (
           <EmptyState
-            icon={ArchiveRoundedIcon}
+            icon={ArchiveOutlinedIcon}
             title="Nenhum hábito arquivado"
             description="Quando você não quiser mais acompanhar um hábito no dia a dia, poderá arquivá-lo com segurança."
           />
@@ -76,7 +76,7 @@ export function ArchivedHabitsPage() {
                     <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
                       <HabitAreaIcon area={habit.area} size="medium" />
                       <Stack spacing={0.5}>
-                        <Typography variant="h5" sx={{ fontWeight: 600 }}>
+                        <Typography variant="h5" sx={{ fontWeight: 500 }}>
                           {habit.name}
                         </Typography>
                         <Typography variant="caption" color="text.secondary">
@@ -87,7 +87,7 @@ export function ArchivedHabitsPage() {
 
                     <Button
                       variant="outlined"
-                      startIcon={<UnarchiveRoundedIcon />}
+                      startIcon={<UnarchiveOutlinedIcon />}
                       onClick={() => handleUnarchive(habit.id)}
                     >
                       Desarquivar

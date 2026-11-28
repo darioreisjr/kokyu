@@ -1,18 +1,26 @@
 /** Kokyu Design System — motion tokens. */
 export const duration = {
   instant: '0ms',
-  fast: '120ms',
+  fast: '150ms',
   normal: '200ms',
-  slow: '320ms',
+  slow: '360ms',
   /** Whole-screen transitions (e.g. login ↔ create account) — longer than any single-element feedback duration. */
   slower: '480ms',
 } as const;
 
+/**
+ * One curve for everything that responds or arrives — a quick start
+ * that settles softly. `exit` is the only exception (things leaving
+ * accelerate away). `enter`/`emphasized` stay as aliases so existing
+ * call sites keep compiling while reading the same curve.
+ */
+const KOKYU_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
 export const easing = {
-  standard: 'cubic-bezier(0.4, 0, 0.2, 1)',
-  enter: 'cubic-bezier(0, 0, 0.2, 1)',
+  standard: KOKYU_EASE,
+  enter: KOKYU_EASE,
   exit: 'cubic-bezier(0.4, 0, 1, 1)',
-  emphasized: 'cubic-bezier(0.2, 0, 0, 1)',
+  emphasized: KOKYU_EASE,
 } as const;
 
 export type DurationToken = keyof typeof duration;
@@ -27,9 +35,9 @@ export type EasingToken = keyof typeof easing;
  * mechanical when looped continuously (breathing, drifting particles).
  */
 export const motionEasing = {
-  standard: [0.4, 0, 0.2, 1],
+  standard: [0.22, 1, 0.36, 1],
   /** Mirrors `easing.enter` — content arriving on screen. */
-  enter: [0, 0, 0.2, 1],
+  enter: [0.22, 1, 0.36, 1],
   /** Mirrors `easing.exit` — content leaving the screen. */
   exit: [0.4, 0, 1, 1],
   organic: [0.45, 0.05, 0.55, 0.95],

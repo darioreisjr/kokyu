@@ -1,6 +1,6 @@
 'use client';
 
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
+import PlayArrowOutlinedIcon from '@mui/icons-material/PlayArrowOutlined';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -44,7 +44,7 @@ export function ActiveSessionBanner() {
         </Stack>
         <KokyuButton
           variant="contained"
-          startIcon={<PlayArrowRoundedIcon />}
+          startIcon={<PlayArrowOutlinedIcon />}
           component={NextLink}
           href={trainingRoutes.session(activeSession.sessionId)}
         >

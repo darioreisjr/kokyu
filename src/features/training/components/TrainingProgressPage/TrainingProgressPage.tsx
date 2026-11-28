@@ -22,8 +22,9 @@ function StatTile({ label, value }: { label: string; value: string }) {
     <Box
       sx={(theme) => ({
         borderRadius: cardTokens.radius,
-        border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
-        padding: 2,
+        border: `1px solid ${themePalette(theme).kokyu.border.default}`,
+        backgroundColor: themePalette(theme).kokyu.surface.primary,
+        padding: 4,
       })}
     >
       <Typography
@@ -32,7 +33,16 @@ function StatTile({ label, value }: { label: string; value: string }) {
       >
         {label}
       </Typography>
-      <Typography variant="displaySmall" component="p">
+      <Typography
+        component="p"
+        sx={{
+          mt: 2,
+          fontFamily: 'var(--font-kokyu-mono)',
+          fontVariantNumeric: 'tabular-nums',
+          fontSize: '1.75rem',
+          lineHeight: 1,
+        }}
+      >
         {value}
       </Typography>
     </Box>
@@ -48,7 +58,7 @@ export function TrainingProgressPage() {
   return (
     <Stack spacing={4}>
       <Stack spacing={0.5}>
-        <Typography variant="displaySmall" component="h1">
+        <Typography variant="h2" component="h1">
           Progresso
         </Typography>
         <Typography
@@ -70,7 +80,7 @@ export function TrainingProgressPage() {
               sm: 'repeat(3, 1fr)',
               md: 'repeat(6, 1fr)',
             },
-            gap: 1.5,
+            gap: 3,
           }}
         >
           <StatTile label="Treinos (ano)" value={String(summary.sessionsCompletedThisYear)} />
@@ -85,28 +95,111 @@ export function TrainingProgressPage() {
         </Box>
       )}
 
-      <Stack spacing={1}>
-        <Typography variant="labelLarge" component="h2">
-          Consistência semanal
-        </Typography>
-        <Stack direction="row" spacing={0.5} sx={{ alignItems: 'flex-end', height: 48 }}>
-          {weeks.map((week) => (
-            <Tooltip
-              key={week.weekStart}
-              title={`${week.sessionsCompleted} treinos na semana de ${new Date(week.weekStart).toLocaleDateString('pt-BR')}`}
-            >
-              <Box
-                sx={(theme) => ({
-                  width: 20,
-                  height: Math.max(4, week.sessionsCompleted * 10),
-                  backgroundColor: themePalette(theme).kokyu.action.primary,
-                  borderRadius: 0.5,
-                })}
-              />
-            </Tooltip>
-          ))}
+      <Box
+        sx={(theme) => ({
+          borderRadius: cardTokens.radius,
+          border: `1px solid ${themePalette(theme).kokyu.border.default}`,
+          backgroundColor: themePalette(theme).kokyu.surface.primary,
+          padding: { xs: 4, sm: 6 },
+        })}
+      >
+        <Stack
+          direction="row"
+          sx={{ justifyContent: 'space-between', alignItems: 'baseline', mb: 6 }}
+        >
+          <Typography variant="h6" component="h2">
+            Consistência semanal
+          </Typography>
+          <Typography
+            variant="caption"
+            sx={(theme) => ({ color: themePalette(theme).kokyu.text.muted })}
+          >
+            Treinos por semana · últimas {weeks.length} semanas
+          </Typography>
         </Stack>
-      </Stack>
+        {(() => {
+          const max = Math.max(1, ...weeks.map((week) => week.sessionsCompleted));
+          return (
+            <Box
+              sx={(theme) => ({
+                display: 'grid',
+                gridTemplateColumns: `repeat(${Math.max(weeks.length, 1)}, 1fr)`,
+                gap: { xs: 2, sm: 4 },
+                alignItems: 'end',
+                height: 160,
+                borderBottom: `1px solid ${themePalette(theme).kokyu.border.default}`,
+                backgroundImage: `linear-gradient(${themePalette(theme).kokyu.border.subtle} 1px, transparent 1px)`,
+                backgroundSize: '100% 40px',
+              })}
+            >
+              {weeks.map((week, index) => {
+                const isCurrent = index === weeks.length - 1;
+                return (
+                  <Tooltip
+                    key={week.weekStart}
+                    title={`${week.sessionsCompleted} treinos na semana de ${new Date(week.weekStart).toLocaleDateString('pt-BR')}`}
+                  >
+                    <Stack
+                      spacing={1}
+                      sx={{ alignItems: 'center', justifyContent: 'flex-end', height: '100%' }}
+                    >
+                      <Typography
+                        variant="caption"
+                        sx={(theme) => ({
+                          fontFamily: 'var(--font-kokyu-mono)',
+                          fontVariantNumeric: 'tabular-nums',
+                          color: isCurrent
+                            ? themePalette(theme).kokyu.text.primary
+                            : themePalette(theme).kokyu.text.muted,
+                        })}
+                      >
+                        {week.sessionsCompleted}
+                      </Typography>
+                      <Box
+                        sx={(theme) => ({
+                          width: '100%',
+                          maxWidth: 40,
+                          height: `${Math.max(2, (week.sessionsCompleted / max) * 120)}px`,
+                          borderRadius: '4px 4px 0 0',
+                          backgroundColor: isCurrent
+                            ? themePalette(theme).kokyu.action.primary
+                            : themePalette(theme).kokyu.border.strong,
+                        })}
+                      />
+                    </Stack>
+                  </Tooltip>
+                );
+              })}
+            </Box>
+          );
+        })()}
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: `repeat(${Math.max(weeks.length, 1)}, 1fr)`,
+            gap: { xs: 2, sm: 4 },
+            mt: 2,
+          }}
+        >
+          {weeks.map((week) => (
+            <Typography
+              key={week.weekStart}
+              variant="caption"
+              sx={(theme) => ({
+                textAlign: 'center',
+                fontFamily: 'var(--font-kokyu-mono)',
+                fontVariantNumeric: 'tabular-nums',
+                color: themePalette(theme).kokyu.text.muted,
+              })}
+            >
+              {new Date(week.weekStart).toLocaleDateString('pt-BR', {
+                day: '2-digit',
+                month: '2-digit',
+              })}
+            </Typography>
+          ))}
+        </Box>
+      </Box>
 
       <ExerciseTrendSection weightUnit={weightUnit} />
       <MuscleVolumeHeatmap />

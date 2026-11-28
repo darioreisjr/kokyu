@@ -1,7 +1,7 @@
 import { AllHabitsPage } from '@/features/habits/components/AllHabitsPage/AllHabitsPage';
 
 export const metadata = {
-  title: 'Todos os Hábitos | Kokyu',
+  title: 'Todos os hábitos | Kokyu',
   description: 'Gerencie todos os hábitos ativos e acompanhados no Kokyu.',
 };
 

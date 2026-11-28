@@ -86,7 +86,7 @@ export function TodayPage() {
   return (
     <Stack spacing={4}>
       <Stack spacing={0.5}>
-        <Typography variant="displaySmall" component="h1">
+        <Typography variant="h2" component="h1">
           Nutrição
         </Typography>
         <Typography

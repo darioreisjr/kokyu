@@ -1,11 +1,11 @@
-import AssignmentRoundedIcon from '@mui/icons-material/AssignmentRounded';
-import AutorenewRoundedIcon from '@mui/icons-material/AutorenewRounded';
-import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
-import FitnessCenterRoundedIcon from '@mui/icons-material/FitnessCenterRounded';
+import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
+import AutorenewOutlinedIcon from '@mui/icons-material/AutorenewOutlined';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+import FitnessCenterOutlinedIcon from '@mui/icons-material/FitnessCenterOutlined';
 import MoreHorizRoundedIcon from '@mui/icons-material/MoreHorizRounded';
-import MovieRoundedIcon from '@mui/icons-material/MovieRounded';
-import PersonRoundedIcon from '@mui/icons-material/PersonRounded';
-import RestaurantRoundedIcon from '@mui/icons-material/RestaurantRounded';
+import MovieOutlinedIcon from '@mui/icons-material/MovieOutlined';
+import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
+import RestaurantOutlinedIcon from '@mui/icons-material/RestaurantOutlined';
 import type { ComponentType } from 'react';
 import type { SvgIconProps } from '@mui/material/SvgIcon';
 
@@ -28,43 +28,43 @@ export const goalAreaDefinitions: GoalAreaDefinition[] = [
     id: 'work',
     label: 'Trabalho',
     description: 'Carreira, projetos e Missões.',
-    icon: AssignmentRoundedIcon,
+    icon: AssignmentOutlinedIcon,
   },
   {
     id: 'routine',
     label: 'Rotina',
     description: 'Organização do dia a dia e Ritmo Diário.',
-    icon: CalendarMonthRoundedIcon,
+    icon: CalendarMonthOutlinedIcon,
   },
   {
     id: 'training',
     label: 'Treinamento',
     description: 'Condicionamento físico e treinos.',
-    icon: FitnessCenterRoundedIcon,
+    icon: FitnessCenterOutlinedIcon,
   },
   {
     id: 'nutrition',
     label: 'Nutrição',
     description: 'Alimentação e planejamento de refeições.',
-    icon: RestaurantRoundedIcon,
+    icon: RestaurantOutlinedIcon,
   },
   {
     id: 'habits',
     label: 'Hábitos',
     description: 'Repetição e consistência.',
-    icon: AutorenewRoundedIcon,
+    icon: AutorenewOutlinedIcon,
   },
   {
     id: 'leisure',
     label: 'Tempo Livre',
     description: 'O que você quer aproveitar, assistir ou jogar.',
-    icon: MovieRoundedIcon,
+    icon: MovieOutlinedIcon,
   },
   {
     id: 'personal',
     label: 'Pessoal',
     description: 'Desenvolvimento pessoal e bem-estar.',
-    icon: PersonRoundedIcon,
+    icon: PersonOutlinedIcon,
   },
   {
     id: 'other',

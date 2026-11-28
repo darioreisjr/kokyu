@@ -28,10 +28,10 @@ describe('CoverImageField', () => {
 
   it('shows the placeholder icon only when there is no value', () => {
     const { rerender } = render(<CoverImageField value="" onChange={vi.fn()} />);
-    expect(screen.getByTestId('ImageRoundedIcon')).toBeInTheDocument();
+    expect(screen.getByTestId('ImageOutlinedIcon')).toBeInTheDocument();
 
     rerender(<CoverImageField value="https://x.test/cover.png" onChange={vi.fn()} />);
-    expect(screen.queryByTestId('ImageRoundedIcon')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('ImageOutlinedIcon')).not.toBeInTheDocument();
   });
 
   it('uploads a selected file and reports the resolved public URL via onChange', async () => {

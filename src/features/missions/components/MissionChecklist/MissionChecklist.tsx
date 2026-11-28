@@ -6,7 +6,7 @@ import IconButton from '@mui/material/IconButton';
 import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
 
 import { KokyuTextField } from '@/design-system/components';
 import { calculateChecklistProgress } from '../../services/engines/missionProgressService';
@@ -80,7 +80,7 @@ export function MissionChecklist({
               onClick={() => onDeleteItem?.(item.id)}
               aria-label={`Remover item "${item.text}"`}
             >
-              <DeleteOutlineRoundedIcon fontSize="small" />
+              <DeleteOutlineOutlinedIcon fontSize="small" />
             </IconButton>
           </Stack>
         ))}

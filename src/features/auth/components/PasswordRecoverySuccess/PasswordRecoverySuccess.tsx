@@ -1,6 +1,6 @@
 'use client';
 
-import MarkEmailReadRoundedIcon from '@mui/icons-material/MarkEmailReadRounded';
+import MarkEmailReadOutlinedIcon from '@mui/icons-material/MarkEmailReadOutlined';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -49,8 +49,8 @@ export function PasswordRecoverySuccess({
 
   return (
     <Stack spacing={3} role="status" sx={{ alignItems: 'center', textAlign: 'center' }}>
-      <MarkEmailReadRoundedIcon
-        sx={(theme) => ({ fontSize: 48, color: themePalette(theme).kokyu.feedback.success })}
+      <MarkEmailReadOutlinedIcon
+        sx={(theme) => ({ fontSize: 32, color: themePalette(theme).kokyu.feedback.success })}
       />
 
       <Stack spacing={1}>

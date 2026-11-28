@@ -1,8 +1,8 @@
 'use client';
 
-import ChevronLeftRoundedIcon from '@mui/icons-material/ChevronLeftRounded';
-import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
-import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
+import KeyboardDoubleArrowLeftRoundedIcon from '@mui/icons-material/KeyboardDoubleArrowLeftRounded';
+import KeyboardDoubleArrowRightRoundedIcon from '@mui/icons-material/KeyboardDoubleArrowRightRounded';
+import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import List from '@mui/material/List';
@@ -14,6 +14,7 @@ import { motion } from 'motion/react';
 import { useEffectiveReducedMotion } from '../../providers/MotionPreferenceProvider';
 import { navigationTokens } from '../../tokens/component/navigation';
 import { sidebarCollapseMotion } from '../../tokens/semantic/motion';
+import { sumi } from '../../tokens/primitives/colors';
 import { darkColorTokens } from '../../tokens/semantic/colors';
 import { KokyuAvatar } from '../KokyuAvatar/KokyuAvatar';
 import type { AppShellUser } from '../KokyuAppShell/AppShellUser';
@@ -71,21 +72,24 @@ export function Sidebar({
         position: 'sticky',
         top: 0,
         overflow: 'hidden',
-        backgroundColor: darkColorTokens.background.default,
+        backgroundColor: sumi[1000],
+        color: darkColorTokens.text.primary,
         borderInlineEnd: `1px solid ${darkColorTokens.border.subtle}`,
       }}
     >
       <div
         style={{
           display: 'flex',
-          flexDirection: 'column',
+          flexDirection: collapsed ? 'column' : 'row',
           alignItems: 'center',
-          gap: 8,
-          padding: '24px 16px',
+          justifyContent: collapsed ? 'center' : 'space-between',
+          gap: collapsed ? 8 : 0,
+          minHeight: 64,
+          padding: collapsed ? '16px 0 8px' : '0 12px 0 24px',
           flexShrink: 0,
         }}
       >
-        <KokyuLogo size={collapsed ? 'sm' : 'md'} markOnly={collapsed} />
+        <KokyuLogo size="md" markOnly={collapsed} />
         <Tooltip
           title={collapsed ? 'Expandir menu' : 'Recolher menu'}
           placement={collapsed ? 'right' : 'bottom'}
@@ -97,14 +101,22 @@ export function Sidebar({
             size="small"
             sx={{
               color: darkColorTokens.icon.secondary,
-              '&:hover': { color: darkColorTokens.icon.primary },
+              borderRadius: 2,
+              '&:hover': {
+                color: darkColorTokens.icon.primary,
+                backgroundColor: darkColorTokens.background.subtle,
+              },
               '&:focus-visible': {
                 outline: `2px solid ${darkColorTokens.border.focus}`,
                 outlineOffset: '2px',
               },
             }}
           >
-            {collapsed ? <ChevronRightRoundedIcon /> : <ChevronLeftRoundedIcon />}
+            {collapsed ? (
+              <KeyboardDoubleArrowRightRoundedIcon sx={{ fontSize: 18 }} />
+            ) : (
+              <KeyboardDoubleArrowLeftRoundedIcon sx={{ fontSize: 18 }} />
+            )}
           </IconButton>
         </Tooltip>
       </div>
@@ -113,7 +125,16 @@ export function Sidebar({
         aria-label="Navegação principal"
         style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden' }}
       >
-        <List component="div" sx={{ paddingInline: 1.5 }}>
+        <List
+          component="div"
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: navigationTokens.item.gap,
+            paddingInline: 1.5,
+            paddingBlock: 1,
+          }}
+        >
           {items.map((item) => (
             <NavigationItem
               key={item.id}
@@ -138,7 +159,7 @@ export function Sidebar({
               sx={{
                 alignItems: 'center',
                 justifyContent: collapsed ? 'center' : 'flex-start',
-                padding: collapsed ? '12px 8px' : '12px 16px',
+                padding: collapsed ? '12px 8px' : '12px 20px',
                 minWidth: 0,
               }}
             >
@@ -154,9 +175,9 @@ export function Sidebar({
               </Tooltip>
               {!collapsed ? (
                 <Typography
-                  variant="labelLarge"
+                  variant="body2"
                   noWrap
-                  sx={{ color: darkColorTokens.text.primary, minWidth: 0 }}
+                  sx={{ color: darkColorTokens.text.primary, fontWeight: 500, minWidth: 0 }}
                 >
                   {user.name}
                 </Typography>
@@ -165,7 +186,16 @@ export function Sidebar({
             <Divider sx={{ borderColor: darkColorTokens.border.subtle }} />
           </>
         ) : null}
-        <List component="div" sx={{ paddingInline: 1.5, paddingBlock: 1 }}>
+        <List
+          component="div"
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: navigationTokens.item.gap,
+            paddingInline: 1.5,
+            paddingBlock: 1.5,
+          }}
+        >
           {bottomItems.map((item) => (
             <NavigationItem
               key={item.id}
@@ -178,7 +208,7 @@ export function Sidebar({
             />
           ))}
           <NavigationItem
-            icon={LogoutRoundedIcon}
+            icon={LogoutOutlinedIcon}
             label={logoutLabel}
             onClick={onLogout}
             collapsed={collapsed}

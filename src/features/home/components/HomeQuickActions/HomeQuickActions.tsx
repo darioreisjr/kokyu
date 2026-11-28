@@ -1,10 +1,10 @@
-import AssignmentRoundedIcon from '@mui/icons-material/AssignmentRounded';
-import AutorenewRoundedIcon from '@mui/icons-material/AutorenewRounded';
-import EventRoundedIcon from '@mui/icons-material/EventRounded';
-import FitnessCenterRoundedIcon from '@mui/icons-material/FitnessCenterRounded';
-import MovieRoundedIcon from '@mui/icons-material/MovieRounded';
-import RestaurantRoundedIcon from '@mui/icons-material/RestaurantRounded';
-import TrackChangesRoundedIcon from '@mui/icons-material/TrackChangesRounded';
+import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
+import AutorenewOutlinedIcon from '@mui/icons-material/AutorenewOutlined';
+import EventOutlinedIcon from '@mui/icons-material/EventOutlined';
+import FitnessCenterOutlinedIcon from '@mui/icons-material/FitnessCenterOutlined';
+import MovieOutlinedIcon from '@mui/icons-material/MovieOutlined';
+import RestaurantOutlinedIcon from '@mui/icons-material/RestaurantOutlined';
+import TrackChangesOutlinedIcon from '@mui/icons-material/TrackChangesOutlined';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -17,13 +17,13 @@ export interface HomeQuickActionsProps {
 }
 
 const ICONS: Record<string, ComponentType<{ fontSize?: 'small' }>> = {
-  AssignmentRounded: AssignmentRoundedIcon,
-  AutorenewRounded: AutorenewRoundedIcon,
-  FitnessCenterRounded: FitnessCenterRoundedIcon,
-  RestaurantRounded: RestaurantRoundedIcon,
-  MovieRounded: MovieRoundedIcon,
-  TrackChangesRounded: TrackChangesRoundedIcon,
-  EventRounded: EventRoundedIcon,
+  AssignmentRounded: AssignmentOutlinedIcon,
+  AutorenewRounded: AutorenewOutlinedIcon,
+  FitnessCenterRounded: FitnessCenterOutlinedIcon,
+  RestaurantRounded: RestaurantOutlinedIcon,
+  MovieRounded: MovieOutlinedIcon,
+  TrackChangesRounded: TrackChangesOutlinedIcon,
+  EventRounded: EventOutlinedIcon,
 };
 
 /**
@@ -34,7 +34,7 @@ const ICONS: Record<string, ComponentType<{ fontSize?: 'small' }>> = {
 export function HomeQuickActions({ actions, onSelect }: HomeQuickActionsProps) {
   return (
     <Stack spacing={1.5}>
-      <Typography variant="labelLarge" component="h2">
+      <Typography variant="h6" component="h2">
         Adicionar
       </Typography>
       <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }}>
@@ -47,6 +47,7 @@ export function HomeQuickActions({ actions, onSelect }: HomeQuickActionsProps) {
               label={action.label}
               onClick={() => onSelect(action)}
               variant="outlined"
+              size="medium"
               clickable
             />
           );

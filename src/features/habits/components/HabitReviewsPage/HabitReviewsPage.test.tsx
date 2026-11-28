@@ -6,7 +6,7 @@ describe('HabitReviewsPage', () => {
   it('renders reviews page title and new review button', () => {
     render(<HabitReviewsPage />);
 
-    expect(screen.getByRole('heading', { name: 'Revisões Periódicas' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Revisões periódicas' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Nova revisão' })).toBeInTheDocument();
   });
 });

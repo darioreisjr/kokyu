@@ -56,7 +56,7 @@ export function ExerciseDetailPage({ exerciseId }: ExerciseDetailPageProps) {
         description="Ele pode ter sido removido."
         action={
           <Typography component={NextLink} href={trainingRoutes.exercises} variant="labelLarge">
-            Voltar para Exercícios
+            Voltar para exercícios
           </Typography>
         }
       />
@@ -83,19 +83,19 @@ export function ExerciseDetailPage({ exerciseId }: ExerciseDetailPageProps) {
         <IconButton
           component={NextLink}
           href={trainingRoutes.exercises}
-          aria-label="Voltar para Exercícios"
+          aria-label="Voltar para exercícios"
           size="small"
         >
           <ArrowBackRoundedIcon />
         </IconButton>
-        <Typography variant="displaySmall" component="h1" sx={{ flexGrow: 1 }}>
+        <Typography variant="h2" component="h1" sx={{ flexGrow: 1 }}>
           {exercise.name}
         </Typography>
         <IconButton
           aria-label={exercise.favorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
           onClick={handleToggleFavorite}
         >
-          {exercise.favorite ? <FavoriteIcon color="error" /> : <FavoriteBorderIcon />}
+          {exercise.favorite ? <FavoriteIcon /> : <FavoriteBorderIcon />}
         </IconButton>
       </Stack>
 

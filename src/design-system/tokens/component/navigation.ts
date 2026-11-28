@@ -16,11 +16,14 @@ export const navigationTokens = {
     height: '56px',
   },
   item: {
-    height: '44px',
+    height: '36px',
     radius: borderRadius.md,
-    activeIndicatorWidth: '3px',
+    /** Gap between rows. */
+    gap: '2px',
+    /** The ember — the logo's center dot — marking the current section. */
+    emberSize: '6px',
   },
   icon: {
-    size: '22px',
+    size: '18px',
   },
 } as const;

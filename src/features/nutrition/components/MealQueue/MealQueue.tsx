@@ -1,6 +1,6 @@
 'use client';
 
-import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import IconButton from '@mui/material/IconButton';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
@@ -59,7 +59,7 @@ export function MealQueue({ queue, recipes, onAssign, onRemove }: MealQueueProps
                     size="small"
                     onClick={() => onRemove(entry)}
                   >
-                    <DeleteOutlineRoundedIcon fontSize="small" />
+                    <DeleteOutlineOutlinedIcon fontSize="small" />
                   </IconButton>
                 </Stack>
               </Stack>

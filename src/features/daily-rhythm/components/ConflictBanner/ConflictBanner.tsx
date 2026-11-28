@@ -1,7 +1,7 @@
 'use client';
 
-import ErrorOutlineRoundedIcon from '@mui/icons-material/ErrorOutlineRounded';
-import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
+import ErrorOutlineOutlinedIcon from '@mui/icons-material/ErrorOutlineOutlined';
+import WarningAmberOutlinedIcon from '@mui/icons-material/WarningAmberOutlined';
 import Alert from '@mui/material/Alert';
 import AlertTitle from '@mui/material/AlertTitle';
 import Button from '@mui/material/Button';
@@ -26,11 +26,11 @@ export function ConflictBanner({ conflicts, onResolve }: ConflictBannerProps) {
           <Alert
             key={conflict.id}
             severity={isError ? 'error' : 'warning'}
-            icon={isError ? <ErrorOutlineRoundedIcon /> : <WarningAmberRoundedIcon />}
+            icon={isError ? <ErrorOutlineOutlinedIcon /> : <WarningAmberOutlinedIcon />}
             sx={{ borderRadius: 2 }}
           >
-            <AlertTitle sx={{ fontWeight: 700 }}>
-              {isError ? 'Conflito Crítico na Agenda' : 'Aviso de Agendamento'}
+            <AlertTitle sx={{ fontWeight: 500 }}>
+              {isError ? 'Conflito crítico na agenda' : 'Aviso de agendamento'}
             </AlertTitle>
 
             <Typography variant="caption" sx={{ mb: 1, display: 'block' }}>

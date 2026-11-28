@@ -6,7 +6,7 @@ export const onboardingText = {
   },
   visual: {
     eyebrow: 'Kokyu',
-    headline: 'Quase lá.',
+    headline: 'Quase lá',
     body: 'Confirme alguns dados para deixar sua conta prontinha para o seu ritmo.',
   },
   requiredSectionTitle: 'Para começar',
@@ -17,7 +17,7 @@ export const onboardingText = {
   usernameLabel: 'Username',
   birthDateLabel: 'Data de nascimento',
   bioLabel: 'Sobre você',
-  bioPlaceholder: 'Conte um pouco sobre você...',
+  bioPlaceholder: 'Conte um pouco sobre você',
   countryLabel: 'País',
   regionLabel: 'Estado/Região',
   cityLabel: 'Cidade',

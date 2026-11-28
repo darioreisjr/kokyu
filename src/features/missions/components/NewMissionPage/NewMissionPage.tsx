@@ -18,7 +18,7 @@ export function NewMissionPage() {
   return (
     <Container maxWidth="sm" sx={{ py: 3 }}>
       <Stack spacing={3}>
-        <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
+        <Typography variant="h2" component="h1">
           Nova missão
         </Typography>
 

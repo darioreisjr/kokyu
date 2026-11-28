@@ -7,7 +7,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 
 import { habitAreaDefinitions } from '../../constants/habitAreas';
 import type {
@@ -24,7 +24,7 @@ export interface HabitFiltersBarProps {
 
 const QUICK_FILTERS: { id: HabitQuickFilter; label: string }[] = [
   { id: 'all', label: 'Todos' },
-  { id: 'today', label: 'Agendados Hoje' },
+  { id: 'today', label: 'Agendados hoje' },
   { id: 'morning', label: 'Manhã' },
   { id: 'automatic', label: 'Automáticos' },
   { id: 'needsAttention', label: 'Abaixo de 70%' },
@@ -51,7 +51,7 @@ export function HabitFiltersBar({ filters, onChange }: HabitFiltersBarProps) {
             input: {
               startAdornment: (
                 <InputAdornment position="start">
-                  <SearchRoundedIcon fontSize="small" />
+                  <SearchOutlinedIcon fontSize="small" />
                 </InputAdornment>
               ),
             },
@@ -66,7 +66,7 @@ export function HabitFiltersBar({ filters, onChange }: HabitFiltersBarProps) {
               onChange={(e) => onChange({ area: e.target.value as HabitArea | 'all' })}
               displayEmpty
             >
-              <MenuItem value="all">Todas as Áreas</MenuItem>
+              <MenuItem value="all">Todas as áreas</MenuItem>
               {habitAreaDefinitions.map((area) => (
                 <MenuItem key={area.id} value={area.id}>
                   {area.label}

@@ -28,9 +28,10 @@ export function HomeSectionCard({
         const palette = themePalette(theme);
         return {
           borderRadius: cardTokens.radius,
-          border: `1px solid ${palette.kokyu.border.subtle}`,
-          backgroundColor: muted ? palette.kokyu.background.subtle : palette.kokyu.surface.primary,
-          padding: compact ? 2 : 3,
+          border: `1px solid ${palette.kokyu.border.default}`,
+          backgroundColor: muted ? 'transparent' : palette.kokyu.surface.primary,
+          borderStyle: muted ? 'dashed' : 'solid',
+          padding: compact ? 4 : { xs: 4, sm: 5 },
           height: '100%',
         };
       }}

@@ -1,11 +1,11 @@
 'use client';
 
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import NoteAddOutlinedIcon from '@mui/icons-material/NoteAddOutlined';
-import PlaylistAddRoundedIcon from '@mui/icons-material/PlaylistAddRounded';
-import StarOutlineRoundedIcon from '@mui/icons-material/StarOutlineRounded';
-import StarRoundedIcon from '@mui/icons-material/StarRounded';
-import TheaterComedyRoundedIcon from '@mui/icons-material/TheaterComedyRounded';
+import PlaylistAddOutlinedIcon from '@mui/icons-material/PlaylistAddOutlined';
+import StarOutlineOutlinedIcon from '@mui/icons-material/StarOutlineOutlined';
+import StarOutlinedIcon from '@mui/icons-material/StarOutlined';
+import TheaterComedyOutlinedIcon from '@mui/icons-material/TheaterComedyOutlined';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
@@ -281,9 +281,9 @@ export function LeisureItemDetailPage({ itemId }: LeisureItemDetailPageProps) {
           })}
         >
           {!coverUrl ? (
-            <TheaterComedyRoundedIcon
+            <TheaterComedyOutlinedIcon
               aria-hidden="true"
-              sx={(theme) => ({ fontSize: 56, color: themePalette(theme).kokyu.text.disabled })}
+              sx={(theme) => ({ fontSize: 56, color: themePalette(theme).kokyu.text.muted })}
             />
           ) : null}
         </Box>
@@ -317,7 +317,7 @@ export function LeisureItemDetailPage({ itemId }: LeisureItemDetailPageProps) {
           <KokyuButton
             variant="outlined"
             fullWidth
-            startIcon={<PlaylistAddRoundedIcon />}
+            startIcon={<PlaylistAddOutlinedIcon />}
             onClick={() => setCollectionsOpen(true)}
           >
             Adicionar a uma lista
@@ -339,7 +339,7 @@ export function LeisureItemDetailPage({ itemId }: LeisureItemDetailPageProps) {
             }}
           >
             <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0 }}>
-              <Typography variant="displaySmall" component="h1">
+              <Typography variant="h2" component="h1">
                 {item.title}
               </Typography>
               <IconButton
@@ -347,18 +347,18 @@ export function LeisureItemDetailPage({ itemId }: LeisureItemDetailPageProps) {
                 onClick={handleToggleFavorite}
               >
                 {item.favorite ? (
-                  <StarRoundedIcon
+                  <StarOutlinedIcon
                     sx={(theme) => ({ color: themePalette(theme).kokyu.feedback.warning })}
                   />
                 ) : (
-                  <StarOutlineRoundedIcon />
+                  <StarOutlineOutlinedIcon />
                 )}
               </IconButton>
             </Stack>
             <KokyuButton
               variant="outlined"
               size="small"
-              startIcon={<EditRoundedIcon />}
+              startIcon={<EditOutlinedIcon />}
               component={NextLink}
               href={leisureRoutes.itemEdit(item.id)}
               sx={{ flexShrink: 0, marginTop: 0.5 }}

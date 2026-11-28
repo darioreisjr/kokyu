@@ -7,14 +7,14 @@ export const nutritionHabitAdapter: HabitSourceAdapter = {
     {
       id: 'nutrition.waterIntakeMl',
       module: 'nutrition',
-      label: 'Consumo de Água (ml)',
+      label: 'Consumo de água (ml)',
       unit: 'units',
       description: 'Volume de água ingerido no dia.',
     },
     {
       id: 'nutrition.mealPlanCompleted',
       module: 'nutrition',
-      label: 'Plano Alimentar Cumprido',
+      label: 'Plano alimentar cumprido',
       unit: 'times',
       description: 'Refeições planejadas seguidas com sucesso.',
     },

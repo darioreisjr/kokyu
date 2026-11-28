@@ -72,7 +72,7 @@ export function HomeFreeTimeCard({
       ) : suggestions.length === 0 ? (
         <Typography
           variant="caption"
-          sx={(theme) => ({ color: themePalette(theme).kokyu.text.disabled })}
+          sx={(theme) => ({ color: themePalette(theme).kokyu.text.muted })}
         >
           Nenhuma sugestão compatível encontrada.
         </Typography>
@@ -83,6 +83,7 @@ export function HomeFreeTimeCard({
               key={candidate.id}
               label={candidate.title}
               variant="outlined"
+              size="medium"
               clickable
               onClick={() => onSelectCandidate(candidate, freeSlot)}
             />

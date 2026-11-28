@@ -1,13 +1,13 @@
 'use client';
 
-import PauseRoundedIcon from '@mui/icons-material/PauseRounded';
+import PauseOutlinedIcon from '@mui/icons-material/PauseOutlined';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useEffect, useRef } from 'react';
 
-import { KokyuButton } from '@/design-system/components';
+import { KokyuButton, KokyuEmber } from '@/design-system/components';
 import { themePalette } from '@/design-system/theme/useThemePalette';
 
 import { useRestTimer } from '../../hooks/useRestTimer';
@@ -49,11 +49,12 @@ export function RestTimerBar({ restEndAt, onAddSeconds, onSkip }: RestTimerBarPr
         position: 'sticky',
         bottom: 0,
         zIndex: 1,
-        borderRadius: 2,
-        border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
-        backgroundColor: themePalette(theme).kokyu.surface.primary,
-        padding: 1.5,
-        boxShadow: 4,
+        borderRadius: 3,
+        border: `1px solid ${themePalette(theme).kokyu.border.default}`,
+        backgroundColor: themePalette(theme).kokyu.background.elevated,
+        paddingBlock: 3,
+        paddingInline: 4,
+        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.10)',
       })}
     >
       <div
@@ -67,10 +68,16 @@ export function RestTimerBar({ restEndAt, onAddSeconds, onSkip }: RestTimerBarPr
         spacing={1.5}
         sx={{ alignItems: 'center', justifyContent: 'space-between' }}
       >
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+        <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+          <KokyuEmber size={8} />
           <Typography
-            variant="displaySmall"
             component="p"
+            sx={{
+              fontFamily: 'var(--font-kokyu-mono)',
+              fontVariantNumeric: 'tabular-nums',
+              fontSize: '1.75rem',
+              lineHeight: 1,
+            }}
             aria-label={`Descanso: ${formatSecondsClock(remainingSeconds)} restantes`}
           >
             {formatSecondsClock(remainingSeconds)}
@@ -90,7 +97,7 @@ export function RestTimerBar({ restEndAt, onAddSeconds, onSkip }: RestTimerBarPr
             +15s
           </KokyuButton>
           <IconButton size="small" aria-label="Pular descanso" onClick={onSkip}>
-            <PauseRoundedIcon fontSize="small" />
+            <PauseOutlinedIcon fontSize="small" />
           </IconButton>
         </Stack>
       </Stack>

@@ -77,8 +77,8 @@ export function HabitReviewDialog({ open, onClose, onSuccess }: HabitReviewDialo
       aria-labelledby="review-dialog-title"
     >
       <DialogTitle id="review-dialog-title">
-        <Typography variant="h5" component="span" sx={{ fontWeight: 600 }}>
-          Nova Revisão Periódica
+        <Typography variant="h5" component="span" sx={{ fontWeight: 500 }}>
+          Nova revisão periódica
         </Typography>
       </DialogTitle>
 
@@ -156,7 +156,7 @@ export function HabitReviewDialog({ open, onClose, onSuccess }: HabitReviewDialo
             Cancelar
           </Button>
           <KokyuButton type="submit" variant="contained" disabled={isSubmitting}>
-            Salvar Revisão
+            Salvar revisão
           </KokyuButton>
         </DialogActions>
       </form>

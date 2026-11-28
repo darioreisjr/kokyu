@@ -28,8 +28,8 @@ export default function RevisaoPage() {
         }}
       >
         <Box>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700, mb: 0.5 }}>
-            Revisão e Fechamento
+          <Typography variant="h4" component="h1" sx={{ fontWeight: 500, mb: 0.5 }}>
+            Revisão e fechamento
           </Typography>
           <Typography
             variant="body2"
@@ -43,9 +43,9 @@ export default function RevisaoPage() {
           variant="contained"
           color="primary"
           onClick={() => setReviewDialogOpen(true)}
-          sx={{ textTransform: 'none', px: 3, fontWeight: 700 }}
+          sx={{ textTransform: 'none', px: 3, fontWeight: 500 }}
         >
-          Iniciar Fechamento
+          Iniciar fechamento
         </Button>
       </Stack>
 

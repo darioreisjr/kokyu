@@ -4,8 +4,8 @@ import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import RadioButtonUncheckedRoundedIcon from '@mui/icons-material/RadioButtonUncheckedRounded';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
+import RadioButtonUncheckedOutlinedIcon from '@mui/icons-material/RadioButtonUncheckedOutlined';
 import NextLink from 'next/link';
 
 import { themePalette } from '@/design-system/theme/useThemePalette';
@@ -30,9 +30,10 @@ export function HabitRow({ occurrence, onQuickComplete }: HabitRowProps) {
         justifyContent: 'space-between',
         p: 1.5,
         borderRadius: 2,
-        border: `1px solid ${isCompleted ? themePalette(theme).kokyu.action.primary : themePalette(theme).kokyu.border.default}`,
+        border: `1px solid ${themePalette(theme).kokyu.border.default}`,
         backgroundColor: themePalette(theme).kokyu.background.paper,
-        transition: 'all 0.15s ease',
+        transition:
+          'background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1)',
         '&:hover': {
           borderColor: themePalette(theme).kokyu.border.strong,
         },
@@ -50,9 +51,9 @@ export function HabitRow({ occurrence, onQuickComplete }: HabitRowProps) {
             sx={(theme) => ({
               textDecoration: 'none',
               color: themePalette(theme).kokyu.text.primary,
-              fontWeight: 600,
+              fontWeight: 500,
               '&:hover': {
-                color: themePalette(theme).kokyu.action.primary,
+                textDecoration: 'underline',
               },
             })}
           >
@@ -82,11 +83,11 @@ export function HabitRow({ occurrence, onQuickComplete }: HabitRowProps) {
 
       <IconButton
         onClick={() => onQuickComplete?.(habit.id)}
-        color={isCompleted ? 'primary' : 'default'}
+        color={isCompleted ? 'success' : 'default'}
         aria-label={`Marcar ${habit.name} como ${isCompleted ? 'não concluído' : 'concluído'}`}
         sx={{ ml: 1 }}
       >
-        {isCompleted ? <CheckCircleRoundedIcon /> : <RadioButtonUncheckedRoundedIcon />}
+        {isCompleted ? <CheckCircleOutlinedIcon /> : <RadioButtonUncheckedOutlinedIcon />}
       </IconButton>
     </Box>
   );

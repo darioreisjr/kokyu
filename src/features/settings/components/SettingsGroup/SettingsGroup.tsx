@@ -39,8 +39,6 @@ export function SettingsGroup({ title, children }: SettingsGroupProps) {
             paddingInline: 3,
             paddingBlock: 2,
             color: themePalette(theme).kokyu.text.secondary,
-            textTransform: 'uppercase',
-            letterSpacing: '0.04em',
             borderBottom: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
           })}
         >

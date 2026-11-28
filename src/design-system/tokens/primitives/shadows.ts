@@ -13,11 +13,11 @@ export const shadow = {
 } as const;
 
 export const semanticShadow = {
-  card: shadow.sm,
+  card: '0 1px 2px rgba(0, 0, 0, 0.05)',
   modal: shadow.xl,
-  dropdown: shadow.lg,
-  /** Decorative glow layered behind the accessible `outline` focus indicator. */
-  focus: '0 0 0 4px rgba(255, 107, 61, 0.45)',
+  dropdown: '0 8px 24px rgba(0, 0, 0, 0.10)',
+  /** Kept for API compatibility; focus is an outline, not a glow. */
+  focus: 'none',
 } as const;
 
 export type ShadowToken = keyof typeof shadow;

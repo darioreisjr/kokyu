@@ -3,7 +3,7 @@
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import ChevronLeftRoundedIcon from '@mui/icons-material/ChevronLeftRounded';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
-import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Skeleton from '@mui/material/Skeleton';
@@ -281,7 +281,7 @@ export function ActiveWorkoutPage({ sessionId }: ActiveWorkoutPageProps) {
       existingRecords,
     );
     if (results.some((result) => result.isNewRecord)) {
-      showSuccess('Novo recorde pessoal!');
+      showSuccess('Novo recorde pessoal');
     }
   }
 
@@ -366,7 +366,7 @@ export function ActiveWorkoutPage({ sessionId }: ActiveWorkoutPageProps) {
           </Stack>
           <Stack direction="row" spacing={1}>
             <IconButton aria-label="Descartar treino" onClick={handleDiscard}>
-              <DeleteOutlineRoundedIcon />
+              <DeleteOutlineOutlinedIcon />
             </IconButton>
             <KokyuButton variant="contained" onClick={() => setFinishDialogOpen(true)}>
               Finalizar

@@ -1,8 +1,8 @@
 'use client';
 
-import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
-import ViewListRoundedIcon from '@mui/icons-material/ViewListRounded';
+import GridViewOutlinedIcon from '@mui/icons-material/GridViewOutlined';
+import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
+import ViewListOutlinedIcon from '@mui/icons-material/ViewListOutlined';
 import InputAdornment from '@mui/material/InputAdornment';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
@@ -65,7 +65,7 @@ export function GoalFiltersBar({
             input: {
               startAdornment: (
                 <InputAdornment position="start">
-                  <SearchRoundedIcon fontSize="small" />
+                  <SearchOutlinedIcon fontSize="small" />
                 </InputAdornment>
               ),
             },
@@ -172,10 +172,10 @@ export function GoalFiltersBar({
             size="small"
           >
             <ToggleButton value="cards" aria-label="Cards">
-              <GridViewRoundedIcon fontSize="small" />
+              <GridViewOutlinedIcon fontSize="small" />
             </ToggleButton>
             <ToggleButton value="list" aria-label="Lista">
-              <ViewListRoundedIcon fontSize="small" />
+              <ViewListOutlinedIcon fontSize="small" />
             </ToggleButton>
           </ToggleButtonGroup>
         ) : null}

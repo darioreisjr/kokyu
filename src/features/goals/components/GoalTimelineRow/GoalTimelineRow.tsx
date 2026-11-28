@@ -6,6 +6,7 @@ import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import NextLink from 'next/link';
 
+import { KokyuEmber } from '@/design-system/components';
 import { themePalette } from '@/design-system/theme/useThemePalette';
 
 import { goalRoutes } from '../../constants/goalRoutes';
@@ -28,7 +29,7 @@ export function GoalTimelineRow({ goal }: GoalTimelineRowProps) {
   const target = goal.targetDate ? fromDateKey(goal.targetDate).getTime() : undefined;
 
   return (
-    <Stack spacing={0.75}>
+    <Stack spacing={2}>
       <Stack direction="row" sx={{ justifyContent: 'space-between' }}>
         <Typography
           component={NextLink}
@@ -40,7 +41,10 @@ export function GoalTimelineRow({ goal }: GoalTimelineRowProps) {
         </Typography>
         <Typography
           variant="labelSmall"
-          sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })}
+          sx={(theme) => ({
+            color: themePalette(theme).kokyu.text.muted,
+            fontWeight: 400,
+          })}
         >
           {formatShortDate(goal.startDate)} —{' '}
           {goal.targetDate ? formatShortDate(goal.targetDate) : 'sem prazo'}
@@ -49,21 +53,36 @@ export function GoalTimelineRow({ goal }: GoalTimelineRowProps) {
       <Box
         sx={(theme) => ({
           position: 'relative',
-          height: 8,
+          height: 4,
           borderRadius: 999,
           backgroundColor: themePalette(theme).kokyu.background.subtle,
         })}
       >
         {fraction !== null ? (
-          <Box
-            sx={(theme) => ({
-              position: 'absolute',
-              inset: 0,
-              width: `${Math.round(fraction * 100)}%`,
-              borderRadius: 999,
-              backgroundColor: themePalette(theme).kokyu.action.primary,
-            })}
-          />
+          <>
+            <Box
+              sx={(theme) => ({
+                position: 'absolute',
+                inset: 0,
+                width: `${Math.round(fraction * 100)}%`,
+                borderRadius: 999,
+                backgroundColor: themePalette(theme).kokyu.border.strong,
+              })}
+            />
+            {/* The ember marks today on the goal's own timeline. */}
+            <Box
+              aria-hidden="true"
+              sx={{
+                position: 'absolute',
+                top: '50%',
+                left: `${Math.round(fraction * 100)}%`,
+                transform: 'translate(-50%, -50%)',
+                display: 'flex',
+              }}
+            >
+              <KokyuEmber size={8} />
+            </Box>
+          </>
         ) : null}
         {target
           ? (goal.milestones ?? []).map((milestone) => {
@@ -87,7 +106,7 @@ export function GoalTimelineRow({ goal }: GoalTimelineRowProps) {
                       backgroundColor: milestone.completed
                         ? themePalette(theme).kokyu.feedback.success
                         : themePalette(theme).kokyu.surface.primary,
-                      border: `2px solid ${themePalette(theme).kokyu.action.primary}`,
+                      border: `2px solid ${themePalette(theme).kokyu.text.muted}`,
                     })}
                   />
                 </Tooltip>

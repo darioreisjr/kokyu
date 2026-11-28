@@ -6,14 +6,17 @@ import { render } from '../../../../../test/test-utils';
 import { RecoveryOrb } from './RecoveryOrb';
 
 describe('RecoveryOrb', () => {
-  it('renders the decorative orb using the given color family', () => {
-    const { container } = render(<RecoveryOrb color={hinokami} />);
+  it('wraps the rings it settles and carries the ember tone', () => {
+    const { container, getByTestId } = render(
+      <RecoveryOrb color={hinokami}>
+        <svg data-testid="rings" />
+      </RecoveryOrb>,
+    );
     const orb = container.firstChild as HTMLElement;
 
     expect(orb).toBeInTheDocument();
-    // jsdom normalizes the hex literal to rgb() — check the gradient shape instead of the exact color string.
-    expect(orb.style.background).toContain('radial-gradient');
-    expect(orb.style.background).toContain('color-mix');
+    expect(orb.dataset.ember).toBe(hinokami[400]);
+    expect(getByTestId('rings')).toBeInTheDocument();
   });
 
   it('does not crash when reducedMotion is forced on', () => {

@@ -1,8 +1,8 @@
 import Chip from '@mui/material/Chip';
-import FlagRoundedIcon from '@mui/icons-material/FlagRounded';
-import PriorityHighRoundedIcon from '@mui/icons-material/PriorityHighRounded';
+import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
+import PriorityHighOutlinedIcon from '@mui/icons-material/PriorityHighOutlined';
 import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded';
-import WhatshotRoundedIcon from '@mui/icons-material/WhatshotRounded';
+import WhatshotOutlinedIcon from '@mui/icons-material/WhatshotOutlined';
 
 import {
   getMissionPriorityDefinition,
@@ -18,10 +18,10 @@ export interface MissionPriorityBadgeProps {
 
 /** Never color-only (WCAG) — always pairs an icon and a text label with the color. */
 function priorityIcon(priority: MissionPriorityValue) {
-  if (priority === 'critical') return <WhatshotRoundedIcon fontSize="small" />;
-  if (priority === 'high') return <PriorityHighRoundedIcon fontSize="small" />;
+  if (priority === 'critical') return <WhatshotOutlinedIcon fontSize="small" />;
+  if (priority === 'high') return <PriorityHighOutlinedIcon fontSize="small" />;
   if (priority === 'none') return <RemoveRoundedIcon fontSize="small" />;
-  return <FlagRoundedIcon fontSize="small" />;
+  return <FlagOutlinedIcon fontSize="small" />;
 }
 
 export function MissionPriorityBadge({

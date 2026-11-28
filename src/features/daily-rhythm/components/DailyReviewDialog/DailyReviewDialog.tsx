@@ -113,7 +113,7 @@ export function DailyReviewDialog({
         }}
       >
         <Box>
-          <Typography variant="h6" sx={{ fontWeight: 700 }}>
+          <Typography variant="h6" sx={{ fontWeight: 500 }}>
             Revisão do Dia (Fechamento)
           </Typography>
           <Typography
@@ -147,8 +147,8 @@ export function DailyReviewDialog({
                 border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
               })}
             >
-              <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
-                Resumo do Dia
+              <Typography variant="subtitle2" sx={{ fontWeight: 500, mb: 1 }}>
+                Resumo do dia
               </Typography>
               <Typography
                 variant="caption"
@@ -166,7 +166,7 @@ export function DailyReviewDialog({
             {/* Pending Items Resolution */}
             {data.pendingItems.length > 0 && (
               <Box>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1.5 }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 500, mb: 1.5 }}>
                   O que fazer com as pendências?
                 </Typography>
                 <List disablePadding>
@@ -214,7 +214,7 @@ export function DailyReviewDialog({
 
             {/* Rhythm Perception */}
             <Box>
-              <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 500, mb: 1 }}>
                 Como foi o ritmo do seu dia?
               </Typography>
               <Stack
@@ -240,7 +240,7 @@ export function DailyReviewDialog({
                     color={perception === opt.id ? 'primary' : 'default'}
                     variant={perception === opt.id ? 'filled' : 'outlined'}
                     onClick={() => setPerception(opt.id)}
-                    sx={{ fontWeight: 600 }}
+                    sx={{ fontWeight: 500 }}
                   />
                 ))}
               </Stack>
@@ -273,7 +273,7 @@ export function DailyReviewDialog({
           onClick={handleSubmit}
           sx={{ textTransform: 'none', px: 3 }}
         >
-          {isSubmitting ? 'Salvando...' : 'Salvar Fechamento'}
+          {isSubmitting ? 'Salvando...' : 'Salvar fechamento'}
         </Button>
       </DialogActions>
     </Dialog>

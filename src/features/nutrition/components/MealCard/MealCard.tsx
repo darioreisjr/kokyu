@@ -1,10 +1,10 @@
 'use client';
 
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
-import RadioButtonUncheckedRoundedIcon from '@mui/icons-material/RadioButtonUncheckedRounded';
-import RestaurantMenuRoundedIcon from '@mui/icons-material/RestaurantMenuRounded';
+import RadioButtonUncheckedOutlinedIcon from '@mui/icons-material/RadioButtonUncheckedOutlined';
+import RestaurantMenuOutlinedIcon from '@mui/icons-material/RestaurantMenuOutlined';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
@@ -134,19 +134,19 @@ export function MealCard({
               sx={{ marginTop: '-4px' }}
             >
               {meal.prepared ? (
-                <CheckCircleRoundedIcon
+                <CheckCircleOutlinedIcon
                   fontSize="small"
                   sx={(theme) => ({ color: themePalette(theme).kokyu.feedback.success })}
                 />
               ) : (
-                <RadioButtonUncheckedRoundedIcon
+                <RadioButtonUncheckedOutlinedIcon
                   fontSize="small"
-                  sx={(theme) => ({ color: themePalette(theme).kokyu.text.disabled })}
+                  sx={(theme) => ({ color: themePalette(theme).kokyu.text.muted })}
                 />
               )}
             </IconButton>
           ) : (
-            <RestaurantMenuRoundedIcon
+            <RestaurantMenuOutlinedIcon
               aria-hidden="true"
               fontSize="small"
               sx={(theme) => ({
@@ -167,7 +167,7 @@ export function MealCard({
               {time ? (
                 <Typography
                   variant="labelSmall"
-                  sx={(theme) => ({ color: themePalette(theme).kokyu.text.disabled })}
+                  sx={(theme) => ({ color: themePalette(theme).kokyu.text.muted })}
                 >
                   {time}
                 </Typography>

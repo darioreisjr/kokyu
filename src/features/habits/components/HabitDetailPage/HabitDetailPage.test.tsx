@@ -21,7 +21,7 @@ vi.mock('../../hooks/useHabit', () => ({
       reminders: [],
       timeOfDay: 'evening',
       startDate: '2026-01-01',
-      icon: 'MenuBookRounded',
+      icon: 'MenuBookOutlined',
       tags: ['leitura'],
       source: 'manual',
       goalIds: [],

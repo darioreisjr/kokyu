@@ -41,24 +41,38 @@ A paleta é inspirada nos estilos de respiração de Demon Slayer apenas como re
 conceitual — nenhum logo, ilustração, personagem ou arte oficial é reproduzido. Cada família tem
 um papel fixo:
 
-| Família      | Papel                                                                |
-| ------------ | -------------------------------------------------------------------- |
-| **Nichirin** | neutralidade, profundidade e superfícies — o fundo da aplicação      |
-| **Hinokami** | ação principal, energia e progresso — botão primário, foco, erro     |
-| **Mizu**     | calma, informação e concentração — estados de info                   |
-| **Kaminari** | atenção e destaque — usado com moderação                             |
-| **Fuji**     | identidade secundária e proteção — ação secundária                   |
-| **Tanjiro**  | sucesso e evolução                                                   |
-| **Nezuko**   | accent emocional opcional                                            |
-| **Rengoku**  | energia e intensidade — distinto do Hinokami, reservado a ilustração |
-| **neutral**  | texto, ícones e bordas — cinza puro, sem matiz de marca              |
+| Família      | Papel                                                                      |
+| ------------ | -------------------------------------------------------------------------- |
+| **Sumi**     | tinta — superfícies e texto do tema escuro (grafite quase neutro)          |
+| **Washi**    | papel — superfícies e texto do tema claro (quase neutro, levemente quente) |
+| **Nichirin** | aço azulado — reservado a ilustração                                       |
+| **Hinokami** | ação principal, energia e progresso — botão primário, foco, erro           |
+| **Mizu**     | calma, informação e concentração — estados de info                         |
+| **Kaminari** | atenção e destaque — usado com moderação                                   |
+| **Fuji**     | identidade secundária e proteção — ação secundária                         |
+| **Tanjiro**  | sucesso e evolução                                                         |
+| **Nezuko**   | accent emocional opcional                                                  |
+| **Rengoku**  | energia e intensidade — distinto do Hinokami, reservado a ilustração       |
+| **neutral**  | texto, ícones e bordas — cinza puro, sem matiz de marca                    |
 
-## Tema inicial (login)
+## Direção visual
 
-A tela de login usa a combinação **Nichirin + Hinokami + Fuji**: fundo escuro profundo
-(Nichirin), ação principal em vermelho/laranja (Hinokami) e um accent secundário roxo (Fuji),
-com texto claro. Os valores exatos de cada tom já foram escolhidos garantindo contraste
-AA (texto claro sobre fundo `nichirin.950`, branco sobre `hinokami.500` no botão principal).
+**Sereno, disciplinado, com uma brasa.** O mundo do Kokyu é o dojo à noite: tinta sumi, papel
+washi e a brasa do carvão. A interface (fundos, superfícies, bordas, navegação) fica quieta, em
+uma única rampa neutra por esquema — `sumi` no escuro, `washi` no claro. A cor mora no conteúdo:
+a ação principal, a seleção, um número que importa e os gráficos.
+
+- **Um acento, usado pouco.** O Hinokami (ou o "estilo de respiração" escolhido) marca só o botão
+  primário de cada tela, a seleção (aba, dia, filtro) e o "agora". Botões `outlined`/`text` na cor
+  padrão, chips de ênfase e barras de progresso ficam em tinta neutra (ver `theme/components.ts`).
+- **Contraste do acento.** No escuro, o tom 400 com texto escuro; no claro, o tom 600 com texto
+  branco (Kaminari mantém texto escuro). `action.primaryText` é o acento como tinta — links e afins.
+- **Erro ≠ marca.** `feedback.error` é um vermelho próprio (`signal`), nunca o Hinokami.
+- **Assinatura: a brasa.** O ponto central da logo (`KokyuEmber`) marca o "agora": a seção ativa
+  na navegação, o card "Agora" da Respiração, a linha do horário atual na agenda, o dia de hoje na
+  semana e o hoje na linha do tempo das metas. Não aparece em nenhum outro lugar.
+- **Momentos.** A Respiração (Agora + próximo), o timer de execução (`KokyuBreathTimer`: Modo de
+  foco, timer de hábito) e os gráficos de progresso recebem o cuidado visual; o resto é quieto.
 
 ## Light e dark mode
 
@@ -90,8 +104,13 @@ Semânticos (`SemanticColorTokens`, um conjunto por color scheme):
 ### Tipografia
 
 Fontes carregadas via `next/font/google` (`design-system/theme/fonts.ts`): **Inter** para
-corpo/UI, **Manrope** para display/headings e a marca Kokyu — nenhuma chamada de rede em tempo de
-execução, tudo self-hosted pelo Next.
+corpo/UI, **Manrope** (500–600) para títulos de página e a marca Kokyu, e **IBM Plex Mono** para
+horários, durações, contagens e timers, sempre com `font-variant-numeric: tabular-nums` (use
+`fontFamily.mono` / `var(--font-kokyu-mono)`). Nenhuma chamada de rede em tempo de execução.
+
+Pesos 400 e 500 (600 só em ênfase rara); hierarquia vem de tamanho e cor, não de peso. Caixa de
+frase em todo lugar — sem rótulos em caixa alta espaçada. Todo título de página (`h1`) usa a
+variante `h2` do tema, para que todas as telas tenham o mesmo título.
 
 Escala (`design-system/tokens/primitives/typography.ts`): `displayLarge/Medium/Small`,
 `heading1`–`heading6`, `bodyLarge/Medium/Small`, `labelLarge/Medium/Small`, `caption`. Os tamanhos
@@ -104,7 +123,9 @@ augmentação de tipos em `design-system/theme/augmentation.d.ts`.
 
 Unidade base de 4px (`design-system/tokens/primitives/spacing.ts`): `spacing.1 = 4px` até
 `spacing.24 = 96px`. `theme.spacing()` do MUI foi configurado com fator 4 para bater exatamente
-com essa escala.
+com essa escala. O raio segue o mesmo ritmo: `theme.shape.borderRadius` é 4, então
+`sx={{ borderRadius: 2 }}` = 8px (controles, linhas), `3` = 12px (cards), `4` = 16px (painéis,
+diálogos).
 
 ### Borda, sombra, movimento, opacidade, z-index, breakpoints, container
 
@@ -114,9 +135,11 @@ Todos em `design-system/tokens/primitives/`, cada um com seu próprio arquivo
 diretamente `createKokyuTheme()`, então qualquer `Modal`/`Drawer`/`Tooltip` futuro já herda a
 escala correta sem configuração extra.
 
-Animações respeitam `prefers-reduced-motion` globalmente (`app/globals.css`): com a preferência
-ativada, toda `animation`/`transition` do site — incluindo a respiração de fundo do painel visual
-do login — cai para praticamente instantânea.
+Uma curva para tudo que responde ou entra: `cubic-bezier(0.22, 1, 0.36, 1)` (`easing.standard`).
+Transições nomeadas (cor, fundo, borda, opacidade, transform) — nunca `transition: all`. Nada fica
+em loop por decoração: a única animação contínua do app é a respiração do `KokyuBreathTimer`
+enquanto um timer está rodando. Animações respeitam `prefers-reduced-motion` globalmente
+(`app/globals.css`) e a preferência "Reduzir movimento" (`useEffectiveReducedMotion`).
 
 ### Componente
 
@@ -134,6 +157,12 @@ aceita as props padrão do componente MUI equivalente — sem reinventar uma API
 `KokyuGoogleButton` não conhece nenhum provedor de autenticação: ele só recebe `onClick` como
 qualquer outro botão. Quem decide o que acontece ao clicar é `features/auth` (ver
 `docs/architecture.md`).
+
+### Componentes da direção visual
+
+- `KokyuEmber` — a brasa (assinatura). Só para marcar "agora".
+- `KokyuBreathTimer` — o momento de execução: anéis de tinta, arco de progresso no acento com a
+  brasa na ponta, tempo em mono no centro. Respira só enquanto `running`.
 
 ## Como criar um novo token
 

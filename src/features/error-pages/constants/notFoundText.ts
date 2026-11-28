@@ -5,7 +5,7 @@
 export const notFoundText = {
   code: '404',
   title: 'Você saiu da rota de respiração',
-  description: 'Parece que esta missão levou você para um caminho que não existe.',
-  hint: 'Recupere o foco, ajuste sua respiração e continue.',
+  description: 'Este endereço não existe no Kokyu.',
+  hint: 'Volte ao início e retome de onde parou.',
   cta: 'Voltar ao início',
 } as const;

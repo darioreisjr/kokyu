@@ -6,8 +6,10 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { colorPrimitives, type ColorFamily } from '../tokens/primitives/colors';
 
 const familyMeaning: Record<ColorFamily, string> = {
-  neutral: 'Texto, ícones e bordas neutras.',
-  nichirin: 'Neutralidade, profundidade e superfícies — o fundo da aplicação.',
+  neutral: 'Cinza puro de referência.',
+  sumi: 'Tinta sumi — superfícies e texto do tema escuro.',
+  washi: 'Papel washi — superfícies e texto do tema claro.',
+  nichirin: 'Aço azulado — reservado a ilustração.',
   hinokami: 'Ação principal, energia e progresso.',
   mizu: 'Calma, informação e concentração.',
   kaminari: 'Atenção e destaque — usado com moderação.',

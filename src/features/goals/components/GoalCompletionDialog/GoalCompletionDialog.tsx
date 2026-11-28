@@ -1,6 +1,6 @@
 'use client';
 
-import EmojiEventsRoundedIcon from '@mui/icons-material/EmojiEventsRounded';
+import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -88,7 +88,7 @@ export function GoalCompletionDialog({
                 : { type: 'spring', stiffness: 260, damping: 18 }
             }
           >
-            <EmojiEventsRoundedIcon
+            <EmojiEventsOutlinedIcon
               aria-hidden="true"
               sx={(theme) => ({ color: themePalette(theme).kokyu.feedback.success })}
             />

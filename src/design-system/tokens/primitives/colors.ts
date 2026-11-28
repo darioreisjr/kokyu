@@ -42,7 +42,51 @@ export const neutral: NeutralScale = {
   1000: '#0D0D10',
 } as const;
 
-/** Cool steel-blue dark scale. Depth and surfaces — the app's backbone. */
+/**
+ * Sumi — ink graphite, barely cool. The dark scheme's surfaces and text
+ * all come from this one ramp so the content (and the single Hinokami
+ * ember) carries the color, never the chrome. 1000 is the deepest
+ * surface (the fixed sidebar), 950 the page, 900 a card, 800 a raised
+ * row or input; 50/300/400 are the three text roles.
+ */
+export const sumi: NeutralScale = {
+  0: '#FFFFFF',
+  50: '#ECEDEF',
+  100: '#D9DADE',
+  200: '#BBBDC3',
+  300: '#A3A6AE',
+  400: '#80848D',
+  500: '#5F636B',
+  600: '#3A3D44',
+  700: '#2A2C32',
+  800: '#1E2026',
+  900: '#16181C',
+  950: '#111215',
+  1000: '#0C0D10',
+} as const;
+
+/**
+ * Washi — paper, near-neutral with a trace of warmth. The light
+ * scheme's ramp: 50 is the page, 0 a card, 100 a raised row or input;
+ * 900/600/500 are the three text roles (each ≥ 4.5:1 on 50).
+ */
+export const washi: NeutralScale = {
+  0: '#FFFFFF',
+  50: '#F8F7F4',
+  100: '#F0EEEA',
+  200: '#E4E2DD',
+  300: '#CFCCC6',
+  400: '#A8A5A0',
+  500: '#6F6D73',
+  600: '#55545A',
+  700: '#3D3C41',
+  800: '#29282C',
+  900: '#18181B',
+  950: '#111113',
+  1000: '#0A0A0B',
+} as const;
+
+/** Cool steel-blue dark scale. Kept for illustration; surfaces moved to `sumi`. */
 export const nichirin: ColorScale = {
   50: '#EEF1F5',
   100: '#DCE1E9',
@@ -162,8 +206,18 @@ export const rengoku: ColorScale = {
   950: '#331704',
 } as const;
 
+/** Toned semantic reds/greens that sit inside the sumi/washi ramps (the brand red-orange is never an error). */
+export const signal = {
+  errorDark: '#E5484D',
+  errorLight: '#DC2626',
+  successDark: '#4CC38A',
+  successLight: '#15803D',
+} as const;
+
 export const colorPrimitives = {
   neutral,
+  sumi,
+  washi,
   nichirin,
   hinokami,
   mizu,

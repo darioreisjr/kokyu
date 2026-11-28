@@ -1,6 +1,6 @@
 'use client';
 
-import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded';
+import HistoryOutlinedIcon from '@mui/icons-material/HistoryOutlined';
 import Alert from '@mui/material/Alert';
 import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
@@ -61,7 +61,7 @@ export function GoalsHistoryPage() {
   return (
     <Stack spacing={3}>
       <Stack spacing={0.5}>
-        <Typography variant="displaySmall" component="h1">
+        <Typography variant="h2" component="h1">
           Histórico
         </Typography>
         <Typography
@@ -118,7 +118,7 @@ export function GoalsHistoryPage() {
         </Alert>
       ) : null}
       {status === 'ready' && activities.length === 0 ? (
-        <EmptyState icon={HistoryRoundedIcon} title="Nenhuma mudança registrada ainda." />
+        <EmptyState icon={HistoryOutlinedIcon} title="Nenhuma mudança registrada ainda." />
       ) : null}
 
       {status === 'ready' && activities.length > 0 ? (

@@ -46,7 +46,7 @@ export const nutritionScheduleAdapter: ScheduleSourceAdapter = {
         priority: 'medium',
         context: 'health',
         colorToken: 'schedule.source.nutrition',
-        icon: 'RestaurantRounded',
+        icon: 'RestaurantOutlined',
         syncMode: 'bidirectional',
         metadata: {
           mealTypeId: meal.mealTypeId,

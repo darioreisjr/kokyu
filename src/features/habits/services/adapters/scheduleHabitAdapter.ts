@@ -7,7 +7,7 @@ export const scheduleHabitAdapter: HabitSourceAdapter = {
     {
       id: 'schedule.eventAttended',
       module: 'schedule',
-      label: 'Compromisso Realizado',
+      label: 'Compromisso realizado',
       unit: 'times',
       description: 'Evento da agenda concluído.',
     },

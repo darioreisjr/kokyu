@@ -161,7 +161,7 @@ export function AccessibilitySettings() {
               variant="outlined"
               size="small"
             >
-              Ir para Aparência
+              Ir para aparência
             </KokyuButton>
           }
         />

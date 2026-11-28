@@ -60,7 +60,7 @@ describe('AccessibilitySettings', () => {
 
   it('"Tamanho do texto" links to Aparência instead of duplicating the control', () => {
     render(<AccessibilitySettings />);
-    expect(screen.getByRole('link', { name: 'Ir para Aparência' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Ir para aparência' })).toHaveAttribute(
       'href',
       '/app/configuracoes?section=aparencia#setting-aparencia-tamanho-texto',
     );

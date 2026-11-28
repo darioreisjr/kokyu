@@ -73,7 +73,7 @@ export function RoutineCard({ routine, onToggleFavorite }: RoutineCardProps) {
           sx={{ position: 'absolute', top: 8, right: 8 }}
         >
           {routine.favorite ? (
-            <FavoriteIcon fontSize="small" color="error" />
+            <FavoriteIcon fontSize="small" />
           ) : (
             <FavoriteBorderIcon fontSize="small" />
           )}

@@ -1,8 +1,8 @@
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import BlockRoundedIcon from '@mui/icons-material/BlockRounded';
-import LinkRoundedIcon from '@mui/icons-material/LinkRounded';
+import BlockOutlinedIcon from '@mui/icons-material/BlockOutlined';
+import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 
 export interface MissionDependencyRef {
   id: string;
@@ -37,9 +37,9 @@ export function MissionDependencies({ blockedBy, blocks, onRemove }: MissionDepe
                 key={ref.id}
                 icon={
                   ref.isOpen ? (
-                    <BlockRoundedIcon fontSize="small" />
+                    <BlockOutlinedIcon fontSize="small" />
                   ) : (
-                    <LinkRoundedIcon fontSize="small" />
+                    <LinkOutlinedIcon fontSize="small" />
                   )
                 }
                 label={ref.title}
@@ -59,7 +59,7 @@ export function MissionDependencies({ blockedBy, blocks, onRemove }: MissionDepe
             {blocks.map((ref) => (
               <Chip
                 key={ref.id}
-                icon={<LinkRoundedIcon fontSize="small" />}
+                icon={<LinkOutlinedIcon fontSize="small" />}
                 label={ref.title}
                 variant="outlined"
               />

@@ -26,7 +26,7 @@ const mockHabits: Habit[] = [
     reminders: [],
     timeOfDay: 'morning',
     startDate: '2026-01-01',
-    icon: 'FitnessCenterRounded',
+    icon: 'FitnessCenterOutlined',
     tags: [],
     source: 'manual',
     goalIds: [],
@@ -66,11 +66,11 @@ describe('RoutinePlayer', () => {
 
     expect(screen.getByText('Alongamento Matinal')).toBeInTheDocument();
 
-    const completeBtn = screen.getByRole('button', { name: 'Concluir Passo' });
+    const completeBtn = screen.getByRole('button', { name: 'Concluir passo' });
     await user.click(completeBtn);
 
     expect(handleComplete).toHaveBeenCalledWith('h-1');
-    expect(screen.getByText('Rotina Concluída!')).toBeInTheDocument();
+    expect(screen.getByText('Rotina concluída')).toBeInTheDocument();
     expect(handleFinish).toHaveBeenCalled();
   });
 });

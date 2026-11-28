@@ -1,6 +1,6 @@
 'use client';
 
-import ShoppingCartRoundedIcon from '@mui/icons-material/ShoppingCartRounded';
+import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import Alert from '@mui/material/Alert';
 import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
@@ -115,7 +115,7 @@ export function ShoppingPage() {
         sx={{ justifyContent: 'space-between', alignItems: { sm: 'flex-end' } }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="displaySmall" component="h1">
+          <Typography variant="h2" component="h1">
             Compras
           </Typography>
           <Typography
@@ -148,7 +148,7 @@ export function ShoppingPage() {
       ) : null}
 
       {status === 'ready' && items.length === 0 ? (
-        <EmptyState icon={ShoppingCartRoundedIcon} title="Nada para comprar por enquanto." />
+        <EmptyState icon={ShoppingCartOutlinedIcon} title="Nada para comprar por enquanto." />
       ) : null}
 
       {status === 'ready' && pendingItems.length > 0 ? (
@@ -159,8 +159,6 @@ export function ShoppingPage() {
                 variant="labelMedium"
                 sx={(theme) => ({
                   color: themePalette(theme).kokyu.text.secondary,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.04em',
                 })}
               >
                 {getIngredientCategoryLabel(category)}
@@ -193,8 +191,6 @@ export function ShoppingPage() {
               variant="labelMedium"
               sx={(theme) => ({
                 color: themePalette(theme).kokyu.text.secondary,
-                textTransform: 'uppercase',
-                letterSpacing: '0.04em',
               })}
             >
               Comprados

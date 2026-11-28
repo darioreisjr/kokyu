@@ -23,27 +23,32 @@ export function EmptyState({ icon: Icon, title, description, action }: EmptyStat
   return (
     <Stack
       spacing={2}
-      sx={{
+      sx={(theme) => ({
         alignItems: 'center',
         textAlign: 'center',
-        paddingBlock: 8,
-        paddingInline: 3,
-      }}
+        paddingBlock: 10,
+        paddingInline: 6,
+        borderRadius: 3,
+        border: `1px dashed ${themePalette(theme).kokyu.border.default}`,
+      })}
     >
       {Icon ? (
         <Icon
           aria-hidden="true"
-          sx={(theme) => ({ fontSize: 48, color: themePalette(theme).kokyu.text.disabled })}
+          sx={(theme) => ({ fontSize: 24, color: themePalette(theme).kokyu.text.muted })}
         />
       ) : null}
       <Stack spacing={0.5}>
-        <Typography variant="labelLarge" component="p">
+        <Typography variant="body1" component="p" sx={{ fontWeight: 500 }}>
           {title}
         </Typography>
         {description ? (
           <Typography
             variant="body2"
-            sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })}
+            sx={(theme) => ({
+              color: themePalette(theme).kokyu.text.secondary,
+              maxWidth: '36rem',
+            })}
           >
             {description}
           </Typography>

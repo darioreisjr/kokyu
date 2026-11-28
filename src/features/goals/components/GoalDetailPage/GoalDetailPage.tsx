@@ -1,15 +1,15 @@
 'use client';
 
-import ArchiveRoundedIcon from '@mui/icons-material/ArchiveRounded';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import ContentCopyRoundedIcon from '@mui/icons-material/ContentCopyRounded';
-import DeleteRoundedIcon from '@mui/icons-material/DeleteRounded';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
-import EventRepeatRoundedIcon from '@mui/icons-material/EventRepeatRounded';
-import FlagRoundedIcon from '@mui/icons-material/FlagRounded';
+import ArchiveOutlinedIcon from '@mui/icons-material/ArchiveOutlined';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
+import ContentCopyOutlinedIcon from '@mui/icons-material/ContentCopyOutlined';
+import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import EventRepeatOutlinedIcon from '@mui/icons-material/EventRepeatOutlined';
+import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
-import PauseRoundedIcon from '@mui/icons-material/PauseRounded';
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
+import PauseOutlinedIcon from '@mui/icons-material/PauseOutlined';
+import PlayArrowOutlinedIcon from '@mui/icons-material/PlayArrowOutlined';
 import Alert from '@mui/material/Alert';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
@@ -278,7 +278,7 @@ export function GoalDetailPage({ goalId }: GoalDetailPageProps) {
               sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })}
             />
             <Stack spacing={0.25} sx={{ minWidth: 0 }}>
-              <Typography variant="displaySmall" component="h1">
+              <Typography variant="h2" component="h1">
                 {goal.title}
               </Typography>
               <Typography
@@ -329,7 +329,7 @@ export function GoalDetailPage({ goalId }: GoalDetailPageProps) {
           }}
         >
           <ListItemIcon>
-            <EditRoundedIcon fontSize="small" />
+            <EditOutlinedIcon fontSize="small" />
           </ListItemIcon>
           <ListItemText>Editar</ListItemText>
         </MenuItem>
@@ -340,7 +340,7 @@ export function GoalDetailPage({ goalId }: GoalDetailPageProps) {
           }}
         >
           <ListItemIcon>
-            <ContentCopyRoundedIcon fontSize="small" />
+            <ContentCopyOutlinedIcon fontSize="small" />
           </ListItemIcon>
           <ListItemText>Duplicar</ListItemText>
         </MenuItem>
@@ -353,9 +353,9 @@ export function GoalDetailPage({ goalId }: GoalDetailPageProps) {
           >
             <ListItemIcon>
               {goal.status === 'paused' ? (
-                <PlayArrowRoundedIcon fontSize="small" />
+                <PlayArrowOutlinedIcon fontSize="small" />
               ) : (
-                <PauseRoundedIcon fontSize="small" />
+                <PauseOutlinedIcon fontSize="small" />
               )}
             </ListItemIcon>
             <ListItemText>{goal.status === 'paused' ? 'Retomar' : 'Pausar'}</ListItemText>
@@ -369,7 +369,7 @@ export function GoalDetailPage({ goalId }: GoalDetailPageProps) {
             }}
           >
             <ListItemIcon>
-              <EventRepeatRoundedIcon fontSize="small" />
+              <EventRepeatOutlinedIcon fontSize="small" />
             </ListItemIcon>
             <ListItemText>Replanejar</ListItemText>
           </MenuItem>
@@ -382,7 +382,7 @@ export function GoalDetailPage({ goalId }: GoalDetailPageProps) {
             }}
           >
             <ListItemIcon>
-              <CheckCircleRoundedIcon fontSize="small" />
+              <CheckCircleOutlinedIcon fontSize="small" />
             </ListItemIcon>
             <ListItemText>Concluir</ListItemText>
           </MenuItem>
@@ -395,7 +395,7 @@ export function GoalDetailPage({ goalId }: GoalDetailPageProps) {
             }}
           >
             <ListItemIcon>
-              <FlagRoundedIcon fontSize="small" />
+              <FlagOutlinedIcon fontSize="small" />
             </ListItemIcon>
             <ListItemText>Encerrar</ListItemText>
           </MenuItem>
@@ -409,7 +409,7 @@ export function GoalDetailPage({ goalId }: GoalDetailPageProps) {
             }}
           >
             <ListItemIcon>
-              <ArchiveRoundedIcon fontSize="small" />
+              <ArchiveOutlinedIcon fontSize="small" />
             </ListItemIcon>
             <ListItemText>Arquivar</ListItemText>
           </MenuItem>
@@ -421,7 +421,7 @@ export function GoalDetailPage({ goalId }: GoalDetailPageProps) {
           }}
         >
           <ListItemIcon>
-            <DeleteRoundedIcon fontSize="small" color="error" />
+            <DeleteOutlinedIcon fontSize="small" color="error" />
           </ListItemIcon>
           <ListItemText sx={{ color: 'error.main' }}>Excluir</ListItemText>
         </MenuItem>

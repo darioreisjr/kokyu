@@ -3,6 +3,8 @@
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import TuneOutlinedIcon from '@mui/icons-material/TuneOutlined';
+import { KokyuButton } from '@/design-system/components';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { formatDateHeading } from '@/features/leisure/utils/dateHelpers';
@@ -243,30 +245,38 @@ export function RespirationPage() {
         Respiração
       </Typography>
 
-      <Stack direction="row" sx={{ justifyContent: 'flex-end', mb: 1 }}>
-        <Typography
-          component="button"
-          variant="labelMedium"
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={3}
+        sx={{
+          justifyContent: 'space-between',
+          alignItems: { xs: 'flex-start', sm: 'flex-end' },
+          mb: { xs: 6, md: 8 },
+        }}
+      >
+        <RespirationHeader
+          dateLabel={formatDateHeading(now)}
+          dayMoment={getDayMoment(now)}
+          firstName={profile?.firstName}
+          lastName={profile?.lastName}
+          avatarUrl={profile?.avatarUrl}
+          showGreeting={homePrefs.showGreeting}
+        />
+        <KokyuButton
+          variant="outlined"
+          size="small"
+          startIcon={<TuneOutlinedIcon />}
           onClick={() => setPersonalizationOpen(true)}
-          sx={{ cursor: 'pointer', background: 'none', border: 'none', color: 'inherit' }}
+          sx={{ flexShrink: 0, marginInlineStart: 'auto' }}
         >
           Personalizar Respiração
-        </Typography>
+        </KokyuButton>
       </Stack>
-
-      <RespirationHeader
-        dateLabel={formatDateHeading(now)}
-        dayMoment={getDayMoment(now)}
-        firstName={profile?.firstName}
-        lastName={profile?.lastName}
-        avatarUrl={profile?.avatarUrl}
-        showGreeting={homePrefs.showGreeting}
-      />
 
       {showEmptyOnboarding ? (
         <RespirationEmptyState onNavigate={handleNavigate} />
       ) : (
-        <Stack spacing={3}>{visibleSections.map((id) => renderSection(id))}</Stack>
+        <Stack spacing={4}>{visibleSections.map((id) => renderSection(id))}</Stack>
       )}
 
       <SlotSuggestionDialog

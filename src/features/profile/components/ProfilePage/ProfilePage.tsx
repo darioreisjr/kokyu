@@ -22,7 +22,7 @@ export function ProfilePage() {
   return (
     <Stack spacing={4}>
       <Stack spacing={0.5}>
-        <Typography variant="displaySmall" component="h1">
+        <Typography variant="h2" component="h1">
           Perfil
         </Typography>
         <Typography

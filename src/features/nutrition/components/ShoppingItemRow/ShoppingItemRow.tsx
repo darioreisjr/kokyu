@@ -54,7 +54,7 @@ export function ShoppingItemRow({ item, ingredient, onToggle }: ShoppingItemRowP
           sx={(theme) => ({
             textDecoration: item.checked ? 'line-through' : 'none',
             color: item.checked
-              ? themePalette(theme).kokyu.text.disabled
+              ? themePalette(theme).kokyu.text.muted
               : themePalette(theme).kokyu.text.primary,
           })}
         >

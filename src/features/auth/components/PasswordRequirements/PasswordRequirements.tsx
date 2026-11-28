@@ -1,7 +1,7 @@
 'use client';
 
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import RadioButtonUncheckedRoundedIcon from '@mui/icons-material/RadioButtonUncheckedRounded';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
+import RadioButtonUncheckedOutlinedIcon from '@mui/icons-material/RadioButtonUncheckedOutlined';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -55,16 +55,16 @@ export function PasswordRequirements({ password }: PasswordRequirementsProps) {
             sx={{ alignItems: 'center' }}
           >
             {isMet ? (
-              <CheckCircleRoundedIcon
+              <CheckCircleOutlinedIcon
                 fontSize="small"
                 aria-hidden="true"
                 sx={(theme) => ({ color: themePalette(theme).kokyu.feedback.success })}
               />
             ) : (
-              <RadioButtonUncheckedRoundedIcon
+              <RadioButtonUncheckedOutlinedIcon
                 fontSize="small"
                 aria-hidden="true"
-                sx={(theme) => ({ color: themePalette(theme).kokyu.text.disabled })}
+                sx={(theme) => ({ color: themePalette(theme).kokyu.text.muted })}
               />
             )}
             <Typography

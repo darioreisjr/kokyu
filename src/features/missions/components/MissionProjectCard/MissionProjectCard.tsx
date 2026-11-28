@@ -50,7 +50,7 @@ export function MissionProjectCard({
             spacing={1}
             sx={{ justifyContent: 'space-between', alignItems: 'center' }}
           >
-            <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>
               {project.name}
             </Typography>
             <Typography variant="caption" color="text.secondary">
@@ -69,7 +69,7 @@ export function MissionProjectCard({
               <Typography variant="caption" color="text.secondary">
                 {progress.completedCount} de {progress.eligibleCount} concluídas
               </Typography>
-              <Typography variant="caption" sx={{ fontWeight: 600 }}>
+              <Typography variant="caption" sx={{ fontWeight: 500 }}>
                 {progress.percent}%
               </Typography>
             </Stack>

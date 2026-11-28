@@ -1,6 +1,6 @@
 'use client';
 
-import TrackChangesRoundedIcon from '@mui/icons-material/TrackChangesRounded';
+import TrackChangesOutlinedIcon from '@mui/icons-material/TrackChangesOutlined';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import LinearProgress from '@mui/material/LinearProgress';
@@ -25,16 +25,24 @@ const ACTIVE_STATUSES: Goal['status'][] = ['notStarted', 'onTrack', 'attention',
 function StatTile({ label, value }: { label: string; value: number }) {
   return (
     <Stack
-      spacing={0.5}
+      spacing={2}
       sx={(theme) => ({
         flex: '1 1 140px',
-        padding: 2,
-        borderRadius: 2,
-        border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
+        padding: 4,
+        borderRadius: 3,
+        border: `1px solid ${themePalette(theme).kokyu.border.default}`,
         backgroundColor: themePalette(theme).kokyu.surface.primary,
       })}
     >
-      <Typography variant="displaySmall" component="p">
+      <Typography
+        component="p"
+        sx={{
+          fontFamily: 'var(--font-kokyu-mono)',
+          fontVariantNumeric: 'tabular-nums',
+          fontSize: '1.75rem',
+          lineHeight: 1,
+        }}
+      >
         {value}
       </Typography>
       <Typography
@@ -96,7 +104,7 @@ export function GoalsOverviewPage() {
         sx={{ justifyContent: 'space-between', alignItems: { sm: 'flex-end' } }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="displaySmall" component="h1">
+          <Typography variant="h2" component="h1">
             Metas
           </Typography>
           <Typography
@@ -135,7 +143,7 @@ export function GoalsOverviewPage() {
 
       {status === 'ready' && goals.length === 0 ? (
         <EmptyState
-          icon={TrackChangesRoundedIcon}
+          icon={TrackChangesOutlinedIcon}
           title="Você ainda não definiu nenhuma meta."
           action={
             <KokyuButton component={NextLink} href={goalRoutes.new} variant="contained">

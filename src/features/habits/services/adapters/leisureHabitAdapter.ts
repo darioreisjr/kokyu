@@ -7,14 +7,14 @@ export const leisureHabitAdapter: HabitSourceAdapter = {
     {
       id: 'leisure.pagesRead',
       module: 'leisure',
-      label: 'Páginas Lidas',
+      label: 'Páginas lidas',
       unit: 'pages',
       description: 'Páginas de livros lidas e registradas.',
     },
     {
       id: 'leisure.readingSessionMinutes',
       module: 'leisure',
-      label: 'Tempo de Leitura (minutos)',
+      label: 'Tempo de leitura (minutos)',
       unit: 'minutes',
       description: 'Duração das sessões de leitura de livros.',
     },

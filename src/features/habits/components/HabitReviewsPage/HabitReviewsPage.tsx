@@ -10,7 +10,7 @@ import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import RateReviewRoundedIcon from '@mui/icons-material/RateReviewRounded';
+import RateReviewOutlinedIcon from '@mui/icons-material/RateReviewOutlined';
 
 import { EmptyState, KokyuButton } from '@/design-system/components';
 import { habitService } from '../../services/habitService';
@@ -54,8 +54,8 @@ export function HabitReviewsPage() {
           }}
         >
           <Stack spacing={0.5}>
-            <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
-              Revisões Periódicas
+            <Typography variant="h2" component="h1">
+              Revisões periódicas
             </Typography>
             <Typography variant="body1" color="text.secondary">
               Reflexões semanais e mensais para calibrar seus hábitos e adaptar sua rotina.
@@ -77,7 +77,7 @@ export function HabitReviewsPage() {
           </Stack>
         ) : reviews.length === 0 ? (
           <EmptyState
-            icon={RateReviewRoundedIcon}
+            icon={RateReviewOutlinedIcon}
             title="Nenhuma revisão realizada"
             description="Faça sua primeira revisão periódica para avaliar o que funcionou e o que pode ser calibrado."
             action={
@@ -106,7 +106,7 @@ export function HabitReviewsPage() {
                           size="small"
                           color="primary"
                         />
-                        <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                        <Typography variant="h6" sx={{ fontWeight: 500 }}>
                           {rev.periodStart} até {rev.periodEnd}
                         </Typography>
                       </Stack>
@@ -118,7 +118,7 @@ export function HabitReviewsPage() {
                           <Typography
                             variant="subtitle2"
                             color="success.main"
-                            sx={{ fontWeight: 600 }}
+                            sx={{ fontWeight: 500 }}
                           >
                             O que funcionou:
                           </Typography>
@@ -131,7 +131,7 @@ export function HabitReviewsPage() {
                           <Typography
                             variant="subtitle2"
                             color="warning.main"
-                            sx={{ fontWeight: 600 }}
+                            sx={{ fontWeight: 500 }}
                           >
                             O que foi difícil:
                           </Typography>
@@ -143,8 +143,8 @@ export function HabitReviewsPage() {
                         <Box>
                           <Typography
                             variant="subtitle2"
-                            color="primary.main"
-                            sx={{ fontWeight: 600 }}
+                            color="text.primary"
+                            sx={{ fontWeight: 500 }}
                           >
                             Mudanças planejadas:
                           </Typography>

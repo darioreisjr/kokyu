@@ -1,4 +1,4 @@
-import FitnessCenterRoundedIcon from '@mui/icons-material/FitnessCenterRounded';
+import FitnessCenterOutlinedIcon from '@mui/icons-material/FitnessCenterOutlined';
 import Typography from '@mui/material/Typography';
 import type { HomeProviderResult, TrainingHomeProjection } from '@/shared/home/types';
 import { HomeAreaCardShell } from '../HomeAreaCardShell/HomeAreaCardShell';
@@ -29,7 +29,7 @@ export function HomeTrainingSummary({
   return (
     <HomeAreaCardShell
       title="Treinamento"
-      icon={FitnessCenterRoundedIcon}
+      icon={FitnessCenterOutlinedIcon}
       status={isLoading ? 'loading' : result.status}
       isEmpty={isEmpty}
       emptyMessage="Nenhum treino planejado."

@@ -13,6 +13,7 @@ import { format, isToday } from 'date-fns';
 import { ptBR } from 'date-fns/locale/pt-BR';
 import { useState } from 'react';
 import { fromDateKey } from '@/features/leisure/utils/dateHelpers';
+import { KokyuEmber } from '@/design-system/components';
 import { themePalette } from '@/design-system/theme/useThemePalette';
 import type { ScheduleEntry } from '@/shared/scheduling/types';
 import { useWeeklyRhythm } from '../../hooks/useWeeklyRhythm';
@@ -65,7 +66,7 @@ export function WeeklyView() {
             <ChevronRightRoundedIcon />
           </IconButton>
 
-          <Typography variant="h6" sx={{ fontWeight: 700, ml: 1 }}>
+          <Typography variant="h6" sx={{ fontWeight: 500, ml: 1 }}>
             Semana de {startFormatted}
           </Typography>
         </Stack>
@@ -74,9 +75,9 @@ export function WeeklyView() {
           variant="contained"
           color="primary"
           onClick={() => setWeeklyPlanOpen(true)}
-          sx={{ textTransform: 'none', fontWeight: 600 }}
+          sx={{ textTransform: 'none', fontWeight: 500 }}
         >
-          Planejar Semana
+          Planejar semana
         </Button>
       </Stack>
 
@@ -99,15 +100,15 @@ export function WeeklyView() {
               <Grid size={{ xs: 1, sm: 1, md: 1 }} key={daySummary.date}>
                 <Box
                   sx={(theme) => ({
-                    p: 1.5,
-                    borderRadius: 2,
+                    p: 2,
+                    borderRadius: 3,
                     backgroundColor: isDayToday
-                      ? themePalette(theme).kokyu.background.subtle
-                      : themePalette(theme).kokyu.surface.primary,
+                      ? themePalette(theme).kokyu.surface.primary
+                      : 'transparent',
                     border: `1px solid ${
                       isDayToday
-                        ? themePalette(theme).kokyu.action.primary
-                        : themePalette(theme).kokyu.border.subtle
+                        ? themePalette(theme).kokyu.border.strong
+                        : themePalette(theme).kokyu.border.default
                     }`,
                     minHeight: 480,
                     display: 'flex',
@@ -126,19 +127,31 @@ export function WeeklyView() {
                   >
                     <Typography
                       variant="caption"
-                      sx={{ textTransform: 'capitalize', fontWeight: 700, display: 'block' }}
+                      sx={(theme) => ({
+                        textTransform: 'capitalize',
+                        display: 'block',
+                        color: themePalette(theme).kokyu.text.secondary,
+                      })}
                     >
                       {dayName}
                     </Typography>
-                    <Typography
-                      variant="subtitle2"
-                      sx={{
-                        fontWeight: 800,
-                        color: isDayToday ? 'primary.main' : 'text.primary',
-                      }}
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{ alignItems: 'center', justifyContent: 'center' }}
                     >
-                      {dayNum}
-                    </Typography>
+                      {isDayToday ? <KokyuEmber size={6} /> : null}
+                      <Typography
+                        variant="subtitle2"
+                        sx={{
+                          fontWeight: 500,
+                          fontFamily: 'var(--font-kokyu-mono)',
+                          fontVariantNumeric: 'tabular-nums',
+                        }}
+                      >
+                        {dayNum}
+                      </Typography>
+                    </Stack>
                   </Box>
 
                   {/* Day Entries */}
@@ -157,7 +170,7 @@ export function WeeklyView() {
                       </Typography>
                     ) : (
                       dayEntries.map((entry: ScheduleEntry) => (
-                        <ScheduleEntryCard key={entry.id} entry={entry} compact />
+                        <ScheduleEntryCard key={entry.id} entry={entry} compact tile />
                       ))
                     )}
                   </Stack>

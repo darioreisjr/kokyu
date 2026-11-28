@@ -1,7 +1,7 @@
 'use client';
 
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import FitnessCenterRoundedIcon from '@mui/icons-material/FitnessCenterRounded';
+import FitnessCenterOutlinedIcon from '@mui/icons-material/FitnessCenterOutlined';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
@@ -65,7 +65,7 @@ export function RoutinesPage() {
         sx={{ justifyContent: 'space-between', alignItems: { sm: 'flex-end' } }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="displaySmall" component="h1">
+          <Typography variant="h2" component="h1">
             Meus treinos
           </Typography>
           <Typography
@@ -107,7 +107,7 @@ export function RoutinesPage() {
         <Alert severity="error">Não foi possível carregar seus treinos.</Alert>
       ) : visibleRoutines.length === 0 ? (
         <EmptyState
-          icon={FitnessCenterRoundedIcon}
+          icon={FitnessCenterOutlinedIcon}
           title="Nenhum treino encontrado."
           description="Crie um treino novo ou ajuste os filtros."
           action={
@@ -147,7 +147,7 @@ export function RoutinesPage() {
                   <KokyuButton
                     size="small"
                     variant="text"
-                    color="error"
+                    color="inherit"
                     onClick={() => handleArchive(routine.id, routine.name)}
                   >
                     Arquivar

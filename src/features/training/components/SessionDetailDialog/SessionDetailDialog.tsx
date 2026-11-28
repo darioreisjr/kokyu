@@ -1,6 +1,6 @@
 'use client';
 
-import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -148,7 +148,7 @@ export function SessionDetailDialog({
           <KokyuButton
             variant="text"
             color="error"
-            startIcon={<DeleteOutlineRoundedIcon />}
+            startIcon={<DeleteOutlineOutlinedIcon />}
             onClick={handleDelete}
           >
             Excluir

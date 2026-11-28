@@ -40,7 +40,7 @@ export function ConfirmActionDialog({
       aria-labelledby="confirm-action-title"
     >
       <DialogTitle id="confirm-action-title">
-        <Typography variant="h5" component="span" sx={{ fontWeight: 600 }}>
+        <Typography variant="h5" component="span" sx={{ fontWeight: 500 }}>
           {title}
         </Typography>
       </DialogTitle>
