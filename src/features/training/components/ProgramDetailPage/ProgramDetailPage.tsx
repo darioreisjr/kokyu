@@ -187,7 +187,7 @@ export function ProgramDetailPage({ programId }: ProgramDetailPageProps) {
                     Nenhum treino planejado
                   </Typography>
                 ) : (
-                  week.scheduledRoutines
+                  [...week.scheduledRoutines]
                     .sort((a, b) => a.weekday - b.weekday)
                     .map((slot) => (
                       <Chip

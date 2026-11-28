@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { preconnect } from 'react-dom';
 
 import { CurrentUserProvider } from '@/features/current-user';
 import {
@@ -11,6 +12,7 @@ import {
   navigationItems,
 } from '@/features/navigation';
 import { sanitizeReturnTo } from '@/features/onboarding/utils/returnTo';
+import { apiUrl } from '@/lib/api/env';
 import { getCurrentUserServer, getNavigationFlagsServer } from '@/lib/api/server';
 
 /**
@@ -55,6 +57,13 @@ import { getCurrentUserServer, getNavigationFlagsServer } from '@/lib/api/server
  * this logic on the client.
  */
 export default async function AuthenticatedLayout({ children }: { children: ReactNode }) {
+  // Started before `/me` is awaited, not after: the flags endpoint is
+  // public and doesn't depend on who the user is, so waiting for `/me`
+  // first only stacked a second backend round trip onto every `/app`
+  // navigation. It never rejects (falls back to
+  // `FALLBACK_NAVIGATION_FLAGS`), so the redirect/error branches below
+  // can return early without leaving an unhandled rejection behind.
+  const navigationFlagsPromise = getNavigationFlagsServer();
   const result = await getCurrentUserServer();
 
   if (result.status === 'unauthenticated') {
@@ -82,7 +91,7 @@ export default async function AuthenticatedLayout({ children }: { children: Reac
     );
   }
 
-  const navigationFlags = await getNavigationFlagsServer();
+  const navigationFlags = await navigationFlagsPromise;
 
   const requestedItem =
     requestedPath &&
@@ -90,6 +99,12 @@ export default async function AuthenticatedLayout({ children }: { children: Reac
   if (requestedItem && navigationFlags[requestedItem.id] !== true) {
     redirect('/app');
   }
+
+  // Pages under `/app` load their data from the browser straight from
+  // the backend (another origin), so open that connection while the
+  // HTML is still streaming instead of on the first client `fetch`.
+  // `anonymous` matches those requests: bearer token, no cookies.
+  preconnect(new URL(apiUrl()).origin, { crossOrigin: 'anonymous' });
 
   return (
     <CurrentUserProvider initialCurrentUser={result.currentUser}>

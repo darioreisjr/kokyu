@@ -4,7 +4,7 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useTheme } from '@mui/material/styles';
-import { motion, type Variants } from 'motion/react';
+import { domAnimation, LazyMotion, m, type Variants } from 'framer-motion';
 import NextLink from 'next/link';
 
 import { KokyuButton } from '@/design-system/components';
@@ -67,59 +67,61 @@ export function NotFoundAnimation({
   };
 
   return (
-    <motion.div initial="hidden" animate="visible" variants={containerVariants}>
-      <Stack spacing={{ xs: 3, sm: 4 }} sx={{ alignItems: 'center', textAlign: 'center' }}>
-        <motion.div variants={itemVariants}>
-          <Box
-            sx={{
-              position: 'relative',
-              width: { xs: 160, sm: 200 },
-              height: { xs: 160, sm: 200 },
-            }}
-          >
-            <LostEmber reducedMotion={shouldReduceMotion} />
-          </Box>
-        </motion.div>
+    <LazyMotion features={domAnimation}>
+      <m.div initial="hidden" animate="visible" variants={containerVariants}>
+        <Stack spacing={{ xs: 3, sm: 4 }} sx={{ alignItems: 'center', textAlign: 'center' }}>
+          <m.div variants={itemVariants}>
+            <Box
+              sx={{
+                position: 'relative',
+                width: { xs: 160, sm: 200 },
+                height: { xs: 160, sm: 200 },
+              }}
+            >
+              <LostEmber reducedMotion={shouldReduceMotion} />
+            </Box>
+          </m.div>
 
-        <motion.div variants={itemVariants}>
-          <Typography
-            component="h1"
-            sx={{
-              fontFamily: 'var(--font-kokyu-mono)',
-              fontSize: '0.875rem',
-              fontVariantNumeric: 'tabular-nums',
-              color: palette.kokyu.text.muted,
-            }}
-          >
-            {code}
-          </Typography>
-        </motion.div>
-
-        <motion.div variants={itemVariants}>
-          <Typography component="h2" variant="h2" sx={{ color: 'text.primary' }}>
-            {title}
-          </Typography>
-        </motion.div>
-
-        <motion.div variants={itemVariants}>
-          <Stack spacing={1} sx={{ maxWidth: 440 }}>
-            <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-              {description}
+          <m.div variants={itemVariants}>
+            <Typography
+              component="h1"
+              sx={{
+                fontFamily: 'var(--font-kokyu-mono)',
+                fontSize: '0.875rem',
+                fontVariantNumeric: 'tabular-nums',
+                color: palette.kokyu.text.muted,
+              }}
+            >
+              {code}
             </Typography>
-            {hint ? (
-              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                {hint}
-              </Typography>
-            ) : null}
-          </Stack>
-        </motion.div>
+          </m.div>
 
-        <motion.div variants={itemVariants}>
-          <KokyuButton component={NextLink} href={ctaHref} size="large">
-            {ctaLabel}
-          </KokyuButton>
-        </motion.div>
-      </Stack>
-    </motion.div>
+          <m.div variants={itemVariants}>
+            <Typography component="h2" variant="h2" sx={{ color: 'text.primary' }}>
+              {title}
+            </Typography>
+          </m.div>
+
+          <m.div variants={itemVariants}>
+            <Stack spacing={1} sx={{ maxWidth: 440 }}>
+              <Typography variant="body1" sx={{ color: 'text.secondary' }}>
+                {description}
+              </Typography>
+              {hint ? (
+                <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                  {hint}
+                </Typography>
+              ) : null}
+            </Stack>
+          </m.div>
+
+          <m.div variants={itemVariants}>
+            <KokyuButton component={NextLink} href={ctaHref} size="large">
+              {ctaLabel}
+            </KokyuButton>
+          </m.div>
+        </Stack>
+      </m.div>
+    </LazyMotion>
   );
 }

@@ -1,5 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { calculateElapsedSeconds, focusStorage } from './focusStorage';
+import {
+  calculateElapsedSeconds,
+  FOCUS_STORAGE_KEY,
+  focusStorage,
+  LEGACY_FOCUS_STORAGE_KEY,
+} from './focusStorage';
+import { scheduleDb } from './scheduleMockDb';
 
 describe('focusStorage', () => {
   beforeEach(() => {
@@ -57,5 +63,56 @@ describe('focusStorage', () => {
     expect(calculateElapsedSeconds(resumed)).toBe(420); // 300 + 120
 
     vi.useRealTimers();
+  });
+
+  it('stores the active session in a versioned payload', () => {
+    const session = focusStorage.startSession({
+      sourceType: 'focus',
+      sourceId: 'src-1',
+      title: 'Foco',
+    });
+
+    const stored = JSON.parse(localStorage.getItem(FOCUS_STORAGE_KEY) ?? 'null');
+    expect(stored).toEqual({ version: 1, data: session });
+    expect(localStorage.getItem(LEGACY_FOCUS_STORAGE_KEY)).toBeNull();
+  });
+
+  it('migrates a session saved before versioning instead of losing it', () => {
+    const legacySession = focusStorage.startSession({
+      sourceType: 'focus',
+      sourceId: 'src-legacy',
+      title: 'Sessão antiga',
+    });
+    localStorage.clear();
+    scheduleDb.activeFocusSession = null;
+    localStorage.setItem(LEGACY_FOCUS_STORAGE_KEY, JSON.stringify(legacySession));
+
+    expect(focusStorage.loadActiveSession()).toEqual(legacySession);
+    expect(localStorage.getItem(LEGACY_FOCUS_STORAGE_KEY)).toBeNull();
+    expect(JSON.parse(localStorage.getItem(FOCUS_STORAGE_KEY) ?? 'null')).toEqual({
+      version: 1,
+      data: legacySession,
+    });
+  });
+
+  it('ignores a stored session from another schema version', () => {
+    scheduleDb.activeFocusSession = null;
+    localStorage.setItem(FOCUS_STORAGE_KEY, JSON.stringify({ version: 999, data: { id: 'x' } }));
+
+    expect(focusStorage.loadActiveSession()).toBeNull();
+  });
+
+  it('clears both keys when the session ends', () => {
+    const session = focusStorage.startSession({
+      sourceType: 'focus',
+      sourceId: 'src-1',
+      title: 'Foco',
+    });
+    localStorage.setItem(LEGACY_FOCUS_STORAGE_KEY, '{}');
+
+    focusStorage.cancelSession(session);
+
+    expect(localStorage.getItem(FOCUS_STORAGE_KEY)).toBeNull();
+    expect(localStorage.getItem(LEGACY_FOCUS_STORAGE_KEY)).toBeNull();
   });
 });

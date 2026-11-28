@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'motion/react';
+import { domAnimation, LazyMotion, m } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 import { useEffectiveReducedMotion } from '@/design-system/providers/MotionPreferenceProvider';
@@ -30,17 +30,19 @@ export function RecoveryOrb({ color, children, reducedMotion }: RecoveryOrbProps
   const shouldReduceMotion = useEffectiveReducedMotion(reducedMotion);
 
   return (
-    <motion.div
-      data-ember={color[400]}
-      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{
-        duration: msToSeconds(shouldReduceMotion ? duration.normal : duration.slower),
-        ease: motionEasing.enter,
-      }}
-      style={{ width: '100%', height: '100%' }}
-    >
-      {children}
-    </motion.div>
+    <LazyMotion features={domAnimation}>
+      <m.div
+        data-ember={color[400]}
+        initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{
+          duration: msToSeconds(shouldReduceMotion ? duration.normal : duration.slower),
+          ease: motionEasing.enter,
+        }}
+        style={{ width: '100%', height: '100%' }}
+      >
+        {children}
+      </m.div>
+    </LazyMotion>
   );
 }

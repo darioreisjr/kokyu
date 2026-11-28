@@ -8,7 +8,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 import Rating from '@mui/material/Rating';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { motion } from 'motion/react';
+import { domAnimation, LazyMotion, m } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
 import { KokyuButton, KokyuTextField } from '@/design-system/components';
@@ -79,20 +79,22 @@ export function GoalCompletionDialog({
     >
       <DialogTitle id="goal-completion-title">
         <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-          <motion.div
-            initial={shouldReduceMotion ? false : { scale: 0.6, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={
-              shouldReduceMotion
-                ? { duration: 0.01 }
-                : { type: 'spring', stiffness: 260, damping: 18 }
-            }
-          >
-            <EmojiEventsOutlinedIcon
-              aria-hidden="true"
-              sx={(theme) => ({ color: themePalette(theme).kokyu.feedback.success })}
-            />
-          </motion.div>
+          <LazyMotion features={domAnimation}>
+            <m.div
+              initial={shouldReduceMotion ? false : { scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0.01 }
+                  : { type: 'spring', stiffness: 260, damping: 18 }
+              }
+            >
+              <EmojiEventsOutlinedIcon
+                aria-hidden="true"
+                sx={(theme) => ({ color: themePalette(theme).kokyu.feedback.success })}
+              />
+            </m.div>
+          </LazyMotion>
           <Typography variant="labelLarge">Meta concluída</Typography>
         </Stack>
       </DialogTitle>

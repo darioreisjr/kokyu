@@ -55,7 +55,7 @@ export function GenerateShoppingListDialog({
 }: GenerateShoppingListDialogProps) {
   const [selectedInterval, setSelectedInterval] = useState<Interval>('semana');
   const [customStart, setCustomStart] = useState<Date | null>(new Date());
-  const [customEnd, setCustomEnd] = useState<Date | null>(addDays(new Date(), 6));
+  const [customEnd, setCustomEnd] = useState<Date | null>(() => addDays(new Date(), 6));
   const [summary, setSummary] = useState<ShoppingNeedsSummary | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 

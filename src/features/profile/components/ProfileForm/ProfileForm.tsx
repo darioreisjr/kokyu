@@ -4,7 +4,7 @@ import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import Stack from '@mui/material/Stack';
-import { motion } from 'motion/react';
+import { domAnimation, LazyMotion, m } from 'framer-motion';
 import { useWatch } from 'react-hook-form';
 
 import { KokyuButton } from '@/design-system/components';
@@ -59,84 +59,86 @@ export function ProfileForm({ profile }: ProfileFormProps) {
     !isSaving;
 
   return (
-    <motion.div
-      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: msToSeconds(duration.slow), ease: motionEasing.standard }}
-    >
-      <Box
-        component="form"
-        noValidate
-        onSubmit={onSubmit}
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', lg: 'minmax(260px, 320px) 1fr' },
-          gap: { xs: 5, lg: 6 },
-          alignItems: 'start',
-        }}
+    <LazyMotion features={domAnimation}>
+      <m.div
+        initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: msToSeconds(duration.slow), ease: motionEasing.standard }}
       >
-        <ProfileSummary
-          firstName={firstName ?? ''}
-          lastName={lastName ?? ''}
-          username={username ?? ''}
-          bio={bio ?? ''}
-          avatar={avatar}
-          disabled={isSaving}
-        />
-
-        <Stack spacing={4}>
-          <ProfileIdentityForm
-            control={control}
-            register={register}
-            errors={errors}
-            usernameAvailability={usernameAvailability}
-            firstNameValue={firstName ?? ''}
-            lastNameValue={lastName ?? ''}
-            usernameValue={username ?? ''}
-            bioValue={bio ?? ''}
+        <Box
+          component="form"
+          noValidate
+          onSubmit={onSubmit}
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', lg: 'minmax(260px, 320px) 1fr' },
+            gap: { xs: 5, lg: 6 },
+            alignItems: 'start',
+          }}
+        >
+          <ProfileSummary
+            firstName={firstName ?? ''}
+            lastName={lastName ?? ''}
+            username={username ?? ''}
+            bio={bio ?? ''}
+            avatar={avatar}
             disabled={isSaving}
           />
-          <Divider />
-          <ProfilePersonalInfoForm
-            control={control}
-            register={register}
-            errors={errors}
-            disabled={isSaving}
-          />
-          <Divider />
-          <ProfileAccountInfo email={profile.email} />
 
-          {saveError ? <Alert severity="error">{saveError}</Alert> : null}
+          <Stack spacing={4}>
+            <ProfileIdentityForm
+              control={control}
+              register={register}
+              errors={errors}
+              usernameAvailability={usernameAvailability}
+              firstNameValue={firstName ?? ''}
+              lastNameValue={lastName ?? ''}
+              usernameValue={username ?? ''}
+              bioValue={bio ?? ''}
+              disabled={isSaving}
+            />
+            <Divider />
+            <ProfilePersonalInfoForm
+              control={control}
+              register={register}
+              errors={errors}
+              disabled={isSaving}
+            />
+            <Divider />
+            <ProfileAccountInfo email={profile.email} />
 
-          <Stack
-            direction={{ xs: 'column', sm: 'row' }}
-            spacing={1.5}
-            sx={{ justifyContent: 'flex-end' }}
-          >
-            <KokyuButton
-              type="button"
-              variant="text"
-              size="large"
-              onClick={onDiscard}
-              disabled={!isDirty || isSaving}
-              sx={{ order: { xs: 2, sm: 1 } }}
+            {saveError ? <Alert severity="error">{saveError}</Alert> : null}
+
+            <Stack
+              direction={{ xs: 'column', sm: 'row' }}
+              spacing={1.5}
+              sx={{ justifyContent: 'flex-end' }}
             >
-              Descartar alterações
-            </KokyuButton>
-            <KokyuButton
-              type="submit"
-              variant="contained"
-              size="large"
-              loading={isSaving}
-              loadingLabel="Salvando"
-              disabled={!canSave}
-              sx={{ order: { xs: 1, sm: 2 } }}
-            >
-              Salvar alterações
-            </KokyuButton>
+              <KokyuButton
+                type="button"
+                variant="text"
+                size="large"
+                onClick={onDiscard}
+                disabled={!isDirty || isSaving}
+                sx={{ order: { xs: 2, sm: 1 } }}
+              >
+                Descartar alterações
+              </KokyuButton>
+              <KokyuButton
+                type="submit"
+                variant="contained"
+                size="large"
+                loading={isSaving}
+                loadingLabel="Salvando"
+                disabled={!canSave}
+                sx={{ order: { xs: 1, sm: 2 } }}
+              >
+                Salvar alterações
+              </KokyuButton>
+            </Stack>
           </Stack>
-        </Stack>
-      </Box>
-    </motion.div>
+        </Box>
+      </m.div>
+    </LazyMotion>
   );
 }

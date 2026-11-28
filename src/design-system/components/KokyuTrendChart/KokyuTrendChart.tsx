@@ -4,7 +4,7 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { motion } from 'motion/react';
+import { domAnimation, LazyMotion, m } from 'framer-motion';
 import { useMemo } from 'react';
 
 import { useEffectiveReducedMotion } from '../../providers/MotionPreferenceProvider';
@@ -114,20 +114,22 @@ export function KokyuTrendChart({
             fill={`color-mix(in srgb, ${themePalette(theme).kokyu.action.primary} 8%, transparent)`}
           />
         ) : null}
-        <motion.polyline
-          points={polylinePoints}
-          fill="none"
-          vectorEffect="non-scaling-stroke"
-          stroke={themePalette(theme).kokyu.action.primary}
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={shouldReduceMotion ? false : { pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={
-            shouldReduceMotion ? { duration: 0.01 } : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
-          }
-        />
+        <LazyMotion features={domAnimation}>
+          <m.polyline
+            points={polylinePoints}
+            fill="none"
+            vectorEffect="non-scaling-stroke"
+            stroke={themePalette(theme).kokyu.action.primary}
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={shouldReduceMotion ? false : { pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={
+              shouldReduceMotion ? { duration: 0.01 } : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+            }
+          />
+        </LazyMotion>
       </Box>
       <Stack
         direction="row"
