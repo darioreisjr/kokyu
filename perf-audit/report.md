@@ -149,3 +149,71 @@ As outras 67 regras foram classificadas como APLICÁVEL ou ADAPTÁVEL. Lista com
 Ponto de atenção na mudança de `sideEffects`: ela vale para o projeto inteiro. Se algum dia um módulo precisar ser
 importado só pelo efeito colateral (registrar algo, polyfill), ele precisa entrar na lista do `package.json`, senão o
 Turbopack pode descartá-lo. Isso está documentado no `AGENTS.md`.
+
+## 6. Segunda rodada (branch `perf/followups`)
+
+Itens decididos depois do PR #19. Comparação contra o `develop` após o merge do #19.
+
+### Bundle (First Load JS, gzip)
+
+| Rota                                 | Depois do #19 | Depois da 2ª rodada | Variação |
+| ------------------------------------ | ------------: | ------------------: | -------: |
+| Mediana das 96 rotas                 |      466,1 KB |            451,1 KB |   −3,2 % |
+| Rota mais pesada (`/app/metas/[id]`) |      575,1 KB |            560,0 KB |   −2,6 % |
+| Layout raiz (`/`)                    |      262,3 KB |            247,1 KB |   −5,8 % |
+| `/app`                               |      446,9 KB |            431,7 KB |   −3,4 % |
+| `/app/habitos`                       |      420,7 KB |            405,5 KB |   −3,6 % |
+| `/login`                             |      474,3 KB |            459,2 KB |   −3,2 % |
+| Soma de todos os chunks              |     2015,5 KB |           2001,2 KB |   −0,7 % |
+
+Nenhuma rota cresceu. Contra o baseline original (`d6b5358`), a mediana foi de 580,8 para 451,1 KB (−22,3 %).
+Orçamento do CI recalibrado para a nova medição + 5 % (`bundle-budget.json`).
+
+### Lighthouse (mobile, mediana de 3 execuções)
+
+| Rota               | Nota | LCP    | TBT    | CLS               |
+| ------------------ | ---- | ------ | ------ | ----------------- |
+| `/login`           | 76   | 4,71 s | 295 ms | **0,034 → 0,005** |
+| `/create-account`  | 72   | 5,28 s | 354 ms | 0,000             |
+| `/forgot-password` | 76   | 4,83 s | 268 ms | **0,020 → 0,000** |
+
+Dados em `lighthouse-followups.json`. Nota, LCP e TBT ficaram dentro da variação entre execuções em relação ao #19; o
+ganho desta rodada nas rotas públicas é o CLS.
+
+### Mudanças visuais intencionais
+
+- **Turnstile:** o container reserva a altura final do widget (72,6 px) desde o primeiro paint. Com o widget carregado o
+  layout é idêntico ao anterior (mesma altura medida local e em produção); antes do script chegar, aparece o espaço
+  vazio onde ele vai entrar, em vez de o card crescer depois.
+- **Preferências:** quem salvou tamanho de texto, densidade, sublinhado de links ou foco reforçado vê esses ajustes desde o
+  primeiro paint (antes: padrão até a hidratação). Sem preferências salvas, nada muda. Accent e cores de contraste
+  continuam aplicados na hidratação (vêm do tema MUI em JS).
+
+### Validação
+
+- Smoke visual (`smoke-visual.mjs`), com reduced motion e com animação completa (`SMOKE_MOTION=full`), incluindo a
+  navegação `/login` → `/create-account`: a troca para `framer-motion` + `LazyMotion` não muda nenhum pixel acima do
+  limiar (as diferenças de até 7 px na brasa animada da 404 aparecem também entre duas execuções do mesmo build).
+- As telas com Turnstile mudam só pelo espaço reservado, como descrito acima; 404 e `/reset-password` idênticas.
+- Script de preferências verificado no navegador: com "texto grande" salvo, `data-kokyu-text-size="large"` já está no
+  `<html>` quando o `<body>` começa a ser lido (fonte raiz 18 px desde o primeiro paint), sem erro de hidratação.
+
+### Commits
+
+| Commit    | Mensagem                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------- |
+| `ef18724` | perf(rendering): reserva a altura do widget Turnstile para eliminar o salto do card de auth |
+| `478e5f6` | perf(bundle): troca motion por framer-motion e usa m + LazyMotion com domAnimation          |
+| `96676e1` | chore(lint): bloqueia motion/react e o componente motion completo                           |
+| `4d4695d` | test(perf): smoke cobre navegação entre telas de auth e modo com animação completa          |
+| `17df49d` | perf(rendering): aplica as preferências visuais salvas no <html> antes do primeiro paint    |
+| `ed1b615` | fix(client): versiona a sessão de foco salva e migra o formato antigo                       |
+| `fc3b31f` | chore: versiona a skill vercel-react-best-practices usada na auditoria                      |
+
+### Roadmap (adiado por decisão)
+
+1. **`zod` → `zod/mini`** (B6): maior bloco restante nas telas com formulário; reescreve todos os schemas.
+2. **SWR ou React Query** (C4): quando os mocks virarem API real.
+3. **Streaming do shell de `/app`** (A6): exige redesenhar o gate de `/me` para decidir o redirect sem bloquear a UI.
+4. **Accent e contraste antes do primeiro paint** (resto do RD1): gerar o tema MUI como CSS vars por atributo
+   (`data-kokyu-accent`/`-contrast`) para o script de boot poder aplicá-los.
