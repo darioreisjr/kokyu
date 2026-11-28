@@ -78,7 +78,14 @@ export function KokyuAppShell({
     // the timing in any way that matters: this still resolves before
     // the browser's next paint.
     queueMicrotask(() => {
-      const stored = window.localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY);
+      // Storage access throws in private browsing / when site data is
+      // blocked — fall back to the media-query default instead.
+      let stored: string | null = null;
+      try {
+        stored = window.localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY);
+      } catch {
+        return;
+      }
       if (stored !== null) setCollapsedOverride(stored === 'true');
     });
   }, [isControlled]);
@@ -93,7 +100,12 @@ export function KokyuAppShell({
     }
     const next = !uncontrolledCollapsed;
     setCollapsedOverride(next);
-    window.localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, String(next));
+    try {
+      window.localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, String(next));
+    } catch {
+      // Quota/private-mode errors: the toggle still works for this
+      // session, it just isn't persisted.
+    }
   }
 
   const activeItem = [...items, ...bottomItems].find((item) =>
