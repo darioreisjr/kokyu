@@ -5,6 +5,7 @@ import Typography from '@mui/material/Typography';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale/pt-BR';
 
+import { KokyuEmber } from '@/design-system/components';
 import { themePalette } from '@/design-system/theme/useThemePalette';
 
 import { getEnabledMealTypes } from '../../constants/mealTypes';
@@ -45,18 +46,31 @@ export function DesktopWeekGrid({
       >
         <Box />
         {weekDays.map((day) => (
-          <Box key={toDateKey(day)} sx={{ textAlign: 'center', paddingBlock: 1 }}>
+          <Box
+            key={toDateKey(day)}
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 0.5,
+              paddingBlock: 1,
+            }}
+          >
             <Typography
               variant="labelMedium"
-              sx={(theme) => ({
-                color: isToday(day)
-                  ? themePalette(theme).kokyu.action.primary
-                  : themePalette(theme).kokyu.text.secondary,
-              })}
+              sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })}
             >
               {format(day, 'EEE', { locale: ptBR })}
             </Typography>
-            <Typography variant="labelLarge">{format(day, 'd')}</Typography>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              {isToday(day) ? <KokyuEmber size={6} /> : null}
+              <Typography
+                variant="labelLarge"
+                sx={{ fontFamily: 'var(--font-kokyu-mono)', fontVariantNumeric: 'tabular-nums' }}
+              >
+                {format(day, 'd')}
+              </Typography>
+            </Box>
           </Box>
         ))}
 

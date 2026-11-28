@@ -162,7 +162,7 @@ export function HabitProgressPage() {
           <CardContent>
             <Stack spacing={2.5}>
               <Typography variant="h5" sx={{ fontWeight: 500 }}>
-                Distribuição por Áreas da Vida
+                Distribuição por áreas da vida
               </Typography>
 
               <Grid container spacing={2}>

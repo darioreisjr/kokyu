@@ -64,7 +64,7 @@ export function TodayHabitsPage() {
         >
           <Stack spacing={0.5}>
             <Typography variant="h2" component="h1">
-              Hoje
+              Hábitos
             </Typography>
             <Typography variant="body1" color="text.secondary">
               Acompanhe sua consistência diária e execute suas rotinas no seu ritmo.

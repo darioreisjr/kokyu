@@ -1,7 +1,6 @@
 'use client';
 
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
-import RestaurantOutlinedIcon from '@mui/icons-material/RestaurantOutlined';
 import StarOutlinedIcon from '@mui/icons-material/StarOutlined';
 import StarOutlineOutlinedIcon from '@mui/icons-material/StarOutlineOutlined';
 import Alert from '@mui/material/Alert';
@@ -142,26 +141,17 @@ export function RecipeDetailPage({ recipeId }: RecipeDetailPageProps) {
 
   return (
     <Stack spacing={4}>
-      <Box
-        sx={(theme) => ({
-          aspectRatio: '16 / 7',
-          borderRadius: 2,
-          backgroundColor: themePalette(theme).kokyu.background.subtle,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundImage: recipe.imageUrl ? `url(${recipe.imageUrl})` : undefined,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        })}
-      >
-        {!recipe.imageUrl ? (
-          <RestaurantOutlinedIcon
-            aria-hidden="true"
-            sx={(theme) => ({ fontSize: 56, color: themePalette(theme).kokyu.text.muted })}
-          />
-        ) : null}
-      </Box>
+      {recipe.imageUrl ? (
+        <Box
+          sx={{
+            aspectRatio: '16 / 7',
+            borderRadius: 3,
+            backgroundImage: `url(${recipe.imageUrl})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        />
+      ) : null}
 
       <Stack
         direction={{ xs: 'column', sm: 'row' }}

@@ -1,5 +1,7 @@
 'use client';
 
+import { format, parseISO } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 import { useMemo, useState } from 'react';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -203,7 +205,7 @@ export function HabitCalendarPage() {
                 <Stack spacing={2.5}>
                   <Stack spacing={0.5}>
                     <Typography variant="h5" sx={{ fontWeight: 500 }}>
-                      {selectedDate}
+                      {format(parseISO(selectedDate), "d 'de' MMMM", { locale: ptBR })}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
                       Score do dia: {selectedDayScore.scorePercent}%
@@ -219,12 +221,13 @@ export function HabitCalendarPage() {
                       <Box
                         key={occ.habitId}
                         sx={(theme) => ({
-                          p: 1.5,
+                          py: 2.5,
+                          px: 3,
                           borderRadius: 2,
                           display: 'flex',
                           alignItems: 'center',
-                          gap: 1.5,
-                          backgroundColor: themePalette(theme).kokyu.surface.secondary,
+                          gap: 3,
+                          border: `1px solid ${themePalette(theme).kokyu.border.default}`,
                         })}
                       >
                         <HabitAreaIcon area={occ.habit.area} size="small" />
@@ -232,18 +235,17 @@ export function HabitCalendarPage() {
                           <Typography variant="body2" sx={{ fontWeight: 500 }}>
                             {occ.habit.name}
                           </Typography>
-                          <Typography variant="caption" color="text.secondary">
-                            {occ.status === 'completed'
+                        </Box>
+                        <Chip
+                          label={
+                            occ.status === 'completed'
                               ? 'Concluído'
                               : occ.status === 'skipped'
                                 ? 'Pulo neutro'
                                 : occ.isPaused
                                   ? 'Em pausa'
-                                  : 'Pendente'}
-                          </Typography>
-                        </Box>
-                        <Chip
-                          label={occ.status}
+                                  : 'Pendente'
+                          }
                           size="small"
                           color={occ.status === 'completed' ? 'success' : 'default'}
                         />
