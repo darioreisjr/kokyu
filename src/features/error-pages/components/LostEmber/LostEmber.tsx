@@ -2,7 +2,7 @@
 
 import Box from '@mui/material/Box';
 import { useTheme } from '@mui/material/styles';
-import { motion } from 'motion/react';
+import { domAnimation, LazyMotion, m } from 'framer-motion';
 
 import { useEffectiveReducedMotion } from '@/design-system/providers/MotionPreferenceProvider';
 import { themePalette } from '@/design-system/theme/useThemePalette';
@@ -49,17 +49,19 @@ export function LostEmber({ reducedMotion }: LostEmberProps) {
         strokeLinecap="round"
       />
       <circle cx="110" cy="130" r="4" fill={palette.kokyu.border.strong} />
-      <motion.circle
-        r="9"
-        fill={hinokami[400]}
-        initial={shouldReduceMotion ? { cx: 196, cy: 44 } : { cx: 110, cy: 130 }}
-        animate={{ cx: 196, cy: 44 }}
-        transition={
-          shouldReduceMotion
-            ? { duration: 0 }
-            : { duration: 1.2, delay: 0.2, ease: motionEasing.enter }
-        }
-      />
+      <LazyMotion features={domAnimation}>
+        <m.circle
+          r="9"
+          fill={hinokami[400]}
+          initial={shouldReduceMotion ? { cx: 196, cy: 44 } : { cx: 110, cy: 130 }}
+          animate={{ cx: 196, cy: 44 }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : { duration: 1.2, delay: 0.2, ease: motionEasing.enter }
+          }
+        />
+      </LazyMotion>
     </Box>
   );
 }

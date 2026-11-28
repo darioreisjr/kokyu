@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, motion, type Variants } from 'motion/react';
+import { AnimatePresence, domAnimation, LazyMotion, m, type Variants } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
 
@@ -146,24 +146,26 @@ export function AuthTransition({ children }: { children: ReactNode }) {
     : { duration: pageTransitionMotion.duration, ease: pageTransitionMotion.enterEase };
 
   return (
-    <AnimatePresence
-      mode="popLayout"
-      initial={false}
-      custom={transitionKind}
-      onExitComplete={focusNewHeading}
-    >
-      <motion.div
-        key={pathname}
+    <LazyMotion features={domAnimation}>
+      <AnimatePresence
+        mode="popLayout"
+        initial={false}
         custom={transitionKind}
-        initial="initial"
-        animate="animate"
-        exit="exit"
-        variants={variants}
-        transition={transition}
-        style={{ minHeight: '100dvh', overflowX: 'hidden' }}
+        onExitComplete={focusNewHeading}
       >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+        <m.div
+          key={pathname}
+          custom={transitionKind}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+          variants={variants}
+          transition={transition}
+          style={{ minHeight: '100dvh', overflowX: 'hidden' }}
+        >
+          {children}
+        </m.div>
+      </AnimatePresence>
+    </LazyMotion>
   );
 }

@@ -9,7 +9,7 @@ import List from '@mui/material/List';
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
-import { motion } from 'motion/react';
+import { domAnimation, LazyMotion, m } from 'framer-motion';
 
 import { useEffectiveReducedMotion } from '../../providers/MotionPreferenceProvider';
 import { navigationTokens } from '../../tokens/component/navigation';
@@ -54,167 +54,171 @@ export function Sidebar({
   const shouldReduceMotion = useEffectiveReducedMotion();
 
   return (
-    <motion.aside
-      aria-label="Barra lateral"
-      initial={false}
-      animate={{
-        width: collapsed ? navigationTokens.sidebar.collapsedWidth : navigationTokens.sidebar.width,
-      }}
-      transition={{
-        duration: shouldReduceMotion ? 0 : sidebarCollapseMotion.duration,
-        ease: sidebarCollapseMotion.ease,
-      }}
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        flexShrink: 0,
-        height: '100dvh',
-        position: 'sticky',
-        top: 0,
-        overflow: 'hidden',
-        backgroundColor: sumi[1000],
-        color: darkColorTokens.text.primary,
-        borderInlineEnd: `1px solid ${darkColorTokens.border.subtle}`,
-      }}
-    >
-      <div
+    <LazyMotion features={domAnimation}>
+      <m.aside
+        aria-label="Barra lateral"
+        initial={false}
+        animate={{
+          width: collapsed
+            ? navigationTokens.sidebar.collapsedWidth
+            : navigationTokens.sidebar.width,
+        }}
+        transition={{
+          duration: shouldReduceMotion ? 0 : sidebarCollapseMotion.duration,
+          ease: sidebarCollapseMotion.ease,
+        }}
         style={{
           display: 'flex',
-          flexDirection: collapsed ? 'column' : 'row',
-          alignItems: 'center',
-          justifyContent: collapsed ? 'center' : 'space-between',
-          gap: collapsed ? 8 : 0,
-          minHeight: 64,
-          padding: collapsed ? '16px 0 8px' : '0 12px 0 24px',
+          flexDirection: 'column',
           flexShrink: 0,
+          height: '100dvh',
+          position: 'sticky',
+          top: 0,
+          overflow: 'hidden',
+          backgroundColor: sumi[1000],
+          color: darkColorTokens.text.primary,
+          borderInlineEnd: `1px solid ${darkColorTokens.border.subtle}`,
         }}
       >
-        <KokyuLogo size="md" markOnly={collapsed} />
-        <Tooltip
-          title={collapsed ? 'Expandir menu' : 'Recolher menu'}
-          placement={collapsed ? 'right' : 'bottom'}
-        >
-          <IconButton
-            onClick={onToggleCollapse}
-            aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'}
-            aria-expanded={!collapsed}
-            size="small"
-            sx={{
-              color: darkColorTokens.icon.secondary,
-              borderRadius: 2,
-              '&:hover': {
-                color: darkColorTokens.icon.primary,
-                backgroundColor: darkColorTokens.background.subtle,
-              },
-              '&:focus-visible': {
-                outline: `2px solid ${darkColorTokens.border.focus}`,
-                outlineOffset: '2px',
-              },
-            }}
-          >
-            {collapsed ? (
-              <KeyboardDoubleArrowRightRoundedIcon sx={{ fontSize: 18 }} />
-            ) : (
-              <KeyboardDoubleArrowLeftRoundedIcon sx={{ fontSize: 18 }} />
-            )}
-          </IconButton>
-        </Tooltip>
-      </div>
-
-      <nav
-        aria-label="Navegação principal"
-        style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden' }}
-      >
-        <List
-          component="div"
-          sx={{
+        <div
+          style={{
             display: 'flex',
-            flexDirection: 'column',
-            gap: navigationTokens.item.gap,
-            paddingInline: 1.5,
-            paddingBlock: 1,
+            flexDirection: collapsed ? 'column' : 'row',
+            alignItems: 'center',
+            justifyContent: collapsed ? 'center' : 'space-between',
+            gap: collapsed ? 8 : 0,
+            minHeight: 64,
+            padding: collapsed ? '16px 0 8px' : '0 12px 0 24px',
+            flexShrink: 0,
           }}
         >
-          {items.map((item) => (
-            <NavigationItem
-              key={item.id}
-              icon={item.icon}
-              label={item.label}
-              href={item.href}
-              active={isNavigationItemActive(pathname, item.href)}
-              collapsed={collapsed}
-              locked={item.locked}
-            />
-          ))}
-        </List>
-      </nav>
-
-      <div style={{ flexShrink: 0 }}>
-        <Divider sx={{ borderColor: darkColorTokens.border.subtle }} />
-        {user ? (
-          <>
-            <Stack
-              direction="row"
-              spacing={1.5}
+          <KokyuLogo size="md" markOnly={collapsed} />
+          <Tooltip
+            title={collapsed ? 'Expandir menu' : 'Recolher menu'}
+            placement={collapsed ? 'right' : 'bottom'}
+          >
+            <IconButton
+              onClick={onToggleCollapse}
+              aria-label={collapsed ? 'Expandir menu' : 'Recolher menu'}
+              aria-expanded={!collapsed}
+              size="small"
               sx={{
-                alignItems: 'center',
-                justifyContent: collapsed ? 'center' : 'flex-start',
-                padding: collapsed ? '12px 8px' : '12px 20px',
-                minWidth: 0,
+                color: darkColorTokens.icon.secondary,
+                borderRadius: 2,
+                '&:hover': {
+                  color: darkColorTokens.icon.primary,
+                  backgroundColor: darkColorTokens.background.subtle,
+                },
+                '&:focus-visible': {
+                  outline: `2px solid ${darkColorTokens.border.focus}`,
+                  outlineOffset: '2px',
+                },
               }}
             >
-              <Tooltip title={collapsed ? user.name : ''} placement="right">
-                <span>
-                  <KokyuAvatar
-                    src={user.avatarUrl}
-                    alt={user.name}
-                    initials={user.initials}
-                    size="xs"
-                  />
-                </span>
-              </Tooltip>
-              {!collapsed ? (
-                <Typography
-                  variant="body2"
-                  noWrap
-                  sx={{ color: darkColorTokens.text.primary, fontWeight: 500, minWidth: 0 }}
-                >
-                  {user.name}
-                </Typography>
-              ) : null}
-            </Stack>
-            <Divider sx={{ borderColor: darkColorTokens.border.subtle }} />
-          </>
-        ) : null}
-        <List
-          component="div"
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: navigationTokens.item.gap,
-            paddingInline: 1.5,
-            paddingBlock: 1.5,
-          }}
+              {collapsed ? (
+                <KeyboardDoubleArrowRightRoundedIcon sx={{ fontSize: 18 }} />
+              ) : (
+                <KeyboardDoubleArrowLeftRoundedIcon sx={{ fontSize: 18 }} />
+              )}
+            </IconButton>
+          </Tooltip>
+        </div>
+
+        <nav
+          aria-label="Navegação principal"
+          style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden' }}
         >
-          {bottomItems.map((item) => (
+          <List
+            component="div"
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: navigationTokens.item.gap,
+              paddingInline: 1.5,
+              paddingBlock: 1,
+            }}
+          >
+            {items.map((item) => (
+              <NavigationItem
+                key={item.id}
+                icon={item.icon}
+                label={item.label}
+                href={item.href}
+                active={isNavigationItemActive(pathname, item.href)}
+                collapsed={collapsed}
+                locked={item.locked}
+              />
+            ))}
+          </List>
+        </nav>
+
+        <div style={{ flexShrink: 0 }}>
+          <Divider sx={{ borderColor: darkColorTokens.border.subtle }} />
+          {user ? (
+            <>
+              <Stack
+                direction="row"
+                spacing={1.5}
+                sx={{
+                  alignItems: 'center',
+                  justifyContent: collapsed ? 'center' : 'flex-start',
+                  padding: collapsed ? '12px 8px' : '12px 20px',
+                  minWidth: 0,
+                }}
+              >
+                <Tooltip title={collapsed ? user.name : ''} placement="right">
+                  <span>
+                    <KokyuAvatar
+                      src={user.avatarUrl}
+                      alt={user.name}
+                      initials={user.initials}
+                      size="xs"
+                    />
+                  </span>
+                </Tooltip>
+                {!collapsed ? (
+                  <Typography
+                    variant="body2"
+                    noWrap
+                    sx={{ color: darkColorTokens.text.primary, fontWeight: 500, minWidth: 0 }}
+                  >
+                    {user.name}
+                  </Typography>
+                ) : null}
+              </Stack>
+              <Divider sx={{ borderColor: darkColorTokens.border.subtle }} />
+            </>
+          ) : null}
+          <List
+            component="div"
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: navigationTokens.item.gap,
+              paddingInline: 1.5,
+              paddingBlock: 1.5,
+            }}
+          >
+            {bottomItems.map((item) => (
+              <NavigationItem
+                key={item.id}
+                icon={item.icon}
+                label={item.label}
+                href={item.href}
+                active={isNavigationItemActive(pathname, item.href)}
+                collapsed={collapsed}
+                locked={item.locked}
+              />
+            ))}
             <NavigationItem
-              key={item.id}
-              icon={item.icon}
-              label={item.label}
-              href={item.href}
-              active={isNavigationItemActive(pathname, item.href)}
+              icon={LogoutOutlinedIcon}
+              label={logoutLabel}
+              onClick={onLogout}
               collapsed={collapsed}
-              locked={item.locked}
             />
-          ))}
-          <NavigationItem
-            icon={LogoutOutlinedIcon}
-            label={logoutLabel}
-            onClick={onLogout}
-            collapsed={collapsed}
-          />
-        </List>
-      </div>
-    </motion.aside>
+          </List>
+        </div>
+      </m.aside>
+    </LazyMotion>
   );
 }
