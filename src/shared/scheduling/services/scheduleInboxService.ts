@@ -3,7 +3,9 @@ import { generateScheduleId, scheduleDb } from './scheduleMockDb';
 
 export const scheduleInboxService = {
   async getInboxItems(): Promise<ScheduleInboxItem[]> {
-    return scheduleDb.inboxItems.sort(
+    // A sorted copy: sorting `inboxItems` in place would also hand callers
+    // the store's own array, which later `create`/`delete` calls mutate.
+    return [...scheduleDb.inboxItems].sort(
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     );
   },
