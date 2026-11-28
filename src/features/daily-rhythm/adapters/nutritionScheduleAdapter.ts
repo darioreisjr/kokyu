@@ -8,8 +8,10 @@ export const nutritionScheduleAdapter: ScheduleSourceAdapter = {
   label: 'Nutrição',
 
   async getEntriesForDate(date: string): Promise<ScheduleEntry[]> {
-    const meals = await mealPlanService.getDailyMeals(date);
-    const mealTypes = await mealPlanService.getMealTypes();
+    const [meals, mealTypes] = await Promise.all([
+      mealPlanService.getDailyMeals(date),
+      mealPlanService.getMealTypes(),
+    ]);
     const typeMap = new Map(mealTypes.map((t) => [t.id, t]));
 
     return meals.map((meal) => {
