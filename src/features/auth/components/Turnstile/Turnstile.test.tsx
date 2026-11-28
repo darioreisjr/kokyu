@@ -55,6 +55,9 @@ describe('Turnstile', () => {
     );
     expect(onVerify).toHaveBeenCalledWith('captcha-token-123');
     expect(container.firstChild).not.toBeNull();
+    // Space for the widget is reserved before the script loads, so the
+    // auth card doesn't shift when it appears.
+    expect(container.querySelector('div')).toHaveStyle({ minHeight: '72.6px' });
 
     delete window.turnstile;
     vi.unstubAllEnvs();

@@ -28,6 +28,16 @@ declare global {
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 /**
+ * Height the container ends up with once the widget renders: the
+ * widget's 65px iframe sits inline, so the line box adds its descent
+ * below it (measured 72.59px with this app's CSS, locally and in
+ * production). Reserving it up front keeps the auth card from jumping
+ * when the script loads (it was the page's whole layout shift), while
+ * the final layout stays exactly what it was.
+ */
+const WIDGET_CONTAINER_MIN_HEIGHT = '72.6px';
+
+/**
  * Cloudflare Turnstile widget for signup/login/forgot-password — see
  * kokyu-sam's docs/security.md. Renders via Turnstile's explicit JS API
  * (`render=explicit`) instead of its auto-render `cf-turnstile` div, so
@@ -88,7 +98,7 @@ export function Turnstile({ onVerify, onExpire }: TurnstileProps) {
         strategy="afterInteractive"
         onReady={() => setScriptLoaded(true)}
       />
-      <div ref={containerRef} id={containerId} />
+      <div ref={containerRef} id={containerId} style={{ minHeight: WIDGET_CONTAINER_MIN_HEIGHT }} />
     </>
   );
 }
