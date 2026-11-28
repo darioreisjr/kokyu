@@ -31,10 +31,32 @@ const eslintConfig = defineConfig([
             '@mui/x-date-pickers',
             '@mui/system',
             '@mui/utils',
-          ].map((name) => ({
-            name,
-            message: `Import from the component's own path (e.g. '${name}/Button') instead of the package barrel.`,
-          })),
+          ]
+            .map((name) => ({
+              name,
+              message: `Import from the component's own path (e.g. '${name}/Button') instead of the package barrel.`,
+            }))
+            .concat([
+              // Animations use `m` + `LazyMotion` with `domAnimation`: the
+              // full `motion` component also ships drag, pan and layout
+              // projection (~15 KB gzip on every route), which the app
+              // doesn't use.
+              {
+                name: 'framer-motion',
+                importNames: ['motion'],
+                message:
+                  'Use `m` inside `<LazyMotion features={domAnimation}>` instead of `motion`.',
+              },
+            ]),
+          patterns: [
+            {
+              // `motion/react` keeps the full `motion` component in the
+              // bundle even when only `m` is imported (it reads
+              // `fm.motion` at module scope), so the package isn't used.
+              regex: '^motion(/|$)',
+              message: "Import from 'framer-motion' (same library) and use `m` + `LazyMotion`.",
+            },
+          ],
         },
       ],
       'react-hooks/exhaustive-deps': 'error',
