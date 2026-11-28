@@ -3,6 +3,7 @@ export { ProfileForm } from './components/ProfileForm/ProfileForm';
 export { ProfileSummary } from './components/ProfileSummary/ProfileSummary';
 export { ProfileAvatar } from './components/ProfileAvatar/ProfileAvatar';
 export { AvatarCropDialog } from './components/AvatarCropDialog/AvatarCropDialog';
+export { LazyAvatarCropDialog } from './components/AvatarCropDialog/LazyAvatarCropDialog';
 export { ProfileIdentityForm } from './components/ProfileIdentityForm/ProfileIdentityForm';
 export { ProfilePersonalInfoForm } from './components/ProfilePersonalInfoForm/ProfilePersonalInfoForm';
 export { ProfileAccountInfo } from './components/ProfileAccountInfo/ProfileAccountInfo';

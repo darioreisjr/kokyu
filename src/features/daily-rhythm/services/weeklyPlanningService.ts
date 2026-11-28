@@ -30,9 +30,17 @@ export const weeklyPlanningService = {
     let totalAvailableMinutes = 0;
     let overloadedDaysCount = 0;
 
-    for (const d of days) {
+    // All seven days are independent reads (each one reaches the backend
+    // through the leisure adapter), so they're fetched concurrently
+    // instead of one round trip after another; `Promise.all` keeps them
+    // in `days` order for the aggregation below.
+    const daySchedules = await Promise.all(
+      days.map((d) => dailyRhythmService.getDaySchedule(format(d, 'yyyy-MM-dd'))),
+    );
+
+    for (const [index, d] of days.entries()) {
       const dateStr = format(d, 'yyyy-MM-dd');
-      const daySchedule = await dailyRhythmService.getDaySchedule(dateStr);
+      const daySchedule = daySchedules[index]!;
 
       totalPlannedMinutes += daySchedule.capacity.plannedWorkloadMinutes;
       totalAvailableMinutes += daySchedule.capacity.availableMinutes;

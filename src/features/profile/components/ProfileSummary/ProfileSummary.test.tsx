@@ -86,7 +86,7 @@ describe('ProfileSummary', () => {
     expect(screen.getByText('Uma bio qualquer')).toBeInTheDocument();
   });
 
-  it('opens the crop dialog when the avatar has a pending crop source', () => {
+  it('opens the crop dialog when the avatar has a pending crop source', async () => {
     render(
       <ProfileSummary
         firstName="Dario"
@@ -97,6 +97,6 @@ describe('ProfileSummary', () => {
       />,
     );
 
-    expect(screen.getByRole('dialog', { name: 'Ajustar foto' })).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: 'Ajustar foto' })).toBeInTheDocument();
   });
 });

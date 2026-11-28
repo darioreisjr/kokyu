@@ -8,8 +8,10 @@ export const habitScheduleAdapter: ScheduleSourceAdapter = {
   label: 'Hábitos',
 
   async getEntriesForDate(date: string): Promise<ScheduleEntry[]> {
-    const habits = await habitService.getHabits();
-    const logs = await habitService.getHabitLogs();
+    const [habits, logs] = await Promise.all([
+      habitService.getHabits(),
+      habitService.getHabitLogs(),
+    ]);
     const today = new Date().toISOString().split('T')[0]!;
 
     const occurrences = deriveHabitOccurrencesForDate(habits, date, logs, today, 1);

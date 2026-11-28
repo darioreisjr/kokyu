@@ -18,7 +18,7 @@ import {
 import { themePalette } from '@/design-system/theme/useThemePalette';
 import { authText, calculateAge, type UsernameAvailability } from '@/features/auth';
 import {
-  AvatarCropDialog,
+  LazyAvatarCropDialog,
   ProfileAvatar,
   countries,
   profileConfig,
@@ -204,7 +204,7 @@ export function OnboardingForm({ currentUser, returnTo = null }: OnboardingFormP
           disabled={isSubmitting}
           size="md"
         />
-        <AvatarCropDialog
+        <LazyAvatarCropDialog
           open={Boolean(avatar.cropSource)}
           imageSrc={avatar.cropSource}
           onCancel={avatar.onCancelCrop}

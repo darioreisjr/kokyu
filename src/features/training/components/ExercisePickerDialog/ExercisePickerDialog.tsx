@@ -22,6 +22,11 @@ import { useExercises } from '../../hooks/useExercises';
 import type { Exercise } from '../../types';
 import { filterExercises, sortExercisesByName } from '../../utils/exerciseFilters';
 
+// Module-level so the default is the same array on every render — an
+// inline `= []` default would be a new reference each time and bust the
+// `useMemo` below on every keystroke/parent render.
+const NO_EXCLUDED_IDS: string[] = [];
+
 export interface ExercisePickerDialogProps {
   open: boolean;
   onClose: () => void;
@@ -34,7 +39,7 @@ export function ExercisePickerDialog({
   open,
   onClose,
   onSelect,
-  excludeIds = [],
+  excludeIds = NO_EXCLUDED_IDS,
 }: ExercisePickerDialogProps) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('sm'));
@@ -42,8 +47,9 @@ export function ExercisePickerDialog({
   const [search, setSearch] = useState('');
 
   const results = useMemo(() => {
+    const excluded = new Set(excludeIds);
     const filtered = filterExercises(exercises, { search }).filter(
-      (exercise) => !excludeIds.includes(exercise.id),
+      (exercise) => !excluded.has(exercise.id),
     );
     return sortExercisesByName(filtered);
   }, [exercises, search, excludeIds]);
