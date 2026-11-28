@@ -6,7 +6,7 @@ import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, domAnimation, LazyMotion, m } from 'framer-motion';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, type ComponentType } from 'react';
 
@@ -185,20 +185,22 @@ function SettingsPageContent() {
             <Typography variant="labelLarge">{activeCategoryLabel}</Typography>
           </Box>
 
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={activeCategory}
-              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-              transition={{
-                duration: pageTransitionMotion.duration,
-                ease: pageTransitionMotion.enterEase,
-              }}
-            >
-              <ActiveCategoryComponent />
-            </motion.div>
-          </AnimatePresence>
+          <LazyMotion features={domAnimation}>
+            <AnimatePresence mode="wait" initial={false}>
+              <m.div
+                key={activeCategory}
+                initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                transition={{
+                  duration: pageTransitionMotion.duration,
+                  ease: pageTransitionMotion.enterEase,
+                }}
+              >
+                <ActiveCategoryComponent />
+              </m.div>
+            </AnimatePresence>
+          </LazyMotion>
         </Box>
       </Box>
     </Stack>

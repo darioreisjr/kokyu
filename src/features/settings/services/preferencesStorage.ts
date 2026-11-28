@@ -4,7 +4,7 @@ import type { UserPreferences } from '../types/preferences.types';
 /** Bump when `UserPreferences`'s shape changes in a way older stored data can't safely merge into. */
 export const PREFERENCES_SCHEMA_VERSION = 1;
 
-const STORAGE_KEY = 'kokyu:preferences';
+export const PREFERENCES_STORAGE_KEY = 'kokyu:preferences';
 
 interface StoredPreferences {
   version: number;
@@ -55,7 +55,7 @@ export const preferencesStorage = {
   load(): UserPreferences {
     if (typeof window === 'undefined') return defaultPreferences;
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = window.localStorage.getItem(PREFERENCES_STORAGE_KEY);
       if (!raw) return defaultPreferences;
 
       const parsed = JSON.parse(raw) as Partial<StoredPreferences> | null;
@@ -90,7 +90,7 @@ export const preferencesStorage = {
         version: PREFERENCES_SCHEMA_VERSION,
         data: preferences,
       };
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      window.localStorage.setItem(PREFERENCES_STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // Quota exceeded, private-mode restrictions, etc. — preferences
       // still work for the rest of the session, just don't persist.
@@ -100,7 +100,7 @@ export const preferencesStorage = {
   clear(): void {
     if (typeof window === 'undefined') return;
     try {
-      window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem(PREFERENCES_STORAGE_KEY);
     } catch {
       // no-op — nothing meaningful to recover from here.
     }
@@ -119,7 +119,7 @@ export const preferencesStorage = {
   hasStored(): boolean {
     if (typeof window === 'undefined') return false;
     try {
-      return window.localStorage.getItem(STORAGE_KEY) !== null;
+      return window.localStorage.getItem(PREFERENCES_STORAGE_KEY) !== null;
     } catch {
       return false;
     }

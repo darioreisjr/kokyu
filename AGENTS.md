@@ -23,6 +23,7 @@ Rules from Vercel's `react-best-practices` that apply to this codebase (Next.js 
 - `package.json` declares `"sideEffects": ["*.css"]`. That is what lets Turbopack drop unused re-exports from our barrels (`@/design-system/components`, `@/features/*`). Never import a module only for its side effects (other than CSS); if one ever has to, add it to that list.
 - MUI is imported by path (`@mui/material/Button`), never from a package root. ESLint enforces it (`no-restricted-imports`).
 - `date-fns` from the root is fine (Next optimizes it automatically).
+- Animations import from `framer-motion` (not `motion/react`, which keeps the full `motion` component in the bundle no matter what you import) and use `m.*` inside `<LazyMotion features={domAnimation}>`, wrapping the outermost animated element in the component (see `Sidebar`). The app uses no `layout`/`drag`, so `domAnimation` is enough. ESLint blocks `motion/*` and the full `motion` component.
 - Heavy UI that only appears after a user action (dialogs with heavy deps, editors) loads with `next/dynamic` + `ssr: false` and a preload (idle or on intent). Pattern: `src/features/profile/components/AvatarCropDialog/LazyAvatarCropDialog.tsx`.
 - CI fails if client JS grows more than 5% over `perf-audit/bundle-budget.json` (`node perf-audit/measure-bundle.mjs --budget perf-audit/bundle-budget.json`). If growth is intended, update the budget in the same PR and say why.
 
@@ -35,9 +36,13 @@ Rules from Vercel's `react-best-practices` that apply to this codebase (Next.js 
 - `useState(() => expensive())` for initial values computed from dates, storage or data.
 - Never define components inside components (`react/no-unstable-nested-components` is an error), and `react-hooks/exhaustive-deps` is an error.
 
+**First paint**
+
+- Anything that depends on client-only state and changes layout must be right on the first paint: reserve space for late widgets (see `Turnstile`), and apply saved preferences from the inline boot script in `src/app/layout.tsx` (`getPreferencesBootScript`). A new CSS-driven preference attribute goes into that script too.
+
 **Browser storage**
 
-- Every `localStorage`/`sessionStorage` access is wrapped in try/catch. New stores use a versioned payload (`{ version, data }`) like `preferencesStorage`.
+- Every `localStorage`/`sessionStorage` access is wrapped in try/catch. New stores use a versioned payload (`{ version, data }`) like `preferencesStorage`. Changing an existing key or format migrates the old one on first read instead of dropping it (see `focusStorage`).
 
 **JavaScript**
 

@@ -2,7 +2,7 @@
 
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, domAnimation, LazyMotion, m } from 'framer-motion';
 import { useRef, type ChangeEvent } from 'react';
 
 import { KokyuAvatar, KokyuButton, type KokyuAvatarSize } from '@/design-system/components';
@@ -67,21 +67,23 @@ export function ProfileAvatar({
 
   return (
     <Stack spacing={1.5} sx={{ alignItems: 'center' }}>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={previewUrl ?? 'fallback'}
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: msToSeconds(duration.normal), ease: motionEasing.standard }}
-        >
-          <KokyuAvatar
-            src={previewUrl}
-            alt={previewUrl ? `Foto de perfil de ${fullName}` : undefined}
-            initials={initials}
-            size={size}
-          />
-        </motion.div>
-      </AnimatePresence>
+      <LazyMotion features={domAnimation}>
+        <AnimatePresence mode="wait" initial={false}>
+          <m.div
+            key={previewUrl ?? 'fallback'}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: msToSeconds(duration.normal), ease: motionEasing.standard }}
+          >
+            <KokyuAvatar
+              src={previewUrl}
+              alt={previewUrl ? `Foto de perfil de ${fullName}` : undefined}
+              initials={initials}
+              size={size}
+            />
+          </m.div>
+        </AnimatePresence>
+      </LazyMotion>
 
       {error ? (
         <Typography
