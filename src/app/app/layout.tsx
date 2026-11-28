@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { preconnect } from 'react-dom';
 
 import { CurrentUserProvider } from '@/features/current-user';
 import {
@@ -11,6 +12,7 @@ import {
   navigationItems,
 } from '@/features/navigation';
 import { sanitizeReturnTo } from '@/features/onboarding/utils/returnTo';
+import { apiUrl } from '@/lib/api/env';
 import { getCurrentUserServer, getNavigationFlagsServer } from '@/lib/api/server';
 
 /**
@@ -97,6 +99,12 @@ export default async function AuthenticatedLayout({ children }: { children: Reac
   if (requestedItem && navigationFlags[requestedItem.id] !== true) {
     redirect('/app');
   }
+
+  // Pages under `/app` load their data from the browser straight from
+  // the backend (another origin), so open that connection while the
+  // HTML is still streaming instead of on the first client `fetch`.
+  // `anonymous` matches those requests: bearer token, no cookies.
+  preconnect(new URL(apiUrl()).origin, { crossOrigin: 'anonymous' });
 
   return (
     <CurrentUserProvider initialCurrentUser={result.currentUser}>
