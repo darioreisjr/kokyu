@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 import { themePalette } from '@/design-system/theme/useThemePalette';
 
 import type { UseAvatarEditorResult } from '../../hooks/useAvatarEditor';
-import { AvatarCropDialog } from '../AvatarCropDialog/AvatarCropDialog';
+import { LazyAvatarCropDialog } from '../AvatarCropDialog/LazyAvatarCropDialog';
 import { ProfileAvatar } from '../ProfileAvatar/ProfileAvatar';
 
 export interface ProfileSummaryProps {
@@ -70,7 +70,7 @@ export function ProfileSummary({
         </Typography>
       ) : null}
 
-      <AvatarCropDialog
+      <LazyAvatarCropDialog
         open={Boolean(avatar.cropSource)}
         imageSrc={avatar.cropSource}
         onCancel={avatar.onCancelCrop}
