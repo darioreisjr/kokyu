@@ -19,6 +19,26 @@ const eslintConfig = defineConfig([
         'error',
         { prefer: 'type-imports', fixStyle: 'inline-type-imports' },
       ],
+      // Performance guards (see the "Performance" section of AGENTS.md).
+      // MUI's package roots are barrels re-exporting thousands of modules;
+      // the codebase already imports every component by path.
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            '@mui/material',
+            '@mui/icons-material',
+            '@mui/x-date-pickers',
+            '@mui/system',
+            '@mui/utils',
+          ].map((name) => ({
+            name,
+            message: `Import from the component's own path (e.g. '${name}/Button') instead of the package barrel.`,
+          })),
+        },
+      ],
+      'react-hooks/exhaustive-deps': 'error',
+      'react/no-unstable-nested-components': 'error',
     },
   },
   prettierConfig, // Override default ignores of eslint-config-next.
