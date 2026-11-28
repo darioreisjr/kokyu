@@ -6,7 +6,7 @@ describe('TodayHabitsPage', () => {
   it('renders today page title and action buttons', () => {
     render(<TodayHabitsPage />);
 
-    expect(screen.getByRole('heading', { name: 'Hoje' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Hábitos' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Novo hábito' })).toBeInTheDocument();
   });
 });

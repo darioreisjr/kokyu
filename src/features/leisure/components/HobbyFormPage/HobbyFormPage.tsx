@@ -42,7 +42,7 @@ export function HobbyFormPage() {
   }
 
   return (
-    <Stack spacing={3}>
+    <Stack spacing={3} sx={{ width: '100%', maxWidth: 560, mx: 'auto', alignSelf: 'center' }}>
       <Typography variant="h2" component="h1">
         Novo hobby
       </Typography>

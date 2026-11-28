@@ -172,7 +172,13 @@ export function PlanEntryFormPage({ mode, initialEntry, defaultDate }: PlanEntry
   }
 
   return (
-    <Stack component="form" spacing={3} onSubmit={handleSubmit(onSubmit)} noValidate>
+    <Stack
+      component="form"
+      spacing={3}
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+      sx={{ width: '100%', maxWidth: 480, mx: 'auto', alignSelf: 'center' }}
+    >
       <Typography variant="h2" component="h1">
         {mode === 'edit' ? 'Editar planejamento' : 'Planejar atividade'}
       </Typography>

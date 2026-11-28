@@ -30,7 +30,7 @@ export function ScheduleAnalyticsCard({ analytics }: ScheduleAnalyticsCardProps)
         {/* Tempo por Origem */}
         <Box>
           <Typography variant="subtitle2" sx={{ fontWeight: 500, mb: 1, display: 'block' }}>
-            Distribuição por Área
+            Distribuição por área
           </Typography>
           <Stack spacing={1}>
             {analytics.timeBySource.map((src) => (

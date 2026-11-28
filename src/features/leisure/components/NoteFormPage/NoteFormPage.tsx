@@ -132,7 +132,13 @@ export function NoteFormPage({ mode, initialNote }: NoteFormPageProps) {
   const isBusy = isSubmitting || pendingAction !== null;
 
   return (
-    <Stack component="form" spacing={3} onSubmit={handleSubmit} noValidate>
+    <Stack
+      component="form"
+      spacing={3}
+      onSubmit={handleSubmit}
+      noValidate
+      sx={{ width: '100%', maxWidth: 560, mx: 'auto', alignSelf: 'center' }}
+    >
       <Typography variant="h2" component="h1">
         {mode === 'edit' ? 'Editar nota' : 'Nova nota'}
       </Typography>

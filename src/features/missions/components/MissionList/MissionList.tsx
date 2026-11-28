@@ -1,6 +1,8 @@
 'use client';
 
 import Stack from '@mui/material/Stack';
+import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 import Typography from '@mui/material/Typography';
 
 import type {
@@ -14,7 +16,16 @@ import {
   groupMissions,
   sortMissions,
 } from '../../services/engines/missionFilterEngine';
-import { todayKey } from '../../utils/missionDateKey';
+import { fromDateKey, todayKey } from '../../utils/missionDateKey';
+
+const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Date groups arrive as `yyyy-MM-dd` keys; show them the way people read dates. */
+function formatGroupLabel(label: string): string {
+  return DATE_KEY.test(label)
+    ? format(fromDateKey(label), "EEEE, d 'de' MMMM", { locale: ptBR })
+    : label;
+}
 import type { Mission } from '../../types';
 import { MissionRow } from '../MissionRow/MissionRow';
 
@@ -64,8 +75,12 @@ export function MissionList({
       {groups.map((groupItem) => (
         <Stack key={groupItem.key} spacing={1}>
           {group !== 'none' && (
-            <Typography variant="subtitle2" color="text.secondary">
-              {groupItem.label}
+            <Typography
+              variant="subtitle2"
+              color="text.secondary"
+              sx={{ '&::first-letter': { textTransform: 'uppercase' } }}
+            >
+              {formatGroupLabel(groupItem.label)}
             </Typography>
           )}
           <Stack spacing={1}>
