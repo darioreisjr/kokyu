@@ -1,0 +1,607 @@
+{
+  "totalChunks": 191,
+  "totalRaw": 6822767,
+  "totalGzip": 2063828,
+  "sharedRaw": 439511,
+  "sharedGzip": 130318,
+  "largestChunks": [
+    {
+      "file": "static/chunks/1pk9tzxduz5ax.js",
+      "raw": 372727,
+      "gzip": 84710
+    },
+    {
+      "file": "static/chunks/264gx9odrl9_n.js",
+      "raw": 254407,
+      "gzip": 66842
+    },
+    {
+      "file": "static/chunks/3ta09s4zcglgg.js",
+      "raw": 228089,
+      "gzip": 71255
+    },
+    {
+      "file": "static/chunks/2lmjshfzhtywr.js",
+      "raw": 155751,
+      "gzip": 42708
+    },
+    {
+      "file": "static/chunks/3j3_f09wj987j.js",
+      "raw": 146683,
+      "gzip": 41868
+    },
+    {
+      "file": "static/chunks/113exfhaempt8.js",
+      "raw": 133769,
+      "gzip": 44197
+    },
+    {
+      "file": "static/chunks/0cz1d0mv5g_q7.js",
+      "raw": 112594,
+      "gzip": 39520
+    },
+    {
+      "file": "static/chunks/23aw-7q63zjfw.js",
+      "raw": 88857,
+      "gzip": 23440
+    },
+    {
+      "file": "static/chunks/408-thefok99t.js",
+      "raw": 88145,
+      "gzip": 29838
+    },
+    {
+      "file": "static/chunks/3ruybi5bgs3yh.js",
+      "raw": 81273,
+      "gzip": 21173
+    }
+  ],
+  "routes": [
+    {
+      "route": "/app/metas/[id]",
+      "files": 31,
+      "raw": 2051846,
+      "gzip": 588927
+    },
+    {
+      "route": "/app/tempo-livre/item/[id]",
+      "files": 31,
+      "raw": 2026966,
+      "gzip": 586884
+    },
+    {
+      "route": "/app/tempo-livre/lugares",
+      "files": 31,
+      "raw": 2030899,
+      "gzip": 586368
+    },
+    {
+      "route": "/app/metas/[id]/editar",
+      "files": 31,
+      "raw": 2019580,
+      "gzip": 581943
+    },
+    {
+      "route": "/app/metas/nova",
+      "files": 29,
+      "raw": 2014908,
+      "gzip": 579125
+    },
+    {
+      "route": "/app/tempo-livre/para-depois",
+      "files": 30,
+      "raw": 2005196,
+      "gzip": 578391
+    },
+    {
+      "route": "/app/treinamento/calendario",
+      "files": 29,
+      "raw": 2002300,
+      "gzip": 572387
+    },
+    {
+      "route": "/app/tempo-livre/hobbies",
+      "files": 30,
+      "raw": 1980765,
+      "gzip": 570476
+    },
+    {
+      "route": "/app/tempo-livre/planejamento/[id]/editar",
+      "files": 29,
+      "raw": 1949535,
+      "gzip": 561236
+    },
+    {
+      "route": "/app/tempo-livre/planejamento/nova",
+      "files": 29,
+      "raw": 1945122,
+      "gzip": 559597
+    },
+    {
+      "route": "/app/perfil",
+      "files": 28,
+      "raw": 1940892,
+      "gzip": 558313
+    },
+    {
+      "route": "/app/tempo-livre",
+      "files": 30,
+      "raw": 1869272,
+      "gzip": 540867
+    },
+    {
+      "route": "/(auth)/create-account",
+      "files": 25,
+      "raw": 1881179,
+      "gzip": 540095
+    },
+    {
+      "route": "/app/configuracoes",
+      "files": 28,
+      "raw": 1873783,
+      "gzip": 539829
+    },
+    {
+      "route": "/perfil/completar",
+      "files": 24,
+      "raw": 1883220,
+      "gzip": 539452
+    },
+    {
+      "route": "/app/tempo-livre/biblioteca",
+      "files": 30,
+      "raw": 1854717,
+      "gzip": 536834
+    },
+    {
+      "route": "/app/ritmo-diario/revisao",
+      "files": 31,
+      "raw": 1787856,
+      "gzip": 530431
+    },
+    {
+      "route": "/app/habitos/novo",
+      "files": 27,
+      "raw": 1841669,
+      "gzip": 529845
+    },
+    {
+      "route": "/app/ritmo-diario/calendario",
+      "files": 30,
+      "raw": 1784188,
+      "gzip": 528685
+    },
+    {
+      "route": "/app/ritmo-diario/foco",
+      "files": 30,
+      "raw": 1784188,
+      "gzip": 528685
+    },
+    {
+      "route": "/app/ritmo-diario/inbox",
+      "files": 30,
+      "raw": 1784188,
+      "gzip": 528685
+    },
+    {
+      "route": "/app/ritmo-diario",
+      "files": 30,
+      "raw": 1784188,
+      "gzip": 528685
+    },
+    {
+      "route": "/app/ritmo-diario/rotinas",
+      "files": 30,
+      "raw": 1784188,
+      "gzip": 528685
+    },
+    {
+      "route": "/app/ritmo-diario/semana",
+      "files": 30,
+      "raw": 1784188,
+      "gzip": 528685
+    },
+    {
+      "route": "/app/tempo-livre/item/[id]/editar",
+      "files": 28,
+      "raw": 1825153,
+      "gzip": 526609
+    },
+    {
+      "route": "/app/treinamento/treinos/novo",
+      "files": 27,
+      "raw": 1837264,
+      "gzip": 526186
+    },
+    {
+      "route": "/app/treinamento/treinos/[id]/editar",
+      "files": 27,
+      "raw": 1837264,
+      "gzip": 526186
+    },
+    {
+      "route": "/app/metas/check-ins",
+      "files": 29,
+      "raw": 1825135,
+      "gzip": 525867
+    },
+    {
+      "route": "/app/treinamento/exercicios",
+      "files": 27,
+      "raw": 1832746,
+      "gzip": 524914
+    },
+    {
+      "route": "/app/nutricao/receitas/[id]/editar",
+      "files": 28,
+      "raw": 1819597,
+      "gzip": 524910
+    },
+    {
+      "route": "/app/nutricao/receitas/nova",
+      "files": 28,
+      "raw": 1815005,
+      "gzip": 523524
+    },
+    {
+      "route": "/app/tempo-livre/hobbies/novo",
+      "files": 28,
+      "raw": 1809609,
+      "gzip": 522473
+    },
+    {
+      "route": "/app/treinamento/programas/novo",
+      "files": 27,
+      "raw": 1819557,
+      "gzip": 521583
+    },
+    {
+      "route": "/app/treinamento/programas/[id]/editar",
+      "files": 27,
+      "raw": 1819557,
+      "gzip": 521583
+    },
+    {
+      "route": "/app/habitos/revisoes",
+      "files": 27,
+      "raw": 1809173,
+      "gzip": 521456
+    },
+    {
+      "route": "/app/missoes/nova",
+      "files": 26,
+      "raw": 1815912,
+      "gzip": 521305
+    },
+    {
+      "route": "/app/habitos/rotinas/nova",
+      "files": 27,
+      "raw": 1796385,
+      "gzip": 518616
+    },
+    {
+      "route": "/app/habitos/rotinas/[id]/editar",
+      "files": 27,
+      "raw": 1796385,
+      "gzip": 518616
+    },
+    {
+      "route": "/app/habitos/[id]/editar",
+      "files": 26,
+      "raw": 1794136,
+      "gzip": 517528
+    },
+    {
+      "route": "/app/tempo-livre/notas/[id]/editar",
+      "files": 27,
+      "raw": 1779986,
+      "gzip": 512130
+    },
+    {
+      "route": "/app/tempo-livre/notas/nova",
+      "files": 28,
+      "raw": 1775784,
+      "gzip": 511679
+    },
+    {
+      "route": "/(auth)/login",
+      "files": 23,
+      "raw": 1696041,
+      "gzip": 485656
+    },
+    {
+      "route": "/app/nutricao/planejamento",
+      "files": 28,
+      "raw": 1608957,
+      "gzip": 482926
+    },
+    {
+      "route": "/(auth)/forgot-password",
+      "files": 23,
+      "raw": 1676739,
+      "gzip": 479469
+    },
+    {
+      "route": "/app/nutricao",
+      "files": 29,
+      "raw": 1585337,
+      "gzip": 479090
+    },
+    {
+      "route": "/(auth)/reset-password",
+      "files": 22,
+      "raw": 1673009,
+      "gzip": 477335
+    },
+    {
+      "route": "/app/nutricao/despensa",
+      "files": 28,
+      "raw": 1581124,
+      "gzip": 476756
+    },
+    {
+      "route": "/app/nutricao/receitas/[id]",
+      "files": 27,
+      "raw": 1553012,
+      "gzip": 467104
+    },
+    {
+      "route": "/app",
+      "files": 26,
+      "raw": 1529218,
+      "gzip": 457635
+    },
+    {
+      "route": "/app/treinamento/sessao/[id]",
+      "files": 25,
+      "raw": 1444161,
+      "gzip": 433559
+    },
+    {
+      "route": "/app/nutricao/compras",
+      "files": 26,
+      "raw": 1422195,
+      "gzip": 430863
+    },
+    {
+      "route": "/app/habitos",
+      "files": 25,
+      "raw": 1426538,
+      "gzip": 430817
+    },
+    {
+      "route": "/app/habitos/[id]",
+      "files": 25,
+      "raw": 1422422,
+      "gzip": 430478
+    },
+    {
+      "route": "/app/treinamento/treinos",
+      "files": 26,
+      "raw": 1419556,
+      "gzip": 427638
+    },
+    {
+      "route": "/app/treinamento",
+      "files": 25,
+      "raw": 1426068,
+      "gzip": 427564
+    },
+    {
+      "route": "/app/habitos/todos",
+      "files": 25,
+      "raw": 1410388,
+      "gzip": 427101
+    },
+    {
+      "route": "/app/metas/em-andamento",
+      "files": 25,
+      "raw": 1413509,
+      "gzip": 425970
+    },
+    {
+      "route": "/app/missoes",
+      "files": 25,
+      "raw": 1403063,
+      "gzip": 425285
+    },
+    {
+      "route": "/app/habitos/rotinas/[id]/executar",
+      "files": 25,
+      "raw": 1402990,
+      "gzip": 425211
+    },
+    {
+      "route": "/app/missoes/[id]",
+      "files": 25,
+      "raw": 1400920,
+      "gzip": 424087
+    },
+    {
+      "route": "/app/missoes/aguardando",
+      "files": 25,
+      "raw": 1397380,
+      "gzip": 423643
+    },
+    {
+      "route": "/app/missoes/backlog",
+      "files": 25,
+      "raw": 1397363,
+      "gzip": 423631
+    },
+    {
+      "route": "/app/missoes/proximas",
+      "files": 25,
+      "raw": 1397375,
+      "gzip": 423630
+    },
+    {
+      "route": "/app/missoes/concluidas",
+      "files": 25,
+      "raw": 1397342,
+      "gzip": 423610
+    },
+    {
+      "route": "/app/treinamento/progresso",
+      "files": 25,
+      "raw": 1409451,
+      "gzip": 423416
+    },
+    {
+      "route": "/app/treinamento/historico",
+      "files": 25,
+      "raw": 1405268,
+      "gzip": 422970
+    },
+    {
+      "route": "/app/treinamento/recuperacao",
+      "files": 25,
+      "raw": 1402097,
+      "gzip": 422660
+    },
+    {
+      "route": "/app/missoes/inbox",
+      "files": 25,
+      "raw": 1392382,
+      "gzip": 422382
+    },
+    {
+      "route": "/app/treinamento/exercicios/[id]",
+      "files": 25,
+      "raw": 1398056,
+      "gzip": 420701
+    },
+    {
+      "route": "/app/missoes/projetos",
+      "files": 24,
+      "raw": 1384477,
+      "gzip": 418710
+    },
+    {
+      "route": "/app/nutricao/receitas",
+      "files": 25,
+      "raw": 1372664,
+      "gzip": 415956
+    },
+    {
+      "route": "/app/missoes/projetos/[id]",
+      "files": 24,
+      "raw": 1372155,
+      "gzip": 415458
+    },
+    {
+      "route": "/app/treinamento/treinos/[id]",
+      "files": 24,
+      "raw": 1347959,
+      "gzip": 406090
+    },
+    {
+      "route": "/app/missoes/revisao",
+      "files": 23,
+      "raw": 1334075,
+      "gzip": 404217
+    },
+    {
+      "route": "/app/metas",
+      "files": 24,
+      "raw": 1332091,
+      "gzip": 403068
+    },
+    {
+      "route": "/app/habitos/calendario",
+      "files": 23,
+      "raw": 1324198,
+      "gzip": 402717
+    },
+    {
+      "route": "/app/treinamento/programas/[id]",
+      "files": 23,
+      "raw": 1335180,
+      "gzip": 401633
+    },
+    {
+      "route": "/app/habitos/rotinas",
+      "files": 23,
+      "raw": 1322632,
+      "gzip": 401583
+    },
+    {
+      "route": "/app/habitos/progresso",
+      "files": 23,
+      "raw": 1319972,
+      "gzip": 400240
+    },
+    {
+      "route": "/app/treinamento/programas",
+      "files": 23,
+      "raw": 1328870,
+      "gzip": 400119
+    },
+    {
+      "route": "/app/tempo-livre/notas",
+      "files": 24,
+      "raw": 1318593,
+      "gzip": 399564
+    },
+    {
+      "route": "/app/metas/concluidas",
+      "files": 24,
+      "raw": 1309444,
+      "gzip": 396821
+    },
+    {
+      "route": "/app/habitos/arquivados",
+      "files": 23,
+      "raw": 1306495,
+      "gzip": 396777
+    },
+    {
+      "route": "/app/metas/planejamento",
+      "files": 24,
+      "raw": 1309468,
+      "gzip": 396700
+    },
+    {
+      "route": "/app/metas/historico",
+      "files": 24,
+      "raw": 1308137,
+      "gzip": 396349
+    },
+    {
+      "route": "/app/tempo-livre/planejamento",
+      "files": 23,
+      "raw": 1305902,
+      "gzip": 395293
+    },
+    {
+      "route": "/app/tempo-livre/historico",
+      "files": 23,
+      "raw": 1299338,
+      "gzip": 394728
+    },
+    {
+      "route": "/app/habitos/rotinas/[id]",
+      "files": 21,
+      "raw": 1273187,
+      "gzip": 385786
+    },
+    {
+      "route": "/",
+      "files": 15,
+      "raw": 868659,
+      "gzip": 268611
+    },
+    {
+      "route": "/_not-found",
+      "files": 15,
+      "raw": 868659,
+      "gzip": 268611
+    },
+    {
+      "route": "/_global-error",
+      "files": 6,
+      "raw": 453955,
+      "gzip": 133999
+    }
+  ]
+}
