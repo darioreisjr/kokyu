@@ -7,3 +7,39 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Performance
+
+Rules from Vercel's `react-best-practices` that apply to this codebase (Next.js 16 App Router + Turbopack, React 19, no React Compiler, MUI 9). The audit that produced them, with measurements, is in `perf-audit/` (`baseline.md`, `findings.md`, `report.md`).
+
+**Waterfalls (highest impact)**
+
+- Independent async work runs concurrently: `Promise.all`, or start the promise early and `await` it where it's used (see `src/app/app/layout.tsx`, where the feature flags start before `/me`).
+- Never `await` inside a loop over independent items (dates, ids): map to promises and `Promise.all` (see `weeklyPlanningService`).
+- Writes that must happen in order (scheduling a program, moving items) stay sequential.
+
+**Bundle**
+
+- `package.json` declares `"sideEffects": ["*.css"]`. That is what lets Turbopack drop unused re-exports from our barrels (`@/design-system/components`, `@/features/*`). Never import a module only for its side effects (other than CSS); if one ever has to, add it to that list.
+- MUI is imported by path (`@mui/material/Button`), never from a package root. ESLint enforces it (`no-restricted-imports`).
+- `date-fns` from the root is fine (Next optimizes it automatically).
+- Heavy UI that only appears after a user action (dialogs with heavy deps, editors) loads with `next/dynamic` + `ssr: false` and a preload (idle or on intent). Pattern: `src/features/profile/components/AvatarCropDialog/LazyAvatarCropDialog.tsx`.
+- CI fails if client JS grows more than 5% over `perf-audit/bundle-budget.json` (`node perf-audit/measure-bundle.mjs --budget perf-audit/bundle-budget.json`). If growth is intended, update the budget in the same PR and say why.
+
+**Re-renders and effects**
+
+- No manual `useMemo`/`useCallback`/`memo` by default: only for expensive work or a proven re-render. Never memoize a simple primitive expression.
+- Non-primitive default props that feed memo or effect deps are module constants, not inline `= []`/`= {}`.
+- Derive state during render; no `useEffect` that only calls `setState` (lint enforces `react-hooks/set-state-in-effect`).
+- Window/document listeners subscribe once: handlers go through `useEffectEvent` and stay out of the dependency array (see `useScheduleShortcuts`).
+- `useState(() => expensive())` for initial values computed from dates, storage or data.
+- Never define components inside components (`react/no-unstable-nested-components` is an error), and `react-hooks/exhaustive-deps` is an error.
+
+**Browser storage**
+
+- Every `localStorage`/`sessionStorage` access is wrapped in try/catch. New stores use a versioned payload (`{ version, data }`) like `preferencesStorage`.
+
+**JavaScript**
+
+- Never sort props, state or a store's array in place: sort a copy (`[...arr].sort()`). `toSorted()` isn't available in every browser Next 16 targets (Firefox 111–114), and nothing polyfills it.
+- Membership checks inside loops use a `Set`/`Map`.
