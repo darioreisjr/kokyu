@@ -1,0 +1,9 @@
+{
+  "$comment": "Orçamento de JS do cliente (KB gzip) = medição de 2026-11-28 + 5%. Verificado no CI por perf-audit/measure-bundle.mjs --budget.",
+  "limitsKbGzip": {
+    "maxRouteFirstLoad": 604,
+    "medianRouteFirstLoad": 490,
+    "shared": 134,
+    "total": 2117
+  }
+}

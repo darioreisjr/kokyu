@@ -107,3 +107,32 @@ for (const r of routes)
 
 const jsonIdx = process.argv.indexOf('--json');
 if (jsonIdx !== -1) writeFileSync(process.argv[jsonIdx + 1], JSON.stringify(result, null, 2));
+
+// `--budget <file>`: fail (exit 1) when any measured gzip value exceeds
+// its budget. Budget keys, all in KB gzip: maxRouteFirstLoad,
+// medianRouteFirstLoad, shared, total.
+const budgetIdx = process.argv.indexOf('--budget');
+if (budgetIdx !== -1) {
+  const budget = JSON.parse(readFileSync(process.argv[budgetIdx + 1], 'utf8'));
+  const sortedRoutes = routes.map((r) => r.gzip).sort((a, b) => a - b);
+  const actual = {
+    maxRouteFirstLoad: sortedRoutes[sortedRoutes.length - 1],
+    medianRouteFirstLoad: sortedRoutes[Math.floor(sortedRoutes.length / 2)],
+    shared: sharedGzip,
+    total: total.gzip,
+  };
+  let failed = false;
+  console.log('\nBundle budget (KB gzip):');
+  for (const [key, limitKb] of Object.entries(budget.limitsKbGzip)) {
+    const valueKb = actual[key] / 1024;
+    const ok = valueKb <= limitKb;
+    failed ||= !ok;
+    console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${key.padEnd(22)} ${valueKb.toFixed(1)} / ${limitKb}`);
+  }
+  if (failed) {
+    console.error(
+      '\nBundle budget exceeded. If the growth is intended, update perf-audit/bundle-budget.json.',
+    );
+    process.exit(1);
+  }
+}

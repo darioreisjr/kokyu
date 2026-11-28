@@ -55,6 +55,11 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # First Load JS per route, shared and total client JS (gzip) against
+      # perf-audit/bundle-budget.json (measured size + 5%).
+      - name: Bundle size budget
+        run: node perf-audit/measure-bundle.mjs --budget perf-audit/bundle-budget.json
+
       - name: Dependency audit (advisory, does not fail the pipeline)
         run: pnpm audit --audit-level=high || true
 
