@@ -1,5 +1,5 @@
-import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
-import PaletteRoundedIcon from '@mui/icons-material/PaletteRounded';
+import TuneOutlinedIcon from '@mui/icons-material/TuneOutlined';
+import PaletteOutlinedIcon from '@mui/icons-material/PaletteOutlined';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -7,8 +7,8 @@ import { render, screen } from '../../../../../test/test-utils';
 import { SettingsNavigation, type SettingsCategoryConfig } from './SettingsNavigation';
 
 const categories: SettingsCategoryConfig[] = [
-  { id: 'geral', label: 'Geral', icon: TuneRoundedIcon },
-  { id: 'aparencia', label: 'Aparência', icon: PaletteRoundedIcon },
+  { id: 'geral', label: 'Geral', icon: TuneOutlinedIcon },
+  { id: 'aparencia', label: 'Aparência', icon: PaletteOutlinedIcon },
 ];
 
 describe('SettingsNavigation', () => {

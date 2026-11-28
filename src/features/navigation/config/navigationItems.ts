@@ -1,13 +1,13 @@
-import AutorenewRoundedIcon from '@mui/icons-material/AutorenewRounded';
-import AssignmentRoundedIcon from '@mui/icons-material/AssignmentRounded';
-import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
-import FitnessCenterRoundedIcon from '@mui/icons-material/FitnessCenterRounded';
-import HomeRoundedIcon from '@mui/icons-material/HomeRounded';
-import MovieRoundedIcon from '@mui/icons-material/MovieRounded';
-import PersonRoundedIcon from '@mui/icons-material/PersonRounded';
-import RestaurantRoundedIcon from '@mui/icons-material/RestaurantRounded';
-import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded';
-import TrackChangesRoundedIcon from '@mui/icons-material/TrackChangesRounded';
+import AutorenewOutlinedIcon from '@mui/icons-material/AutorenewOutlined';
+import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+import FitnessCenterOutlinedIcon from '@mui/icons-material/FitnessCenterOutlined';
+import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
+import MovieOutlinedIcon from '@mui/icons-material/MovieOutlined';
+import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
+import RestaurantOutlinedIcon from '@mui/icons-material/RestaurantOutlined';
+import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
+import TrackChangesOutlinedIcon from '@mui/icons-material/TrackChangesOutlined';
 
 import type { NavigationItemConfig } from '@/design-system/components';
 
@@ -18,33 +18,33 @@ import type { NavigationItemConfig } from '@/design-system/components';
  * each hardcoding its own copy of the menu.
  */
 export const navigationItems: NavigationItemConfig[] = [
-  { id: 'respiracao', label: 'Respiração', href: '/app', icon: HomeRoundedIcon },
-  { id: 'missoes', label: 'Missões', href: '/app/missoes', icon: AssignmentRoundedIcon },
+  { id: 'respiracao', label: 'Respiração', href: '/app', icon: HomeOutlinedIcon },
+  { id: 'missoes', label: 'Missões', href: '/app/missoes', icon: AssignmentOutlinedIcon },
   {
     id: 'ritmo-diario',
     label: 'Ritmo Diário',
     href: '/app/ritmo-diario',
-    icon: CalendarMonthRoundedIcon,
+    icon: CalendarMonthOutlinedIcon,
   },
   {
     id: 'treinamento',
     label: 'Treinamento',
     href: '/app/treinamento',
-    icon: FitnessCenterRoundedIcon,
+    icon: FitnessCenterOutlinedIcon,
   },
-  { id: 'nutricao', label: 'Nutrição', href: '/app/nutricao', icon: RestaurantRoundedIcon },
-  { id: 'habitos', label: 'Hábitos', href: '/app/habitos', icon: AutorenewRoundedIcon },
-  { id: 'metas', label: 'Metas', href: '/app/metas', icon: TrackChangesRoundedIcon },
-  { id: 'tempo-livre', label: 'Tempo Livre', href: '/app/tempo-livre', icon: MovieRoundedIcon },
+  { id: 'nutricao', label: 'Nutrição', href: '/app/nutricao', icon: RestaurantOutlinedIcon },
+  { id: 'habitos', label: 'Hábitos', href: '/app/habitos', icon: AutorenewOutlinedIcon },
+  { id: 'metas', label: 'Metas', href: '/app/metas', icon: TrackChangesOutlinedIcon },
+  { id: 'tempo-livre', label: 'Tempo Livre', href: '/app/tempo-livre', icon: MovieOutlinedIcon },
 ];
 
 /** The lower section — "Sair" isn't here since it has no route (see `Sidebar`/`NavigationDrawer`). */
 export const bottomNavigationItems: NavigationItemConfig[] = [
-  { id: 'perfil', label: 'Perfil', href: '/app/perfil', icon: PersonRoundedIcon },
+  { id: 'perfil', label: 'Perfil', href: '/app/perfil', icon: PersonOutlinedIcon },
   {
     id: 'configuracoes',
     label: 'Configurações',
     href: '/app/configuracoes',
-    icon: SettingsRoundedIcon,
+    icon: SettingsOutlinedIcon,
   },
 ];

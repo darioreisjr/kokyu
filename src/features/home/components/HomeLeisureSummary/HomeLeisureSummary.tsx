@@ -1,4 +1,4 @@
-import MovieRoundedIcon from '@mui/icons-material/MovieRounded';
+import MovieOutlinedIcon from '@mui/icons-material/MovieOutlined';
 import Typography from '@mui/material/Typography';
 import type { HomeProviderResult, LeisureHomeProjection } from '@/shared/home/types';
 import { HomeAreaCardShell } from '../HomeAreaCardShell/HomeAreaCardShell';
@@ -17,7 +17,7 @@ export function HomeLeisureSummary({ result, isLoading = false, onOpen }: HomeLe
   return (
     <HomeAreaCardShell
       title="Tempo Livre"
-      icon={MovieRoundedIcon}
+      icon={MovieOutlinedIcon}
       status={isLoading ? 'loading' : result.status}
       isEmpty={isEmpty}
       emptyMessage="Nada planejado — hora de escolher algo?"

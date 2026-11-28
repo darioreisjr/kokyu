@@ -1,8 +1,8 @@
 'use client';
 
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
-import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
+import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -35,7 +35,7 @@ export interface DailyPlanningDialogProps {
   onPlanApplied?: () => void;
 }
 
-const STEPS = ['Definir Prioridades', 'Ajustar Alocações', 'Confirmar Plano'];
+const STEPS = ['Definir prioridades', 'Ajustar alocações', 'Confirmar plano'];
 
 export function DailyPlanningDialog({
   open,
@@ -84,7 +84,7 @@ export function DailyPlanningDialog({
         }}
       >
         <Box>
-          <Typography variant="h6" sx={{ fontWeight: 700 }}>
+          <Typography variant="h6" sx={{ fontWeight: 500 }}>
             Planejar o Dia — {formattedDate}
           </Typography>
           <Typography
@@ -126,7 +126,7 @@ export function DailyPlanningDialog({
             {activeStep === 0 && (
               <Stack spacing={3}>
                 <Box>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 500, mb: 1 }}>
                     Suas 3 Prioridades do Dia ({priorities.length}/3)
                   </Typography>
                   <Typography
@@ -174,9 +174,9 @@ export function DailyPlanningDialog({
                               label={`#${idx + 1}`}
                               size="small"
                               color="primary"
-                              sx={{ fontWeight: 700 }}
+                              sx={{ fontWeight: 500 }}
                             />
-                            <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                            <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>
                               {p.title}
                             </Typography>
                           </Stack>
@@ -197,7 +197,7 @@ export function DailyPlanningDialog({
                 {/* Candidate selection */}
                 {priorities.length < 3 && (
                   <Box>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 500, mb: 1 }}>
                       Adicionar das pendências / itens do dia:
                     </Typography>
                     <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }}>
@@ -240,18 +240,18 @@ export function DailyPlanningDialog({
                     alignItems: 'center',
                   }}
                 >
-                  <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
-                    Proposta de Agenda Inteligente
+                  <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>
+                    Proposta de agenda inteligente
                   </Typography>
 
                   <Button
                     size="small"
                     variant="outlined"
-                    startIcon={<AutoAwesomeRoundedIcon />}
+                    startIcon={<AutoAwesomeOutlinedIcon />}
                     onClick={generatePlan}
                     sx={{ textTransform: 'none' }}
                   >
-                    Recalcular Encaixes
+                    Recalcular encaixes
                   </Button>
                 </Box>
 
@@ -265,7 +265,7 @@ export function DailyPlanningDialog({
 
                 {planPreview && (
                   <Box>
-                    <Typography variant="caption" sx={{ fontWeight: 700, mb: 1, display: 'block' }}>
+                    <Typography variant="caption" sx={{ fontWeight: 500, mb: 1, display: 'block' }}>
                       Mudanças propostas ({planPreview.diffs.length}):
                     </Typography>
                     <List disablePadding>
@@ -282,7 +282,7 @@ export function DailyPlanningDialog({
                         >
                           <ListItemText
                             primary={
-                              <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                              <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>
                                 {diff.title}
                               </Typography>
                             }
@@ -301,7 +301,7 @@ export function DailyPlanningDialog({
                                 <ArrowForwardRoundedIcon sx={{ fontSize: 14 }} />
                                 <Typography
                                   variant="caption"
-                                  sx={{ color: 'primary.main', fontWeight: 700 }}
+                                  sx={{ color: 'primary.main', fontWeight: 500 }}
                                 >
                                   {diff.newStartAt || 'Sem horário'}
                                 </Typography>
@@ -335,12 +335,12 @@ export function DailyPlanningDialog({
                     mx: 'auto',
                   }}
                 >
-                  <CheckCircleRoundedIcon sx={{ fontSize: 32 }} />
+                  <CheckCircleOutlinedIcon sx={{ fontSize: 32 }} />
                 </Box>
 
                 <Box>
-                  <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
-                    Plano Pronto para Execução!
+                  <Typography variant="h6" sx={{ fontWeight: 500, mb: 0.5 }}>
+                    Plano pronto
                   </Typography>
                   <Typography
                     variant="caption"
@@ -360,7 +360,7 @@ export function DailyPlanningDialog({
                       textAlign: 'left',
                     })}
                   >
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 500, mb: 1 }}>
                       Resumo da Capacidade do Dia:
                     </Typography>
                     <Typography variant="caption" sx={{ display: 'block' }}>
@@ -411,7 +411,7 @@ export function DailyPlanningDialog({
             onClick={handleFinish}
             sx={{ textTransform: 'none', px: 3 }}
           >
-            {isApplying ? 'Aplicando...' : 'Confirmar e Aplicar Plano'}
+            {isApplying ? 'Aplicando...' : 'Confirmar e aplicar plano'}
           </Button>
         )}
       </DialogActions>

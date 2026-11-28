@@ -1,4 +1,4 @@
-import TrackChangesRoundedIcon from '@mui/icons-material/TrackChangesRounded';
+import TrackChangesOutlinedIcon from '@mui/icons-material/TrackChangesOutlined';
 import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -18,7 +18,7 @@ export function HomeGoalSummary({ result, isLoading = false, onOpen }: HomeGoalS
   return (
     <HomeAreaCardShell
       title="Metas"
-      icon={TrackChangesRoundedIcon}
+      icon={TrackChangesOutlinedIcon}
       status={isLoading ? 'loading' : result.status}
       isEmpty={isEmpty}
       emptyMessage="Nenhuma meta em foco."

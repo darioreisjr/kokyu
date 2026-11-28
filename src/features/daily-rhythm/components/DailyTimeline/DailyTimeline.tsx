@@ -80,7 +80,7 @@ export function DailyTimeline({
             variant="caption"
             sx={(theme) => ({
               color: themePalette(theme).kokyu.text.secondary,
-              fontWeight: 700,
+              fontWeight: 500,
               mb: 1,
               display: 'block',
             })}
@@ -127,7 +127,7 @@ export function DailyTimeline({
           <Stack
             sx={{ alignItems: 'center', justifyContent: 'center', py: 8, textAlign: 'center' }}
           >
-            <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 0.5 }}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 500, mb: 0.5 }}>
               Nenhum evento agendado para este dia
             </Typography>
             <Typography

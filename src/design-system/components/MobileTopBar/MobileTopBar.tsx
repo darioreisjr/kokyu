@@ -6,6 +6,7 @@ import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 
 import { navigationTokens } from '../../tokens/component/navigation';
+import { sumi } from '../../tokens/primitives/colors';
 import { darkColorTokens } from '../../tokens/semantic/colors';
 import type { AppShellUser } from '../KokyuAppShell/AppShellUser';
 import { KokyuAvatar } from '../KokyuAvatar/KokyuAvatar';
@@ -30,7 +31,8 @@ export function MobileTopBar({ title, onMenuClick, user }: MobileTopBarProps) {
       position="sticky"
       elevation={0}
       sx={{
-        backgroundColor: darkColorTokens.background.default,
+        backgroundColor: sumi[1000],
+        color: darkColorTokens.text.primary,
         borderBottom: `1px solid ${darkColorTokens.border.subtle}`,
         paddingTop: 'env(safe-area-inset-top)',
       }}
@@ -48,7 +50,7 @@ export function MobileTopBar({ title, onMenuClick, user }: MobileTopBarProps) {
             },
           }}
         >
-          <MenuRoundedIcon />
+          <MenuRoundedIcon sx={{ fontSize: 20 }} />
         </IconButton>
         <KokyuLogo size="sm" markOnly />
         {title ? (

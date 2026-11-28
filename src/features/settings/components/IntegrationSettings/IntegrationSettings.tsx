@@ -1,6 +1,6 @@
 'use client';
 
-import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
@@ -36,7 +36,7 @@ export function IntegrationSettings() {
           }}
         >
           <Stack direction="row" spacing={1.5} sx={{ alignItems: 'flex-start' }}>
-            <CalendarMonthRoundedIcon
+            <CalendarMonthOutlinedIcon
               aria-hidden="true"
               sx={(theme) => ({
                 color: themePalette(theme).kokyu.text.secondary,
@@ -53,7 +53,7 @@ export function IntegrationSettings() {
               </Typography>
               <Typography
                 variant="labelSmall"
-                sx={(theme) => ({ color: themePalette(theme).kokyu.text.disabled })}
+                sx={(theme) => ({ color: themePalette(theme).kokyu.text.muted })}
               >
                 Não conectado
               </Typography>

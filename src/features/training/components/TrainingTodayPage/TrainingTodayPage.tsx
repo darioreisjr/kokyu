@@ -1,10 +1,10 @@
 'use client';
 
-import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
-import FitnessCenterRoundedIcon from '@mui/icons-material/FitnessCenterRounded';
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+import FitnessCenterOutlinedIcon from '@mui/icons-material/FitnessCenterOutlined';
+import PlayArrowOutlinedIcon from '@mui/icons-material/PlayArrowOutlined';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded';
+import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Skeleton from '@mui/material/Skeleton';
@@ -65,7 +65,7 @@ export function TrainingTodayPage() {
         sx={{ justifyContent: 'space-between', alignItems: 'flex-start' }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="displaySmall" component="h1">
+          <Typography variant="h2" component="h1">
             Treinamento
           </Typography>
           <Typography
@@ -76,7 +76,7 @@ export function TrainingTodayPage() {
           </Typography>
         </Stack>
         <IconButton aria-label="Preferências de treino" onClick={() => setPreferencesOpen(true)}>
-          <SettingsRoundedIcon />
+          <SettingsOutlinedIcon />
         </IconButton>
       </Stack>
 
@@ -146,7 +146,7 @@ export function TrainingTodayPage() {
             </Typography>
             <KokyuButton
               variant="contained"
-              startIcon={<PlayArrowRoundedIcon />}
+              startIcon={<PlayArrowOutlinedIcon />}
               onClick={() => startWorkout.requestStartRoutine(todayRoutine, exercises)}
               sx={{ alignSelf: 'flex-start' }}
             >
@@ -196,7 +196,7 @@ export function TrainingTodayPage() {
       <Stack direction="row" spacing={1.5} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
         <KokyuButton
           variant="outlined"
-          startIcon={<FitnessCenterRoundedIcon />}
+          startIcon={<FitnessCenterOutlinedIcon />}
           onClick={() => startWorkout.requestStartFree()}
         >
           Iniciar treino livre
@@ -214,7 +214,7 @@ export function TrainingTodayPage() {
         </KokyuButton>
         <KokyuButton
           variant="outlined"
-          startIcon={<CalendarMonthRoundedIcon />}
+          startIcon={<CalendarMonthOutlinedIcon />}
           component={NextLink}
           href={trainingRoutes.calendar}
         >

@@ -1,12 +1,12 @@
 'use client';
 
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import AssignmentRoundedIcon from '@mui/icons-material/AssignmentRounded';
-import AutorenewRoundedIcon from '@mui/icons-material/AutorenewRounded';
-import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
+import AutorenewOutlinedIcon from '@mui/icons-material/AutorenewOutlined';
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
-import MovieRoundedIcon from '@mui/icons-material/MovieRounded';
-import ScheduleRoundedIcon from '@mui/icons-material/ScheduleRounded';
+import MovieOutlinedIcon from '@mui/icons-material/MovieOutlined';
+import ScheduleOutlinedIcon from '@mui/icons-material/ScheduleOutlined';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
@@ -63,8 +63,8 @@ export function InboxView({ onScheduleItem }: InboxViewProps) {
 
   return (
     <Box sx={{ width: '100%', maxWidth: 800, mx: 'auto' }}>
-      <Typography variant="h4" component="h1" sx={{ fontWeight: 700, mb: 1 }}>
-        Caixa de Entrada
+      <Typography variant="h2" component="h1" sx={{ mb: 1 }}>
+        Caixa de entrada
       </Typography>
       <Typography
         variant="body2"
@@ -131,7 +131,7 @@ export function InboxView({ onScheduleItem }: InboxViewProps) {
       </Box>
 
       {/* Inbox Items List */}
-      <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 2 }}>
+      <Typography variant="subtitle1" sx={{ fontWeight: 500, mb: 2 }}>
         Itens Capturados ({items.filter((i) => !i.processed).length})
       </Typography>
 
@@ -148,7 +148,7 @@ export function InboxView({ onScheduleItem }: InboxViewProps) {
             py: 6,
           })}
         >
-          Sua caixa de entrada está vazia. Capture itens rapidamente acima!
+          Sua caixa de entrada está vazia. Capture itens no campo acima
         </Typography>
       ) : (
         <Stack spacing={1.5}>
@@ -175,7 +175,7 @@ export function InboxView({ onScheduleItem }: InboxViewProps) {
                   <Typography
                     variant="subtitle2"
                     sx={{
-                      fontWeight: 600,
+                      fontWeight: 500,
                       textDecoration: item.processed ? 'line-through' : 'none',
                     }}
                   >
@@ -217,7 +217,7 @@ export function InboxView({ onScheduleItem }: InboxViewProps) {
           }}
         >
           <ListItemIcon>
-            <AssignmentRoundedIcon fontSize="small" />
+            <AssignmentOutlinedIcon fontSize="small" />
           </ListItemIcon>
           <ListItemText>Criar missão</ListItemText>
         </MenuItem>
@@ -229,7 +229,7 @@ export function InboxView({ onScheduleItem }: InboxViewProps) {
           }}
         >
           <ListItemIcon>
-            <AutorenewRoundedIcon fontSize="small" />
+            <AutorenewOutlinedIcon fontSize="small" />
           </ListItemIcon>
           <ListItemText>Criar hábito</ListItemText>
         </MenuItem>
@@ -241,7 +241,7 @@ export function InboxView({ onScheduleItem }: InboxViewProps) {
           }}
         >
           <ListItemIcon>
-            <MovieRoundedIcon fontSize="small" />
+            <MovieOutlinedIcon fontSize="small" />
           </ListItemIcon>
           <ListItemText>Guardar no Tempo Livre</ListItemText>
         </MenuItem>
@@ -253,7 +253,7 @@ export function InboxView({ onScheduleItem }: InboxViewProps) {
           }}
         >
           <ListItemIcon>
-            <ScheduleRoundedIcon fontSize="small" />
+            <ScheduleOutlinedIcon fontSize="small" />
           </ListItemIcon>
           <ListItemText>Agendar</ListItemText>
         </MenuItem>
@@ -266,7 +266,7 @@ export function InboxView({ onScheduleItem }: InboxViewProps) {
           sx={{ color: 'error.main' }}
         >
           <ListItemIcon sx={{ color: 'error.main' }}>
-            <DeleteOutlineRoundedIcon fontSize="small" />
+            <DeleteOutlineOutlinedIcon fontSize="small" />
           </ListItemIcon>
           <ListItemText>Excluir</ListItemText>
         </MenuItem>

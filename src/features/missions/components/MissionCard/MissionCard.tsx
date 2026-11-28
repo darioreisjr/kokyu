@@ -32,7 +32,7 @@ export function MissionCard({
       variant="outlined"
       sx={(theme) => ({ borderRadius: 2, borderColor: themePalette(theme).kokyu.border.default })}
     >
-      <CardContent sx={{ p: 1.5, '&:last-child': { pb: 1.5 } }}>
+      <CardContent sx={{ p: 4, '&:last-child': { pb: 4 } }}>
         <Stack spacing={1}>
           <Typography
             component={NextLink}
@@ -41,7 +41,7 @@ export function MissionCard({
             sx={(theme) => ({
               color: themePalette(theme).kokyu.text.primary,
               textDecoration: 'none',
-              fontWeight: 600,
+              fontWeight: 500,
             })}
           >
             {mission.title}

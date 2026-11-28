@@ -18,7 +18,7 @@ export const trainingScheduleAdapter: ScheduleSourceAdapter = {
         id: `training-${plan.id}`,
         sourceType: 'training',
         sourceId: plan.id,
-        title: plan.label || 'Sessão de Treino',
+        title: plan.label || 'Sessão de treino',
         date: plan.date,
         startAt,
         endAt,
@@ -32,7 +32,7 @@ export const trainingScheduleAdapter: ScheduleSourceAdapter = {
         energyRequirement: 'high',
         context: 'health',
         colorToken: 'schedule.source.training',
-        icon: 'FitnessCenterRounded',
+        icon: 'FitnessCenterOutlined',
         syncMode: 'bidirectional',
         metadata: {
           routineId: plan.routineId,

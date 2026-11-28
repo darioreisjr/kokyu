@@ -41,8 +41,8 @@ export function WeeklyPlanningDialog({
         }}
       >
         <Box>
-          <Typography variant="h6" sx={{ fontWeight: 700 }}>
-            Planejar Semana
+          <Typography variant="h6" sx={{ fontWeight: 500 }}>
+            Planejar semana
           </Typography>
           <Typography
             variant="caption"
@@ -60,8 +60,8 @@ export function WeeklyPlanningDialog({
       <Divider />
 
       <DialogContent sx={{ py: 3 }}>
-        <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
-          Visão Geral da Semana
+        <Typography variant="subtitle2" sx={{ fontWeight: 500, mb: 1 }}>
+          Visão geral da semana
         </Typography>
         <Typography
           variant="caption"
@@ -74,9 +74,7 @@ export function WeeklyPlanningDialog({
           Seus compromissos de Treinamento, Hábitos e Nutrição já estão sincronizados
           automaticamente.
         </Typography>
-        <Typography variant="body2">
-          A distribuição de carga está equilibrada em toda a semana!
-        </Typography>
+        <Typography variant="body2">A carga está equilibrada ao longo da semana</Typography>
       </DialogContent>
 
       <Divider />
@@ -94,7 +92,7 @@ export function WeeklyPlanningDialog({
           }}
           sx={{ textTransform: 'none' }}
         >
-          Concluir Planejamento
+          Concluir planejamento
         </Button>
       </DialogActions>
     </Dialog>

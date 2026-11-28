@@ -1,6 +1,6 @@
 'use client';
 
-import EventAvailableRoundedIcon from '@mui/icons-material/EventAvailableRounded';
+import EventAvailableOutlinedIcon from '@mui/icons-material/EventAvailableOutlined';
 import Alert from '@mui/material/Alert';
 import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
@@ -57,7 +57,7 @@ export function GoalsCheckInsPage() {
   return (
     <Stack spacing={3}>
       <Stack spacing={0.5}>
-        <Typography variant="displaySmall" component="h1">
+        <Typography variant="h2" component="h1">
           Check-ins
         </Typography>
         <Typography
@@ -82,7 +82,7 @@ export function GoalsCheckInsPage() {
       ) : null}
 
       {status === 'ready' && pending.length === 0 ? (
-        <EmptyState icon={EventAvailableRoundedIcon} title="Nenhuma meta precisa de revisão." />
+        <EmptyState icon={EventAvailableOutlinedIcon} title="Nenhuma meta precisa de revisão." />
       ) : null}
 
       {status === 'ready' && pending.length > 0 ? (

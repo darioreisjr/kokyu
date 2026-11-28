@@ -1,8 +1,8 @@
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
-import CalendarTodayRoundedIcon from '@mui/icons-material/CalendarTodayRounded';
-import EventBusyRoundedIcon from '@mui/icons-material/EventBusyRounded';
-import HourglassBottomRoundedIcon from '@mui/icons-material/HourglassBottomRounded';
+import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
+import EventBusyOutlinedIcon from '@mui/icons-material/EventBusyOutlined';
+import HourglassBottomOutlinedIcon from '@mui/icons-material/HourglassBottomOutlined';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale/pt-BR';
 
@@ -40,7 +40,7 @@ export function MissionDateInfo({ mission }: MissionDateInfoProps) {
         <Chip
           size="small"
           variant="outlined"
-          icon={<EventBusyRoundedIcon fontSize="small" />}
+          icon={<EventBusyOutlinedIcon fontSize="small" />}
           label={`Disponível em ${formatShort(mission.availableFrom)}`}
         />
       )}
@@ -48,7 +48,7 @@ export function MissionDateInfo({ mission }: MissionDateInfoProps) {
         <Chip
           size="small"
           variant="outlined"
-          icon={<CalendarTodayRoundedIcon fontSize="small" />}
+          icon={<CalendarTodayOutlinedIcon fontSize="small" />}
           label={`Planejada: ${formatShort(mission.plannedDate)}`}
         />
       )}
@@ -57,7 +57,7 @@ export function MissionDateInfo({ mission }: MissionDateInfoProps) {
           size="small"
           color={overdue ? 'error' : 'default'}
           variant={overdue ? 'filled' : 'outlined'}
-          icon={<HourglassBottomRoundedIcon fontSize="small" />}
+          icon={<HourglassBottomOutlinedIcon fontSize="small" />}
           label={
             overdue
               ? `Atrasada · prazo ${formatShort(mission.deadline)}`

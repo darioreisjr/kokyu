@@ -46,8 +46,8 @@ export function PlannedPauseDialog({ open, onClose, onConfirm }: PlannedPauseDia
       aria-labelledby="planned-pause-title"
     >
       <DialogTitle id="planned-pause-title">
-        <Typography variant="h5" component="span" sx={{ fontWeight: 600 }}>
-          Pausa Programada
+        <Typography variant="h5" component="span" sx={{ fontWeight: 500 }}>
+          Pausa programada
         </Typography>
       </DialogTitle>
 
@@ -96,7 +96,7 @@ export function PlannedPauseDialog({ open, onClose, onConfirm }: PlannedPauseDia
           onClick={handleConfirm}
           disabled={isSubmitting || !startDate}
         >
-          Confirmar Pausa
+          Confirmar pausa
         </KokyuButton>
       </DialogActions>
     </Dialog>

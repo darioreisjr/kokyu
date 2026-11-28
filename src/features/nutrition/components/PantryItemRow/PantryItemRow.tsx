@@ -1,6 +1,6 @@
 'use client';
 
-import AddShoppingCartRoundedIcon from '@mui/icons-material/AddShoppingCartRounded';
+import AddShoppingCartOutlinedIcon from '@mui/icons-material/AddShoppingCartOutlined';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
 import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
@@ -78,34 +78,23 @@ export function PantryItemRow({
               <Chip
                 size="small"
                 label={FRESHNESS_LABEL[freshness]}
-                sx={(theme) => ({
-                  backgroundColor:
-                    freshness === 'expired'
-                      ? themePalette(theme).kokyu.feedback.error
-                      : freshness === 'expiring'
-                        ? themePalette(theme).kokyu.feedback.warning
-                        : themePalette(theme).kokyu.feedback.success,
-                  color: themePalette(theme).kokyu.text.inverse,
-                })}
+                color={
+                  freshness === 'expired'
+                    ? 'error'
+                    : freshness === 'expiring'
+                      ? 'warning'
+                      : 'success'
+                }
               />
             ) : null}
-            {lowStock ? (
-              <Chip
-                size="small"
-                label="Estoque baixo"
-                sx={(theme) => ({
-                  backgroundColor: themePalette(theme).kokyu.feedback.warning,
-                  color: themePalette(theme).kokyu.text.inverse,
-                })}
-              />
-            ) : null}
+            {lowStock ? <Chip size="small" label="Estoque baixo" color="warning" /> : null}
           </Stack>
         </Stack>
 
         <Stack direction="row" spacing={0.5} sx={{ alignSelf: { xs: 'flex-end', sm: 'center' } }}>
           {lowStock ? (
             <IconButton aria-label="Adicionar às compras" size="small" onClick={onMarkOut}>
-              <AddShoppingCartRoundedIcon fontSize="small" />
+              <AddShoppingCartOutlinedIcon fontSize="small" />
             </IconButton>
           ) : null}
           <IconButton

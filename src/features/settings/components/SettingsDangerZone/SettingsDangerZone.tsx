@@ -1,4 +1,4 @@
-import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
+import WarningAmberOutlinedIcon from '@mui/icons-material/WarningAmberOutlined';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -46,7 +46,7 @@ export function SettingsDangerZone({
           borderBottom: `1px solid ${themePalette(theme).kokyu.feedback.error}`,
         })}
       >
-        <WarningAmberRoundedIcon
+        <WarningAmberOutlinedIcon
           aria-hidden="true"
           fontSize="small"
           sx={(theme) => ({ color: themePalette(theme).kokyu.feedback.error, marginTop: '2px' })}

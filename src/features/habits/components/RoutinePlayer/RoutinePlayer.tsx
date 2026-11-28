@@ -8,10 +8,10 @@ import Container from '@mui/material/Container';
 import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import FastForwardRoundedIcon from '@mui/icons-material/FastForwardRounded';
-import TimerRoundedIcon from '@mui/icons-material/TimerRounded';
+import TimerOutlinedIcon from '@mui/icons-material/TimerOutlined';
 import NextLink from 'next/link';
 
 import { KokyuButton } from '@/design-system/components';
@@ -64,12 +64,12 @@ export function RoutinePlayer({
     return (
       <Container maxWidth="sm" sx={{ py: 8, textAlign: 'center' }}>
         <Stack spacing={3} sx={{ alignItems: 'center' }}>
-          <CheckCircleRoundedIcon sx={{ fontSize: 72, color: 'success.main' }} />
-          <Typography variant="h4" sx={{ fontWeight: 700 }}>
-            Rotina Concluída!
+          <CheckCircleOutlinedIcon sx={{ fontSize: 40, color: 'success.main' }} />
+          <Typography variant="h3" component="h1">
+            Rotina concluída
           </Typography>
           <Typography variant="body1" color="text.secondary">
-            Excelente! Você concluiu todos os passos da rotina &ldquo;{routine.name}&rdquo;.
+            Você concluiu todos os passos da rotina &ldquo;{routine.name}&rdquo;.
           </Typography>
           <KokyuButton
             component={NextLink}
@@ -88,7 +88,7 @@ export function RoutinePlayer({
     <Container maxWidth="sm" sx={{ py: 4 }}>
       <Stack spacing={3}>
         <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
-          <Typography variant="subtitle1" color="text.secondary" sx={{ fontWeight: 600 }}>
+          <Typography variant="subtitle1" color="text.secondary" sx={{ fontWeight: 500 }}>
             {routine.name} — Passo {currentIndex + 1} de {totalSteps}
           </Typography>
           <Button
@@ -122,7 +122,7 @@ export function RoutinePlayer({
                 <HabitAreaIcon area={currentHabit.area} size="large" />
 
                 <Stack spacing={1}>
-                  <Typography variant="h4" component="h2" sx={{ fontWeight: 700 }}>
+                  <Typography variant="h4" component="h2" sx={{ fontWeight: 500 }}>
                     {currentHabit.name}
                   </Typography>
                   {currentHabit.description && (
@@ -145,11 +145,11 @@ export function RoutinePlayer({
                     <Button
                       variant="outlined"
                       size="large"
-                      startIcon={<TimerRoundedIcon />}
+                      startIcon={<TimerOutlinedIcon />}
                       onClick={() => setIsTimerOpen(true)}
                       sx={{ flex: 1 }}
                     >
-                      Abrir Timer
+                      Abrir timer
                     </Button>
                   )}
 
@@ -157,10 +157,10 @@ export function RoutinePlayer({
                     variant="contained"
                     size="large"
                     onClick={() => handleNext(false)}
-                    startIcon={<CheckCircleRoundedIcon />}
+                    startIcon={<CheckCircleOutlinedIcon />}
                     sx={{ flex: 2 }}
                   >
-                    Concluir Passo
+                    Concluir passo
                   </KokyuButton>
 
                   <Button

@@ -8,7 +8,7 @@ import { kokyuComponents } from './components';
 import { createKokyuPalette } from './palette';
 import { kokyuTypography } from './typography';
 
-export { kokyuSans, kokyuDisplay, fontVariables } from './fonts';
+export { kokyuSans, kokyuDisplay, kokyuMono, fontVariables } from './fonts';
 export { createKokyuPalette } from './palette';
 export type { KokyuPaletteOptions } from './palette';
 
@@ -40,8 +40,11 @@ export function createKokyuTheme(
       dark: { palette: createKokyuPalette('dark', accent, contrast) },
     },
     spacing: 4,
+    // 4px base: `sx={{ borderRadius: 2 }}` is 8px (controls, rows),
+    // `3` is 12px (cards), `4` is 16px (panels, dialogs) - the same
+    // 4px rhythm as `spacing`, so radii stay on the scale everywhere.
     shape: {
-      borderRadius: Number.parseInt(borderRadius.lg, 10),
+      borderRadius: Number.parseInt(borderRadius.sm, 10),
     },
     breakpoints: kokyuBreakpoints,
     typography: kokyuTypography,

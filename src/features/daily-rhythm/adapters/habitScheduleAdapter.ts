@@ -46,7 +46,7 @@ export const habitScheduleAdapter: ScheduleSourceAdapter = {
             : undefined,
           context: occ.habit.area === 'work' ? 'work' : 'personal',
           colorToken: 'schedule.source.habit',
-          icon: occ.habit.icon || 'AutorenewRounded',
+          icon: occ.habit.icon || 'AutorenewOutlined',
           syncMode: 'bidirectional',
           createdAt: occ.habit.createdAt,
           updatedAt: occ.habit.updatedAt,

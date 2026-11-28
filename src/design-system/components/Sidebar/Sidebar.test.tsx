@@ -1,6 +1,6 @@
-import HomeRoundedIcon from '@mui/icons-material/HomeRounded';
-import PersonRoundedIcon from '@mui/icons-material/PersonRounded';
-import AssignmentRoundedIcon from '@mui/icons-material/AssignmentRounded';
+import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
+import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
+import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -9,11 +9,11 @@ import type { NavigationItemConfig } from '../NavigationItem/NavigationItem';
 import { Sidebar } from './Sidebar';
 
 const items: NavigationItemConfig[] = [
-  { id: 'respiracao', label: 'Respiração', href: '/app', icon: HomeRoundedIcon },
-  { id: 'missoes', label: 'Missões', href: '/app/missoes', icon: AssignmentRoundedIcon },
+  { id: 'respiracao', label: 'Respiração', href: '/app', icon: HomeOutlinedIcon },
+  { id: 'missoes', label: 'Missões', href: '/app/missoes', icon: AssignmentOutlinedIcon },
 ];
 const bottomItems: NavigationItemConfig[] = [
-  { id: 'perfil', label: 'Perfil', href: '/app/perfil', icon: PersonRoundedIcon },
+  { id: 'perfil', label: 'Perfil', href: '/app/perfil', icon: PersonOutlinedIcon },
 ];
 
 describe('Sidebar', () => {

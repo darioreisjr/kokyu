@@ -36,7 +36,7 @@ export function ProjectsListPage() {
           sx={{ justifyContent: 'space-between', alignItems: 'center' }}
         >
           <Stack spacing={0.5}>
-            <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
+            <Typography variant="h2" component="h1">
               Projetos
             </Typography>
             <Typography variant="body1" color="text.secondary">

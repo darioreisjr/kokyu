@@ -1,9 +1,9 @@
 'use client';
 
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
-import RestaurantRoundedIcon from '@mui/icons-material/RestaurantRounded';
-import StarRoundedIcon from '@mui/icons-material/StarRounded';
-import StarOutlineRoundedIcon from '@mui/icons-material/StarOutlineRounded';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import RestaurantOutlinedIcon from '@mui/icons-material/RestaurantOutlined';
+import StarOutlinedIcon from '@mui/icons-material/StarOutlined';
+import StarOutlineOutlinedIcon from '@mui/icons-material/StarOutlineOutlined';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
@@ -156,9 +156,9 @@ export function RecipeDetailPage({ recipeId }: RecipeDetailPageProps) {
         })}
       >
         {!recipe.imageUrl ? (
-          <RestaurantRoundedIcon
+          <RestaurantOutlinedIcon
             aria-hidden="true"
-            sx={(theme) => ({ fontSize: 56, color: themePalette(theme).kokyu.text.disabled })}
+            sx={(theme) => ({ fontSize: 56, color: themePalette(theme).kokyu.text.muted })}
           />
         ) : null}
       </Box>
@@ -170,7 +170,7 @@ export function RecipeDetailPage({ recipeId }: RecipeDetailPageProps) {
       >
         <Stack spacing={0.5} sx={{ flex: 1 }}>
           <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-            <Typography variant="displaySmall" component="h1">
+            <Typography variant="h2" component="h1">
               {recipe.name}
             </Typography>
             <IconButton
@@ -178,11 +178,11 @@ export function RecipeDetailPage({ recipeId }: RecipeDetailPageProps) {
               onClick={handleToggleFavorite}
             >
               {recipe.favorite ? (
-                <StarRoundedIcon
+                <StarOutlinedIcon
                   sx={(theme) => ({ color: themePalette(theme).kokyu.feedback.warning })}
                 />
               ) : (
-                <StarOutlineRoundedIcon />
+                <StarOutlineOutlinedIcon />
               )}
             </IconButton>
           </Stack>
@@ -211,7 +211,7 @@ export function RecipeDetailPage({ recipeId }: RecipeDetailPageProps) {
             variant="outlined"
             component={NextLink}
             href={`${nutritionRoutes.recipe(recipe.id)}/editar`}
-            startIcon={<EditRoundedIcon />}
+            startIcon={<EditOutlinedIcon />}
           >
             Editar
           </KokyuButton>

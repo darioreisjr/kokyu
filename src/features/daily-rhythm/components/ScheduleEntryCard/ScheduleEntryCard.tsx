@@ -1,22 +1,22 @@
 'use client';
 
-import AssignmentRoundedIcon from '@mui/icons-material/AssignmentRounded';
-import AutorenewRoundedIcon from '@mui/icons-material/AutorenewRounded';
-import BlockRoundedIcon from '@mui/icons-material/BlockRounded';
-import BoltRoundedIcon from '@mui/icons-material/BoltRounded';
-import CenterFocusStrongRoundedIcon from '@mui/icons-material/CenterFocusStrongRounded';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import CoffeeRoundedIcon from '@mui/icons-material/CoffeeRounded';
-import DirectionsWalkRoundedIcon from '@mui/icons-material/DirectionsWalkRounded';
-import EventRoundedIcon from '@mui/icons-material/EventRounded';
-import FitnessCenterRoundedIcon from '@mui/icons-material/FitnessCenterRounded';
-import LockRoundedIcon from '@mui/icons-material/LockRounded';
+import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
+import AutorenewOutlinedIcon from '@mui/icons-material/AutorenewOutlined';
+import BlockOutlinedIcon from '@mui/icons-material/BlockOutlined';
+import BoltOutlinedIcon from '@mui/icons-material/BoltOutlined';
+import CenterFocusStrongOutlinedIcon from '@mui/icons-material/CenterFocusStrongOutlined';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
+import CoffeeOutlinedIcon from '@mui/icons-material/CoffeeOutlined';
+import DirectionsWalkOutlinedIcon from '@mui/icons-material/DirectionsWalkOutlined';
+import EventOutlinedIcon from '@mui/icons-material/EventOutlined';
+import FitnessCenterOutlinedIcon from '@mui/icons-material/FitnessCenterOutlined';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
-import MovieRoundedIcon from '@mui/icons-material/MovieRounded';
-import RestaurantRoundedIcon from '@mui/icons-material/RestaurantRounded';
-import ScheduleRoundedIcon from '@mui/icons-material/ScheduleRounded';
-import TrackChangesRoundedIcon from '@mui/icons-material/TrackChangesRounded';
-import WbSunnyRoundedIcon from '@mui/icons-material/WbSunnyRounded';
+import MovieOutlinedIcon from '@mui/icons-material/MovieOutlined';
+import RestaurantOutlinedIcon from '@mui/icons-material/RestaurantOutlined';
+import ScheduleOutlinedIcon from '@mui/icons-material/ScheduleOutlined';
+import TrackChangesOutlinedIcon from '@mui/icons-material/TrackChangesOutlined';
+import WbSunnyOutlinedIcon from '@mui/icons-material/WbSunnyOutlined';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
@@ -44,25 +44,27 @@ export interface ScheduleEntryCardProps {
   onDelete?: (entry: ScheduleEntry) => Promise<void>;
   onNavigate?: (href: string) => void;
   compact?: boolean;
+  /** Narrow board column (Semana): title + start time only, no icon or badge. */
+  tile?: boolean;
 }
 
 const SOURCE_ICONS: Record<
   ScheduleSourceType,
   React.ComponentType<{ fontSize?: 'small' | 'inherit' }>
 > = {
-  mission: AssignmentRoundedIcon,
-  habit: AutorenewRoundedIcon,
-  training: FitnessCenterRoundedIcon,
-  nutrition: RestaurantRoundedIcon,
-  leisure: MovieRoundedIcon,
-  goal: TrackChangesRoundedIcon,
-  routine: WbSunnyRoundedIcon,
-  calendar: EventRoundedIcon,
-  manual: ScheduleRoundedIcon,
-  focus: CenterFocusStrongRoundedIcon,
-  break: CoffeeRoundedIcon,
-  travel: DirectionsWalkRoundedIcon,
-  blockedTime: BlockRoundedIcon,
+  mission: AssignmentOutlinedIcon,
+  habit: AutorenewOutlinedIcon,
+  training: FitnessCenterOutlinedIcon,
+  nutrition: RestaurantOutlinedIcon,
+  leisure: MovieOutlinedIcon,
+  goal: TrackChangesOutlinedIcon,
+  routine: WbSunnyOutlinedIcon,
+  calendar: EventOutlinedIcon,
+  manual: ScheduleOutlinedIcon,
+  focus: CenterFocusStrongOutlinedIcon,
+  break: CoffeeOutlinedIcon,
+  travel: DirectionsWalkOutlinedIcon,
+  blockedTime: BlockOutlinedIcon,
 };
 
 export function ScheduleEntryCard({
@@ -74,13 +76,14 @@ export function ScheduleEntryCard({
   onDelete,
   onNavigate,
   compact = false,
+  tile = false,
 }: ScheduleEntryCardProps) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const menuOpen = Boolean(anchorEl);
 
   const meta = SCHEDULE_SOURCE_METAS[entry.sourceType] ?? SCHEDULE_SOURCE_METAS.manual;
   const statusMeta = SCHEDULE_STATUS_METAS[entry.status] ?? SCHEDULE_STATUS_METAS.planned;
-  const IconComponent = SOURCE_ICONS[entry.sourceType] ?? ScheduleRoundedIcon;
+  const IconComponent = SOURCE_ICONS[entry.sourceType] ?? ScheduleOutlinedIcon;
 
   const actionProvider = createScheduleEntryActionProvider({
     onComplete,
@@ -118,29 +121,17 @@ export function ScheduleEntryCard({
       sx={(theme) => {
         const palette = themePalette(theme);
 
-        let accentColor = palette.kokyu.action.primary;
-        if (entry.sourceType === 'training') accentColor = palette.kokyu.feedback.error;
-        else if (entry.sourceType === 'habit') accentColor = palette.kokyu.action.secondary;
-        else if (entry.sourceType === 'nutrition') accentColor = palette.kokyu.feedback.success;
-        else if (entry.sourceType === 'leisure') accentColor = palette.kokyu.feedback.info;
-        else if (entry.sourceType === 'mission') accentColor = palette.kokyu.feedback.warning;
-        else if (entry.sourceType === 'focus') accentColor = palette.kokyu.action.primary;
-        else if (entry.sourceType === 'blockedTime') accentColor = palette.kokyu.text.disabled;
-
         return {
           position: 'relative',
-          p: compact ? 1 : 1.5,
+          paddingBlock: compact ? 2 : 2.5,
+          paddingInline: tile ? 2 : 3,
           borderRadius: 2,
-          backgroundColor: isCompleted
-            ? palette.kokyu.background.subtle
-            : palette.kokyu.surface.primary,
-          border: `1px solid ${palette.kokyu.border.subtle}`,
-          borderLeft: `4px solid ${accentColor}`,
+          backgroundColor: isCompleted ? 'transparent' : palette.kokyu.surface.primary,
+          border: `1px solid ${palette.kokyu.border.default}`,
           opacity: isCompleted ? 0.7 : 1,
-          transition: 'all 0.15s ease-in-out',
+          transition: 'border-color 150ms cubic-bezier(0.22, 1, 0.36, 1)',
           '&:hover': {
-            borderColor: palette.kokyu.border.default,
-            boxShadow: theme.shadows[1],
+            borderColor: palette.kokyu.border.strong,
           },
           '&:focus-visible': {
             outline: `2px solid ${palette.kokyu.border.focus}`,
@@ -157,25 +148,25 @@ export function ScheduleEntryCard({
           justifyContent: 'space-between',
         }}
       >
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0, flex: 1 }}>
-          <Box
-            sx={(theme) => ({
-              color: isCompleted
-                ? themePalette(theme).kokyu.text.disabled
-                : themePalette(theme).kokyu.text.primary,
-              display: 'flex',
-              alignItems: 'center',
-            })}
-          >
-            <IconComponent fontSize="small" />
-          </Box>
+        <Stack direction="row" spacing={3} sx={{ alignItems: 'center', minWidth: 0, flex: 1 }}>
+          {tile ? null : (
+            <Box
+              sx={(theme) => ({
+                color: themePalette(theme).kokyu.text.muted,
+                display: 'flex',
+                alignItems: 'center',
+              })}
+            >
+              <IconComponent fontSize="small" />
+            </Box>
+          )}
 
           <Box sx={{ minWidth: 0, flex: 1 }}>
             <Typography
               variant="subtitle2"
               noWrap
               sx={{
-                fontWeight: 600,
+                fontWeight: 500,
                 textDecoration: isCompleted ? 'line-through' : 'none',
               }}
             >
@@ -185,34 +176,37 @@ export function ScheduleEntryCard({
             <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mt: 0.25 }}>
               <Typography
                 variant="caption"
-                sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })}
+                sx={(theme) => ({
+                  color: themePalette(theme).kokyu.text.secondary,
+                  fontFamily: 'var(--font-kokyu-mono)',
+                  fontVariantNumeric: 'tabular-nums',
+                })}
               >
-                {timeRangeText} ({formatDurationDisplay(entry.duration)})
+                {tile
+                  ? (entry.startAt ?? timeRangeText)
+                  : `${timeRangeText} · ${formatDurationDisplay(entry.duration)}`}
               </Typography>
 
-              <Chip
-                label={meta.badgeLabel}
-                size="small"
-                variant="outlined"
-                sx={{ height: 18, fontSize: '0.65rem' }}
-              />
+              {tile ? null : (
+                <Chip label={meta.badgeLabel} size="small" variant="outlined" sx={{ height: 20 }} />
+              )}
 
               {entry.locked && (
                 <Box
                   component="span"
-                  title="Compromisso Fixo"
+                  title="Compromisso fixo"
                   sx={(theme) => ({
                     display: 'inline-flex',
-                    color: themePalette(theme).kokyu.text.disabled,
+                    color: themePalette(theme).kokyu.text.muted,
                   })}
                 >
-                  <LockRoundedIcon sx={{ fontSize: 13 }} />
+                  <LockOutlinedIcon sx={{ fontSize: 13 }} />
                 </Box>
               )}
 
               {entry.energyRequirement && (
                 <Chip
-                  icon={<BoltRoundedIcon sx={{ fontSize: '10px !important' }} />}
+                  icon={<BoltOutlinedIcon sx={{ fontSize: '10px !important' }} />}
                   label={entry.energyRequirement}
                   size="small"
                   sx={{ height: 16, fontSize: '0.6rem' }}
@@ -231,9 +225,12 @@ export function ScheduleEntryCard({
                 e.stopPropagation();
                 onComplete(entry);
               }}
-              color="primary"
+              sx={(theme) => ({
+                color: themePalette(theme).kokyu.text.muted,
+                '&:hover': { color: themePalette(theme).kokyu.feedback.success },
+              })}
             >
-              <CheckCircleRoundedIcon fontSize="small" />
+              <CheckCircleOutlinedIcon fontSize="small" />
             </IconButton>
           )}
 

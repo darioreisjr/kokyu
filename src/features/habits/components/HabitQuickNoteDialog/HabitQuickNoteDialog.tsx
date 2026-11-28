@@ -70,8 +70,8 @@ export function HabitQuickNoteDialog({
       aria-labelledby="habit-quick-note-title"
     >
       <DialogTitle id="habit-quick-note-title">
-        <Typography variant="h5" component="span" sx={{ fontWeight: 600 }}>
-          Adicionar Nota — {habit?.name}
+        <Typography variant="h5" component="span" sx={{ fontWeight: 500 }}>
+          Adicionar nota — {habit?.name}
         </Typography>
       </DialogTitle>
 
@@ -118,7 +118,7 @@ export function HabitQuickNoteDialog({
           </Stack>
 
           <Stack spacing={1}>
-            <Typography variant="body2" sx={{ fontWeight: 600 }}>
+            <Typography variant="body2" sx={{ fontWeight: 500 }}>
               Tags de contexto:
             </Typography>
             <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap' }}>
@@ -150,7 +150,7 @@ export function HabitQuickNoteDialog({
           onClick={handleSave}
           disabled={isSubmitting || !note.trim()}
         >
-          Salvar Nota
+          Salvar nota
         </KokyuButton>
       </DialogActions>
     </Dialog>

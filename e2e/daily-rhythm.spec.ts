@@ -28,7 +28,7 @@ test.describe('Ritmo Diário Module', () => {
     await page.getByRole('button', { name: 'Planejar meu dia' }).click();
     const planningDialog = page.getByRole('dialog');
     await expect(planningDialog).toBeVisible();
-    await expect(planningDialog.getByText('Definir Prioridades')).toBeVisible();
+    await expect(planningDialog.getByText('Definir prioridades')).toBeVisible();
 
     // Close dialog
     await planningDialog.getByRole('button', { name: 'Fechar' }).click();
@@ -47,21 +47,21 @@ test.describe('Ritmo Diário Module', () => {
     // 5. Navigate to "Caixa de entrada"
     await tabs.getByRole('tab', { name: 'Caixa de entrada' }).click();
     await expect(page).toHaveURL(/\/app\/ritmo-diario\/inbox/);
-    await expect(page.getByRole('heading', { name: 'Caixa de Entrada' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Caixa de entrada' })).toBeVisible();
 
     // Capture quick thought
     await page.getByLabel('Título da captura rápida').fill('Comprar café especial');
     await page.getByRole('button', { name: 'Capturar' }).click();
     await expect(page.getByText('Comprar café especial').first()).toBeVisible();
 
-    // 6. Navigate to "Modo de Foco"
+    // 6. Navigate to "Modo de foco"
     await tabs.getByRole('tab', { name: 'Foco' }).click();
     await expect(page).toHaveURL(/\/app\/ritmo-diario\/foco/);
-    await expect(page.getByRole('heading', { name: 'Modo de Foco' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Modo de foco' })).toBeVisible();
 
     // Start a focus session
     await page.getByLabel('No que você vai focar agora?').fill('Refatoração do Scheduler');
-    await page.getByRole('button', { name: 'Começar Sessão de Foco' }).click();
+    await page.getByRole('button', { name: 'Começar sessão de foco' }).click();
 
     // Verify active session timer
     await expect(page.getByText('Refatoração do Scheduler')).toBeVisible();
@@ -78,11 +78,11 @@ test.describe('Ritmo Diário Module', () => {
     // 8. Navigate to "Rotinas" and "Revisão"
     await tabs.getByRole('tab', { name: 'Rotinas' }).click();
     await expect(page).toHaveURL(/\/app\/ritmo-diario\/rotinas/);
-    await expect(page.getByRole('heading', { name: 'Rotinas e Modelos de Dia' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Rotinas e modelos de dia' })).toBeVisible();
 
     await tabs.getByRole('tab', { name: 'Revisão' }).click();
     await expect(page).toHaveURL(/\/app\/ritmo-diario\/revisao/);
-    await expect(page.getByRole('heading', { name: 'Revisão e Fechamento' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Iniciar Fechamento' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Revisão e fechamento' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Iniciar fechamento' })).toBeVisible();
   });
 });

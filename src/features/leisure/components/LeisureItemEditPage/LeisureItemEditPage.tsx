@@ -130,7 +130,7 @@ function LeisureItemEditForm({ item }: { item: LeisureItem }) {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="displaySmall" component="h1">
+      <Typography variant="h2" component="h1">
         Editar item
       </Typography>
 

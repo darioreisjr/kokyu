@@ -1,6 +1,6 @@
 'use client';
 
-import EmojiEventsRoundedIcon from '@mui/icons-material/EmojiEventsRounded';
+import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import Stack from '@mui/material/Stack';
@@ -69,7 +69,7 @@ export function SessionSummaryCard({
         </Typography>
         {prCount > 0 ? (
           <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
-            <EmojiEventsRoundedIcon fontSize="small" color="warning" aria-hidden="true" />
+            <EmojiEventsOutlinedIcon fontSize="small" color="warning" aria-hidden="true" />
             <Typography variant="labelSmall">
               {prCount} {prCount === 1 ? 'novo recorde' : 'novos recordes'}
             </Typography>

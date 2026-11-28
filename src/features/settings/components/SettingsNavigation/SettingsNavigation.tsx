@@ -62,22 +62,11 @@ export function SettingsNavigation({
                 ? themePalette(theme).kokyu.text.primary
                 : themePalette(theme).kokyu.text.secondary,
               transition,
-              '&::before': {
-                content: '""',
-                position: 'absolute',
-                insetInlineStart: 0,
-                top: '20%',
-                bottom: '20%',
-                width: '3px',
-                borderRadius: 2,
-                backgroundColor: themePalette(theme).kokyu.action.primary,
-                opacity: active ? 1 : 0,
-                transition: `opacity ${duration.fast} ${easing.standard}`,
-              },
-              '&:hover': { backgroundColor: themePalette(theme).kokyu.surface.secondary },
+              '&:hover': { backgroundColor: themePalette(theme).kokyu.background.subtle },
               '&.Mui-selected': {
-                backgroundColor: themePalette(theme).kokyu.surface.secondary,
-                '&:hover': { backgroundColor: themePalette(theme).kokyu.surface.secondary },
+                backgroundColor: themePalette(theme).kokyu.surface.primary,
+                boxShadow: `inset 0 0 0 1px ${themePalette(theme).kokyu.border.default}`,
+                '&:hover': { backgroundColor: themePalette(theme).kokyu.surface.primary },
               },
               '&:focus-visible': {
                 outline: `2px solid ${themePalette(theme).kokyu.border.focus}`,
@@ -85,7 +74,7 @@ export function SettingsNavigation({
               },
             })}
           >
-            <ListItemIcon sx={{ minWidth: 0, marginInlineEnd: 1.5, color: 'inherit' }}>
+            <ListItemIcon sx={{ minWidth: 0, marginInlineEnd: 2.5, color: 'inherit' }}>
               <Icon aria-hidden="true" fontSize="small" />
             </ListItemIcon>
             <ListItemText

@@ -28,7 +28,7 @@ export function MissionProjectHeader({
         sx={{ justifyContent: 'space-between', alignItems: { sm: 'center' } }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
+          <Typography variant="h2" component="h1">
             {project.name}
           </Typography>
           {project.description && (
@@ -57,7 +57,7 @@ export function MissionProjectHeader({
           <Typography variant="body2" color="text.secondary">
             {progress.completedCount} de {progress.eligibleCount} missões concluídas
           </Typography>
-          <Typography variant="body2" sx={{ fontWeight: 600 }}>
+          <Typography variant="body2" sx={{ fontWeight: 500 }}>
             {progress.percent}%
           </Typography>
         </Stack>

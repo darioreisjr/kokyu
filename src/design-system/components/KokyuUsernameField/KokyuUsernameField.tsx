@@ -2,8 +2,8 @@
 // prop, so this needs to be a Client Component even without state.
 'use client';
 
-import CancelRoundedIcon from '@mui/icons-material/CancelRounded';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
+import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import CircularProgress from '@mui/material/CircularProgress';
 import InputAdornment from '@mui/material/InputAdornment';
 import Typography from '@mui/material/Typography';
@@ -61,7 +61,7 @@ function StatusIcon({ status }: { status: KokyuUsernameFieldStatus }) {
   }
   if (status === 'success') {
     return (
-      <CheckCircleRoundedIcon
+      <CheckCircleOutlinedIcon
         fontSize="small"
         aria-hidden="true"
         sx={(theme) => ({ color: themePalette(theme).kokyu.feedback.success })}
@@ -69,7 +69,7 @@ function StatusIcon({ status }: { status: KokyuUsernameFieldStatus }) {
     );
   }
   return (
-    <CancelRoundedIcon
+    <CancelOutlinedIcon
       fontSize="small"
       aria-hidden="true"
       sx={(theme) => ({ color: themePalette(theme).kokyu.feedback.error })}

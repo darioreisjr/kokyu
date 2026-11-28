@@ -49,11 +49,11 @@ export function KokyuGoogleButton({
       startIcon={<GoogleIcon />}
       sx={[
         (theme) => ({
-          backgroundColor: themePalette(theme).kokyu.surface.inverse,
-          color: themePalette(theme).kokyu.text.inverse,
+          backgroundColor: themePalette(theme).kokyu.surface.primary,
+          color: themePalette(theme).kokyu.text.primary,
           borderColor: themePalette(theme).kokyu.border.default,
           '&:hover': {
-            backgroundColor: themePalette(theme).kokyu.surface.inverse,
+            backgroundColor: themePalette(theme).kokyu.background.subtle,
             borderColor: themePalette(theme).kokyu.border.strong,
           },
         }),

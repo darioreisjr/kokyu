@@ -1,22 +1,22 @@
 'use client';
 
-import AssignmentRoundedIcon from '@mui/icons-material/AssignmentRounded';
-import AutorenewRoundedIcon from '@mui/icons-material/AutorenewRounded';
-import CenterFocusStrongRoundedIcon from '@mui/icons-material/CenterFocusStrongRounded';
-import CoffeeRoundedIcon from '@mui/icons-material/CoffeeRounded';
-import EventRoundedIcon from '@mui/icons-material/EventRounded';
-import FitnessCenterRoundedIcon from '@mui/icons-material/FitnessCenterRounded';
-import MovieRoundedIcon from '@mui/icons-material/MovieRounded';
-import RestaurantRoundedIcon from '@mui/icons-material/RestaurantRounded';
-import ScheduleRoundedIcon from '@mui/icons-material/ScheduleRounded';
-import SelfImprovementRoundedIcon from '@mui/icons-material/SelfImprovementRounded';
-import TrackChangesRoundedIcon from '@mui/icons-material/TrackChangesRounded';
+import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
+import AutorenewOutlinedIcon from '@mui/icons-material/AutorenewOutlined';
+import CenterFocusStrongOutlinedIcon from '@mui/icons-material/CenterFocusStrongOutlined';
+import CoffeeOutlinedIcon from '@mui/icons-material/CoffeeOutlined';
+import EventOutlinedIcon from '@mui/icons-material/EventOutlined';
+import FitnessCenterOutlinedIcon from '@mui/icons-material/FitnessCenterOutlined';
+import MovieOutlinedIcon from '@mui/icons-material/MovieOutlined';
+import RestaurantOutlinedIcon from '@mui/icons-material/RestaurantOutlined';
+import ScheduleOutlinedIcon from '@mui/icons-material/ScheduleOutlined';
+import SelfImprovementOutlinedIcon from '@mui/icons-material/SelfImprovementOutlined';
+import TrackChangesOutlinedIcon from '@mui/icons-material/TrackChangesOutlined';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import type { ComponentType } from 'react';
-import { KokyuButton } from '@/design-system/components';
+import { KokyuButton, KokyuEmber } from '@/design-system/components';
 import { themePalette } from '@/design-system/theme/useThemePalette';
 import { createScheduleEntryActionProvider } from '@/features/daily-rhythm/adapters/actionProviders';
 import { SCHEDULE_SOURCE_METAS } from '@/shared/scheduling/constants/schedulingConstants';
@@ -28,19 +28,19 @@ const SOURCE_ICONS: Record<
   ScheduleSourceType,
   ComponentType<{ fontSize?: 'small' | 'inherit' | 'medium' | 'large' }>
 > = {
-  mission: AssignmentRoundedIcon,
-  habit: AutorenewRoundedIcon,
-  training: FitnessCenterRoundedIcon,
-  nutrition: RestaurantRoundedIcon,
-  leisure: MovieRoundedIcon,
-  goal: TrackChangesRoundedIcon,
-  routine: SelfImprovementRoundedIcon,
-  calendar: EventRoundedIcon,
-  manual: ScheduleRoundedIcon,
-  focus: CenterFocusStrongRoundedIcon,
-  break: CoffeeRoundedIcon,
-  travel: ScheduleRoundedIcon,
-  blockedTime: ScheduleRoundedIcon,
+  mission: AssignmentOutlinedIcon,
+  habit: AutorenewOutlinedIcon,
+  training: FitnessCenterOutlinedIcon,
+  nutrition: RestaurantOutlinedIcon,
+  leisure: MovieOutlinedIcon,
+  goal: TrackChangesOutlinedIcon,
+  routine: SelfImprovementOutlinedIcon,
+  calendar: EventOutlinedIcon,
+  manual: ScheduleOutlinedIcon,
+  focus: CenterFocusStrongOutlinedIcon,
+  break: CoffeeOutlinedIcon,
+  travel: ScheduleOutlinedIcon,
+  blockedTime: ScheduleOutlinedIcon,
 };
 
 export interface HomeNowCardProps {
@@ -89,9 +89,12 @@ export function HomeNowCard({
 
     return (
       <HomeSectionCard>
-        <Typography variant="h6" component="h2" sx={{ mb: 1.5 }}>
-          Agora
-        </Typography>
+        <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', mb: 3 }}>
+          <KokyuEmber size={8} />
+          <Typography variant="h6" component="h2">
+            Agora
+          </Typography>
+        </Stack>
         <Typography
           variant="body1"
           sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })}
@@ -115,7 +118,7 @@ export function HomeNowCard({
   }
 
   const meta = SCHEDULE_SOURCE_METAS[currentEntry.sourceType] ?? SCHEDULE_SOURCE_METAS.manual;
-  const Icon = SOURCE_ICONS[currentEntry.sourceType] ?? ScheduleRoundedIcon;
+  const Icon = SOURCE_ICONS[currentEntry.sourceType] ?? ScheduleOutlinedIcon;
 
   const actionProvider = createScheduleEntryActionProvider({
     onComplete,
@@ -141,9 +144,12 @@ export function HomeNowCard({
 
   return (
     <HomeSectionCard>
-      <Typography variant="h6" component="h2" sx={{ mb: 2 }}>
-        Agora
-      </Typography>
+      <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', mb: 3 }}>
+        <KokyuEmber size={8} />
+        <Typography variant="h6" component="h2">
+          Agora
+        </Typography>
+      </Stack>
 
       <Stack direction="row" spacing={2} sx={{ alignItems: 'flex-start' }}>
         <Box
@@ -151,15 +157,15 @@ export function HomeNowCard({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            width: 44,
-            height: 44,
-            borderRadius: '50%',
+            width: 40,
+            height: 40,
+            borderRadius: 2,
             flexShrink: 0,
             backgroundColor: themePalette(theme).kokyu.background.subtle,
             color: themePalette(theme).kokyu.text.primary,
           })}
         >
-          <Icon fontSize="medium" />
+          <Icon fontSize="small" />
         </Box>
 
         <Stack spacing={0.5} sx={{ minWidth: 0, flex: 1 }}>
@@ -169,12 +175,16 @@ export function HomeNowCard({
           >
             {meta.label}
           </Typography>
-          <Typography variant="h5" component="p" sx={{ fontWeight: 700 }}>
+          <Typography variant="h3" component="p">
             {currentEntry.title}
           </Typography>
           <Typography
-            variant="body1"
-            sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })}
+            variant="body2"
+            sx={(theme) => ({
+              color: themePalette(theme).kokyu.text.secondary,
+              fontFamily: 'var(--font-kokyu-mono)',
+              fontVariantNumeric: 'tabular-nums',
+            })}
           >
             {timeRangeText}
             {remainingMinutes !== null
@@ -186,7 +196,7 @@ export function HomeNowCard({
             <KokyuButton
               size="medium"
               variant="contained"
-              sx={{ mt: 1.5, alignSelf: 'flex-start' }}
+              sx={{ mt: 3, alignSelf: 'flex-start' }}
               onClick={() => primaryAction!.perform(currentEntry)}
             >
               {primaryLabel}

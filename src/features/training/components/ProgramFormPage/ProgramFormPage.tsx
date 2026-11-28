@@ -54,7 +54,7 @@ export function ProgramFormPage({ mode, programId }: ProgramFormPageProps) {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="displaySmall" component="h1">
+      <Typography variant="h2" component="h1">
         {mode === 'create' ? 'Novo programa' : `Editar ${program!.name}`}
       </Typography>
       <ProgramForm

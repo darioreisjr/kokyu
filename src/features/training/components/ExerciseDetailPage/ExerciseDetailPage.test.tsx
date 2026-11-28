@@ -18,7 +18,7 @@ describe('ExerciseDetailPage', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('Força')).toBeInTheDocument();
     expect(screen.getByText('Peito')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Voltar para Exercícios' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Voltar para exercícios' })).toHaveAttribute(
       'href',
       '/app/treinamento/exercicios',
     );
@@ -43,7 +43,7 @@ describe('ExerciseDetailPage', () => {
   it('shows an empty state when the exercise id does not exist', async () => {
     render(<ExerciseDetailPage exerciseId="exercise-does-not-exist" />);
     expect(await screen.findByText('Exercício não encontrado.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Voltar para Exercícios' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Voltar para exercícios' })).toHaveAttribute(
       'href',
       '/app/treinamento/exercicios',
     );

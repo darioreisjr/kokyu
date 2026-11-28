@@ -1,6 +1,6 @@
 'use client';
 
-import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded';
+import HistoryOutlinedIcon from '@mui/icons-material/HistoryOutlined';
 import Alert from '@mui/material/Alert';
 import Paper from '@mui/material/Paper';
 import Skeleton from '@mui/material/Skeleton';
@@ -54,7 +54,7 @@ export function HistoryPage() {
   return (
     <Stack spacing={4}>
       <Stack spacing={0.5}>
-        <Typography variant="displaySmall" component="h1">
+        <Typography variant="h2" component="h1">
           Histórico
         </Typography>
         <Typography
@@ -104,7 +104,7 @@ export function HistoryPage() {
 
       {status === 'ready' && logEntries.length === 0 ? (
         <EmptyState
-          icon={HistoryRoundedIcon}
+          icon={HistoryOutlinedIcon}
           title="As coisas que você concluir aparecerão aqui."
         />
       ) : null}

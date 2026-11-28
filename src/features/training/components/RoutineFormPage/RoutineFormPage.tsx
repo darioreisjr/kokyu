@@ -54,7 +54,7 @@ export function RoutineFormPage({ mode, routineId }: RoutineFormPageProps) {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="displaySmall" component="h1">
+      <Typography variant="h2" component="h1">
         {mode === 'create' ? 'Novo treino' : `Editar ${routine!.name}`}
       </Typography>
       <RoutineBuilder

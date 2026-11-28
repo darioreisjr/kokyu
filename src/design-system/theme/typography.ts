@@ -37,6 +37,7 @@ export const kokyuTypography: TypographyVariantsOptions = {
   },
   overline: {
     ...variant(typeScale.labelSmall),
-    textTransform: 'uppercase',
+    textTransform: 'none',
+    letterSpacing: 0,
   },
 };

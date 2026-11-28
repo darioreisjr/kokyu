@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
-import CircularProgress from '@mui/material/CircularProgress';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -14,12 +13,12 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
-import PauseRoundedIcon from '@mui/icons-material/PauseRounded';
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
-import StopRoundedIcon from '@mui/icons-material/StopRounded';
+import PauseOutlinedIcon from '@mui/icons-material/PauseOutlined';
+import PlayArrowOutlinedIcon from '@mui/icons-material/PlayArrowOutlined';
+import StopOutlinedIcon from '@mui/icons-material/StopOutlined';
 
 import { KokyuButton } from '@/design-system/components';
-import { themePalette } from '@/design-system/theme/useThemePalette';
+import { KokyuBreathTimer } from '@/design-system/components';
 import { useHabitTimer } from '../../hooks/useHabitTimer';
 import type { Habit } from '../../types/habit.types';
 
@@ -112,8 +111,8 @@ export function HabitTimerDialog({ open, habit, onClose, onComplete }: HabitTime
           pb: 1,
         }}
       >
-        <Typography variant="h5" component="span" sx={{ fontWeight: 600 }}>
-          {habit?.name ?? 'Timer de Foco'}
+        <Typography variant="h6" component="span">
+          {habit?.name ?? 'Timer de foco'}
         </Typography>
         <IconButton onClick={handleClose} size="small" aria-label="Fechar timer">
           <CloseRoundedIcon />
@@ -122,54 +121,21 @@ export function HabitTimerDialog({ open, habit, onClose, onComplete }: HabitTime
 
       <DialogContent dividers sx={{ py: 3 }}>
         <Stack spacing={3} sx={{ alignItems: 'center' }}>
-          <Box sx={{ position: 'relative', display: 'inline-flex', my: 2 }}>
-            <CircularProgress
-              variant="determinate"
-              value={100}
-              size={180}
-              thickness={4}
-              sx={(theme) => ({
-                color: themePalette(theme).kokyu.border.subtle,
-              })}
-            />
-            <CircularProgress
-              variant="determinate"
-              value={progressPercent}
-              size={180}
-              thickness={4}
-              sx={(theme) => ({
-                color: themePalette(theme).kokyu.action.primary,
-                position: 'absolute',
-                left: 0,
-              })}
-            />
-            <Box
-              sx={{
-                top: 0,
-                left: 0,
-                bottom: 0,
-                right: 0,
-                position: 'absolute',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexDirection: 'column',
-              }}
-            >
-              <Typography variant="h4" component="div" sx={{ fontWeight: 700 }}>
-                {formattedTime}
-              </Typography>
-              <Typography
-                variant="caption"
-                sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })}
-              >
-                {isRunning
-                  ? `Decorrido: ${formattedElapsed}`
+          <Box sx={{ my: 2 }}>
+            <KokyuBreathTimer
+              size={200}
+              time={formattedTime}
+              progress={progressPercent / 100}
+              running={isRunning}
+              caption={
+                isRunning
+                  ? `Decorrido ${formattedElapsed}`
                   : isPaused
                     ? 'Pausado'
-                    : `Alvo: ${selectedMinutes} min`}
-              </Typography>
-            </Box>
+                    : `Alvo ${selectedMinutes} min`
+              }
+              ariaLabel={`Timer de ${habit?.name ?? 'foco'}`}
+            />
           </Box>
 
           {!isRunning && !isPaused && (
@@ -179,7 +145,8 @@ export function HabitTimerDialog({ open, habit, onClose, onComplete }: HabitTime
                   key={minsPreset}
                   label={`${minsPreset} min`}
                   clickable
-                  color={selectedMinutes === minsPreset ? 'primary' : 'default'}
+                  size="medium"
+                  variant={selectedMinutes === minsPreset ? 'filled' : 'outlined'}
                   onClick={() => setCustomMinutes(minsPreset)}
                   sx={{ mb: 1 }}
                 />
@@ -192,11 +159,11 @@ export function HabitTimerDialog({ open, habit, onClose, onComplete }: HabitTime
               <KokyuButton
                 variant="contained"
                 size="large"
-                startIcon={<PlayArrowRoundedIcon />}
+                startIcon={<PlayArrowOutlinedIcon />}
                 onClick={handleStart}
                 sx={{ flex: 1 }}
               >
-                Iniciar Timer
+                Iniciar timer
               </KokyuButton>
             )}
 
@@ -205,7 +172,7 @@ export function HabitTimerDialog({ open, habit, onClose, onComplete }: HabitTime
                 <Button
                   variant="outlined"
                   size="large"
-                  startIcon={<PauseRoundedIcon />}
+                  startIcon={<PauseOutlinedIcon />}
                   onClick={pause}
                   sx={{ flex: 1 }}
                 >
@@ -214,7 +181,7 @@ export function HabitTimerDialog({ open, habit, onClose, onComplete }: HabitTime
                 <KokyuButton
                   variant="contained"
                   size="large"
-                  startIcon={<StopRoundedIcon />}
+                  startIcon={<StopOutlinedIcon />}
                   onClick={handleFinish}
                   disabled={isSubmitting}
                   sx={{ flex: 1 }}
@@ -229,7 +196,7 @@ export function HabitTimerDialog({ open, habit, onClose, onComplete }: HabitTime
                 <Button
                   variant="outlined"
                   size="large"
-                  startIcon={<PlayArrowRoundedIcon />}
+                  startIcon={<PlayArrowOutlinedIcon />}
                   onClick={resume}
                   sx={{ flex: 1 }}
                 >
@@ -238,7 +205,7 @@ export function HabitTimerDialog({ open, habit, onClose, onComplete }: HabitTime
                 <KokyuButton
                   variant="contained"
                   size="large"
-                  startIcon={<StopRoundedIcon />}
+                  startIcon={<StopOutlinedIcon />}
                   onClick={handleFinish}
                   disabled={isSubmitting}
                   sx={{ flex: 1 }}

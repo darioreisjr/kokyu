@@ -6,7 +6,7 @@ import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import PlaylistPlayRoundedIcon from '@mui/icons-material/PlaylistPlayRounded';
+import PlaylistPlayOutlinedIcon from '@mui/icons-material/PlaylistPlayOutlined';
 import NextLink from 'next/link';
 
 import { EmptyState, KokyuButton } from '@/design-system/components';
@@ -33,8 +33,8 @@ export function RoutinesPage() {
           }}
         >
           <Stack spacing={0.5}>
-            <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
-              Rotinas & Habit Stacking
+            <Typography variant="h2" component="h1">
+              Rotinas e habit stacking
             </Typography>
             <Typography variant="body1" color="text.secondary">
               Agrupe hábitos em sequências naturais e execute-os com foco total no modo Player.
@@ -57,7 +57,7 @@ export function RoutinesPage() {
           </Stack>
         ) : routines.length === 0 ? (
           <EmptyState
-            icon={PlaylistPlayRoundedIcon}
+            icon={PlaylistPlayOutlinedIcon}
             title="Nenhuma rotina criada"
             description="Crie sequências de hábitos para a manhã, tarde ou noite e execute-as passo a passo."
             action={

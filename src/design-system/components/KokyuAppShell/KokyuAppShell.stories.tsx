@@ -1,8 +1,8 @@
-import AssignmentRoundedIcon from '@mui/icons-material/AssignmentRounded';
-import FitnessCenterRoundedIcon from '@mui/icons-material/FitnessCenterRounded';
-import HomeRoundedIcon from '@mui/icons-material/HomeRounded';
-import PersonRoundedIcon from '@mui/icons-material/PersonRounded';
-import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded';
+import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
+import FitnessCenterOutlinedIcon from '@mui/icons-material/FitnessCenterOutlined';
+import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
+import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
+import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import Typography from '@mui/material/Typography';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { fn } from 'storybook/test';
@@ -14,23 +14,23 @@ import { KokyuAppShell } from './KokyuAppShell';
 const sampleUser: AppShellUser = { name: 'Dario Reis', initials: 'DR', avatarUrl: null };
 
 const items: NavigationItemConfig[] = [
-  { id: 'respiracao', label: 'Respiração', href: '/app', icon: HomeRoundedIcon },
-  { id: 'missoes', label: 'Missões', href: '/app/missoes', icon: AssignmentRoundedIcon },
+  { id: 'respiracao', label: 'Respiração', href: '/app', icon: HomeOutlinedIcon },
+  { id: 'missoes', label: 'Missões', href: '/app/missoes', icon: AssignmentOutlinedIcon },
   {
     id: 'treinamento',
     label: 'Treinamento',
     href: '/app/treinamento',
-    icon: FitnessCenterRoundedIcon,
+    icon: FitnessCenterOutlinedIcon,
   },
 ];
 
 const bottomItems: NavigationItemConfig[] = [
-  { id: 'perfil', label: 'Perfil', href: '/app/perfil', icon: PersonRoundedIcon },
+  { id: 'perfil', label: 'Perfil', href: '/app/perfil', icon: PersonOutlinedIcon },
   {
     id: 'configuracoes',
     label: 'Configurações',
     href: '/app/configuracoes',
-    icon: SettingsRoundedIcon,
+    icon: SettingsOutlinedIcon,
   },
 ];
 

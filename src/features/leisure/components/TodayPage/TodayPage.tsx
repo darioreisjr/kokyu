@@ -9,7 +9,7 @@ import NextLink from 'next/link';
 import { useState } from 'react';
 
 import { EmptyState, KokyuButton } from '@/design-system/components';
-import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
 import { useSnackbar } from '@/design-system/providers/SnackbarProvider';
 import { themePalette } from '@/design-system/theme/useThemePalette';
 import { friendlyErrorMessage } from '@/lib/api/errors';
@@ -137,7 +137,7 @@ export function TodayPage() {
         sx={{ justifyContent: 'space-between', alignItems: { sm: 'flex-end' } }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="displaySmall" component="h1">
+          <Typography variant="h2" component="h1">
             Tempo Livre
           </Typography>
           <Typography
@@ -263,7 +263,7 @@ export function TodayPage() {
 
           {planEntries.length === 0 && inProgressItems.length === 0 && laterItems.length === 0 ? (
             <EmptyState
-              icon={CalendarMonthRoundedIcon}
+              icon={CalendarMonthOutlinedIcon}
               title="Nada planejado para hoje."
               action={
                 <KokyuButton

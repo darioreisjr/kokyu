@@ -118,7 +118,7 @@ test.describe('Create account flow', () => {
     await page.getByRole('link', { name: 'Entrar' }).click();
 
     await expect(page).toHaveURL(/\/login$/);
-    await expect(page.getByRole('heading', { name: 'Bem-vindo de volta' }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Entrar no Kokyu' }).first()).toBeVisible();
   });
 });
 

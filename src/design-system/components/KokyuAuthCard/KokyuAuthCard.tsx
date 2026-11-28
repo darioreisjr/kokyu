@@ -42,18 +42,18 @@ export function KokyuAuthCard({
       sx={(theme) => ({
         width: '100%',
         maxWidth,
-        padding: { xs: 4, sm: cardTokens.padding },
+        padding: { xs: 6, sm: 8 },
         borderRadius: cardTokens.radius,
         backgroundColor: themePalette(theme).kokyu.surface.primary,
-        border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
+        border: `1px solid ${themePalette(theme).kokyu.border.default}`,
       })}
     >
-      <Stack spacing={4}>
+      <Stack spacing={6}>
         <Stack spacing={1}>
           <Typography
             id="auth-heading"
             tabIndex={-1}
-            variant="h1"
+            variant="h2"
             component="h1"
             sx={(theme) => ({
               borderRadius: 1,

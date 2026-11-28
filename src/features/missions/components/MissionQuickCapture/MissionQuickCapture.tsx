@@ -5,7 +5,7 @@ import type { KeyboardEvent } from 'react';
 import InputAdornment from '@mui/material/InputAdornment';
 import CircularProgress from '@mui/material/CircularProgress';
 import IconButton from '@mui/material/IconButton';
-import AddTaskRoundedIcon from '@mui/icons-material/AddTaskRounded';
+import AddTaskOutlinedIcon from '@mui/icons-material/AddTaskOutlined';
 
 import { KokyuTextField } from '@/design-system/components';
 
@@ -72,7 +72,7 @@ export function MissionQuickCapture({
                   disabled={!title.trim()}
                   aria-label="Adicionar missão"
                 >
-                  <AddTaskRoundedIcon fontSize="small" />
+                  <AddTaskOutlinedIcon fontSize="small" />
                 </IconButton>
               )}
             </InputAdornment>

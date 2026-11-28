@@ -112,8 +112,8 @@ export function ScheduleEntryModal({
         id="schedule-entry-title"
         sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', pb: 1 }}
       >
-        <Typography variant="h6" sx={{ fontWeight: 700 }}>
-          {entryToEdit ? 'Editar Entrada na Agenda' : 'Nova Entrada na Agenda'}
+        <Typography variant="h6" sx={{ fontWeight: 500 }}>
+          {entryToEdit ? 'Editar entrada na agenda' : 'Nova entrada na agenda'}
         </Typography>
         <IconButton size="small" onClick={onClose} aria-label="Fechar">
           <CloseRoundedIcon />
@@ -176,11 +176,11 @@ export function ScheduleEntryModal({
                   value={sourceType}
                   onChange={(e) => setSourceType(e.target.value as ScheduleSourceType)}
                 >
-                  <MenuItem value="manual">Compromisso Manual</MenuItem>
-                  <MenuItem value="focus">Bloco de Foco</MenuItem>
+                  <MenuItem value="manual">Compromisso manual</MenuItem>
+                  <MenuItem value="focus">Bloco de foco</MenuItem>
                   <MenuItem value="break">Pausa / Respiro</MenuItem>
                   <MenuItem value="travel">Deslocamento</MenuItem>
-                  <MenuItem value="blockedTime">Horário Indisponível</MenuItem>
+                  <MenuItem value="blockedTime">Horário indisponível</MenuItem>
                 </Select>
               </FormControl>
 
@@ -197,7 +197,7 @@ export function ScheduleEntryModal({
                   <MenuItem value="low">Baixa</MenuItem>
                   <MenuItem value="medium">Média</MenuItem>
                   <MenuItem value="high">Alta</MenuItem>
-                  <MenuItem value="focus">Foco do Dia</MenuItem>
+                  <MenuItem value="focus">Foco do dia</MenuItem>
                 </Select>
               </FormControl>
             </Stack>

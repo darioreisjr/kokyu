@@ -14,9 +14,7 @@ test.describe('404 — Respiração Perdida', () => {
     await expect(
       page.getByRole('heading', { level: 2, name: 'Você saiu da rota de respiração' }),
     ).toBeVisible();
-    await expect(
-      page.getByText('Parece que esta missão levou você para um caminho que não existe.'),
-    ).toBeVisible();
+    await expect(page.getByText('Este endereço não existe no Kokyu.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Voltar ao início' })).toBeVisible();
   });
 

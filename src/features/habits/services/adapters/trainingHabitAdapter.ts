@@ -7,14 +7,14 @@ export const trainingHabitAdapter: HabitSourceAdapter = {
     {
       id: 'training.workoutCompleted',
       module: 'training',
-      label: 'Treino Concluído',
+      label: 'Treino concluído',
       unit: 'times',
       description: 'Disparado quando um treino é finalizado.',
     },
     {
       id: 'training.durationMinutes',
       module: 'training',
-      label: 'Duração do Treino',
+      label: 'Duração do treino',
       unit: 'minutes',
       description: 'Minutos totais de exercício físico registrado.',
     },

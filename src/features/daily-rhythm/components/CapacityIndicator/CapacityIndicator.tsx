@@ -35,7 +35,7 @@ export function CapacityIndicator({ capacity, compact = false }: CapacityIndicat
       sx={(theme) => {
         const palette = themePalette(theme);
         return {
-          p: compact ? 1.25 : 2,
+          p: compact ? 3 : 4,
           borderRadius: 2,
           backgroundColor: palette.kokyu.surface.primary,
           border: `1px solid ${palette.kokyu.border.subtle}`,
@@ -50,7 +50,7 @@ export function CapacityIndicator({ capacity, compact = false }: CapacityIndicat
           mb: 1,
         }}
       >
-        <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+        <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>
           Carga do dia
         </Typography>
 
@@ -58,7 +58,7 @@ export function CapacityIndicator({ capacity, compact = false }: CapacityIndicat
           label={statusConfig.label}
           color={statusConfig.color}
           size="small"
-          sx={{ fontWeight: 600, height: 22 }}
+          sx={{ fontWeight: 500, height: 22 }}
         />
       </Stack>
 
@@ -89,7 +89,7 @@ export function CapacityIndicator({ capacity, compact = false }: CapacityIndicat
             variant="caption"
             sx={(theme) => ({
               color: themePalette(theme).kokyu.feedback.error,
-              fontWeight: 600,
+              fontWeight: 500,
             })}
           >
             +{formatDurationDisplay(capacity.differenceMinutes)} excedente

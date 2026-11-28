@@ -1,6 +1,6 @@
 'use client';
 
-import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
+import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
@@ -80,7 +80,7 @@ export function HobbiesPage() {
         sx={{ justifyContent: 'space-between', alignItems: { sm: 'flex-end' } }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="displaySmall" component="h1">
+          <Typography variant="h2" component="h1">
             Hobbies
           </Typography>
           <Typography
@@ -120,7 +120,7 @@ export function HobbiesPage() {
 
       {status === 'ready' && hobbies.length === 0 ? (
         <EmptyState
-          icon={FavoriteBorderRoundedIcon}
+          icon={FavoriteBorderOutlinedIcon}
           title="Adicione algo que você gosta de fazer no seu tempo livre."
           action={
             <KokyuButton variant="contained" onClick={() => router.push(leisureRoutes.hobbyNew)}>

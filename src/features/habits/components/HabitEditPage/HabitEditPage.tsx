@@ -14,7 +14,7 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
-import SaveRoundedIcon from '@mui/icons-material/SaveRounded';
+import SaveOutlinedIcon from '@mui/icons-material/SaveOutlined';
 import { zodResolver } from '@hookform/resolvers/zod';
 import NextLink from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -191,8 +191,8 @@ export function HabitEditPage({ habitId }: HabitEditPageProps) {
         </Stack>
 
         <Stack spacing={0.5}>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
-            Editar Hábito
+          <Typography variant="h2" component="h1">
+            Editar hábito
           </Typography>
           <Typography variant="body2" color="text.secondary">
             Alterações de frequência e metas passam a valer a partir da data de vigência,
@@ -280,9 +280,9 @@ export function HabitEditPage({ habitId }: HabitEditPageProps) {
                     type="submit"
                     variant="contained"
                     disabled={isSubmitting}
-                    startIcon={<SaveRoundedIcon />}
+                    startIcon={<SaveOutlinedIcon />}
                   >
-                    Salvar Alterações
+                    Salvar alterações
                   </KokyuButton>
                 </Stack>
               </Stack>

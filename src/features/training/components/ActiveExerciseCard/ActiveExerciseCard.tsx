@@ -1,9 +1,9 @@
 'use client';
 
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import CalculateRoundedIcon from '@mui/icons-material/CalculateRounded';
+import CalculateOutlinedIcon from '@mui/icons-material/CalculateOutlined';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
-import SwapHorizRoundedIcon from '@mui/icons-material/SwapHorizRounded';
+import SwapHorizOutlinedIcon from '@mui/icons-material/SwapHorizOutlined';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -98,7 +98,7 @@ export function ActiveExerciseCard({
         <KokyuButton
           size="small"
           variant="outlined"
-          startIcon={<CalculateRoundedIcon />}
+          startIcon={<CalculateOutlinedIcon />}
           onClick={() => onOpenPlateCalculator(firstWorkingSet?.targetLoadKg)}
         >
           Anilhas
@@ -106,7 +106,7 @@ export function ActiveExerciseCard({
         <KokyuButton
           size="small"
           variant="outlined"
-          startIcon={<CalculateRoundedIcon />}
+          startIcon={<CalculateOutlinedIcon />}
           onClick={() =>
             onOpenWarmupCalculator(firstWorkingSet?.targetLoadKg, firstWorkingSet?.targetReps)
           }
@@ -116,7 +116,7 @@ export function ActiveExerciseCard({
         <KokyuButton
           size="small"
           variant="outlined"
-          startIcon={<SwapHorizRoundedIcon />}
+          startIcon={<SwapHorizOutlinedIcon />}
           onClick={onSubstitute}
         >
           Substituir

@@ -17,7 +17,7 @@ const mockHabits: Habit[] = [
     reminders: [],
     timeOfDay: 'morning',
     startDate: '2026-01-01',
-    icon: 'RestaurantRounded',
+    icon: 'RestaurantOutlined',
     tags: [],
     source: 'manual',
     goalIds: [],
@@ -48,6 +48,6 @@ describe('RoutineCard', () => {
     expect(screen.getByRole('heading', { name: 'Rotina Matinal' })).toBeInTheDocument();
     expect(screen.getByText('~20 min')).toBeInTheDocument();
     expect(screen.getByText('Tomar 500ml de água')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Iniciar Rotina' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Iniciar rotina' })).toBeInTheDocument();
   });
 });

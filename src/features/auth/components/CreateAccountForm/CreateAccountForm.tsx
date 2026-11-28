@@ -1,6 +1,6 @@
 'use client';
 
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
@@ -88,7 +88,7 @@ export function CreateAccountForm() {
         role="status"
         sx={{ alignItems: 'center', textAlign: 'center', paddingBlock: 2 }}
       >
-        <CheckCircleRoundedIcon
+        <CheckCircleOutlinedIcon
           sx={(theme) => ({ fontSize: 48, color: themePalette(theme).kokyu.feedback.success })}
         />
         <Typography variant="h3" component="p">

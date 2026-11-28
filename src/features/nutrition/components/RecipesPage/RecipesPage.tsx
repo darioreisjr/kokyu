@@ -1,7 +1,7 @@
 'use client';
 
-import MenuBookRoundedIcon from '@mui/icons-material/MenuBookRounded';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
+import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import InputAdornment from '@mui/material/InputAdornment';
@@ -103,7 +103,7 @@ export function RecipesPage() {
         sx={{ justifyContent: 'space-between', alignItems: { sm: 'flex-end' } }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="displaySmall" component="h1">
+          <Typography variant="h2" component="h1">
             Receitas
           </Typography>
           <Typography
@@ -133,7 +133,7 @@ export function RecipesPage() {
               input: {
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchRoundedIcon fontSize="small" />
+                    <SearchOutlinedIcon fontSize="small" />
                   </InputAdornment>
                 ),
               },
@@ -194,7 +194,7 @@ export function RecipesPage() {
 
       {status === 'ready' && recipes.length === 0 ? (
         <EmptyState
-          icon={MenuBookRoundedIcon}
+          icon={MenuBookOutlinedIcon}
           title="Salve suas receitas para reutilizá-las durante a semana."
           action={
             <KokyuButton variant="contained" component={NextLink} href={nutritionRoutes.newRecipe}>

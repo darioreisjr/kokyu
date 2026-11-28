@@ -1,7 +1,7 @@
 'use client';
 
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import Autocomplete from '@mui/material/Autocomplete';
 import IconButton from '@mui/material/IconButton';
 import MenuItem from '@mui/material/MenuItem';
@@ -116,7 +116,7 @@ export function FoodFormStep({ ingredients, onCancel, onConfirm }: FoodFormStepP
             disabled={rows.length === 1}
             sx={{ alignSelf: { xs: 'flex-end', sm: 'center' } }}
           >
-            <DeleteOutlineRoundedIcon fontSize="small" />
+            <DeleteOutlineOutlinedIcon fontSize="small" />
           </IconButton>
         </Stack>
       ))}

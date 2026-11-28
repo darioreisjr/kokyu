@@ -22,7 +22,7 @@ const baseHabit: Habit = {
   timeOfDay: 'evening',
   preferredTime: '21:30',
   startDate: '2026-01-01',
-  icon: 'MenuBookRounded',
+  icon: 'MenuBookOutlined',
   tags: ['leitura'],
   source: 'manual',
   goalIds: [],

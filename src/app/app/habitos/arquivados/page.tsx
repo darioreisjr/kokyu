@@ -1,7 +1,7 @@
 import { ArchivedHabitsPage } from '@/features/habits/components/ArchivedHabitsPage/ArchivedHabitsPage';
 
 export const metadata = {
-  title: 'Hábitos Arquivados | Kokyu',
+  title: 'Hábitos arquivados | Kokyu',
   description: 'Hábitos arquivados com histórico preservado no Kokyu.',
 };
 

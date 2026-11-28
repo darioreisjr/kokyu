@@ -1,7 +1,7 @@
 'use client';
 
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
-import StarRoundedIcon from '@mui/icons-material/StarRounded';
+import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
+import StarOutlinedIcon from '@mui/icons-material/StarOutlined';
 import InputAdornment from '@mui/material/InputAdornment';
 import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
@@ -93,7 +93,7 @@ export function RecipePickerStep({
           input: {
             startAdornment: (
               <InputAdornment position="start">
-                <SearchRoundedIcon fontSize="small" />
+                <SearchOutlinedIcon fontSize="small" />
               </InputAdornment>
             ),
           },
@@ -102,7 +102,7 @@ export function RecipePickerStep({
       <KokyuButton
         variant={favoritesOnly ? 'contained' : 'outlined'}
         size="small"
-        startIcon={<StarRoundedIcon />}
+        startIcon={<StarOutlinedIcon />}
         onClick={() => setFavoritesOnly((current) => !current)}
         sx={{ alignSelf: 'flex-start' }}
       >

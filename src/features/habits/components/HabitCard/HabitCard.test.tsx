@@ -25,7 +25,7 @@ const mockHabit: Habit = {
   timeOfDay: 'evening',
   preferredTime: '21:00',
   startDate: '2026-01-01',
-  icon: 'MenuBookRounded',
+  icon: 'MenuBookOutlined',
   tags: [],
   source: 'manual',
   goalIds: [],

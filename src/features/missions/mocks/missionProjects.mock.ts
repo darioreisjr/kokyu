@@ -12,7 +12,7 @@ export function createMockMissionProjects(): MissionProject[] {
       startDate: '2026-08-01',
       targetDate: '2026-09-30',
       colorToken: 'schedule.source.mission',
-      icon: 'AssignmentRounded',
+      icon: 'AssignmentOutlined',
       progressStrategy: 'completionRatio',
       tags: ['dev', 'portfolio'],
       createdAt: '2026-08-01T09:00:00Z',

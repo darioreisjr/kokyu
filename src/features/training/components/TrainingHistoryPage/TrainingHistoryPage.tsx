@@ -1,6 +1,6 @@
 'use client';
 
-import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded';
+import HistoryOutlinedIcon from '@mui/icons-material/HistoryOutlined';
 import Alert from '@mui/material/Alert';
 import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
@@ -56,7 +56,7 @@ export function TrainingHistoryPage() {
   return (
     <Stack spacing={3}>
       <Stack spacing={0.5}>
-        <Typography variant="displaySmall" component="h1">
+        <Typography variant="h2" component="h1">
           Histórico
         </Typography>
         <Typography
@@ -95,7 +95,7 @@ export function TrainingHistoryPage() {
       ) : status === 'error' ? (
         <Alert severity="error">Não foi possível carregar o histórico.</Alert>
       ) : sessions.length === 0 ? (
-        <EmptyState icon={HistoryRoundedIcon} title="Nenhuma sessão concluída ainda." />
+        <EmptyState icon={HistoryOutlinedIcon} title="Nenhuma sessão concluída ainda." />
       ) : (
         <Stack spacing={3}>
           {groups.map((group) => (

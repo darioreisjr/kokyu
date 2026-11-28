@@ -1,7 +1,7 @@
 'use client';
 
-import StarRoundedIcon from '@mui/icons-material/StarRounded';
-import TheaterComedyRoundedIcon from '@mui/icons-material/TheaterComedyRounded';
+import StarOutlinedIcon from '@mui/icons-material/StarOutlined';
+import TheaterComedyOutlinedIcon from '@mui/icons-material/TheaterComedyOutlined';
 import Box from '@mui/material/Box';
 import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
@@ -62,15 +62,44 @@ export function LeisureItemCard({ item, layout = 'grid' }: LeisureItemCardProps)
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          flexDirection: 'column',
+          alignItems: layout === 'grid' && !item.coverImage ? 'flex-start' : 'center',
+          justifyContent: layout === 'grid' && !item.coverImage ? 'space-between' : 'center',
+          padding: layout === 'grid' && !item.coverImage ? 3 : 0,
+          border: item.coverImage ? 'none' : `1px solid ${themePalette(theme).kokyu.border.subtle}`,
         })}
       >
         {!item.coverImage ? (
-          <TheaterComedyRoundedIcon
-            aria-hidden="true"
-            sx={(theme) => ({ fontSize: 32, color: themePalette(theme).kokyu.text.disabled })}
-          />
+          <>
+            <TheaterComedyOutlinedIcon
+              aria-hidden="true"
+              sx={(theme) => ({
+                fontSize: layout === 'grid' ? 18 : 24,
+                color: themePalette(theme).kokyu.text.muted,
+              })}
+            />
+            {layout === 'grid' ? (
+              // A typographic cover: the title set like a book jacket, so a
+              // missing image still reads as a designed object, not a hole.
+              <Box
+                aria-hidden="true"
+                data-title={item.title}
+                sx={(theme) => ({
+                  fontFamily: 'var(--font-kokyu-display)',
+                  fontWeight: 500,
+                  fontSize: '1.125rem',
+                  lineHeight: 1.15,
+                  letterSpacing: '-0.01em',
+                  color: themePalette(theme).kokyu.text.secondary,
+                  display: '-webkit-box',
+                  WebkitLineClamp: 4,
+                  WebkitBoxOrient: 'vertical',
+                  overflow: 'hidden',
+                  '&::after': { content: 'attr(data-title)' },
+                })}
+              />
+            ) : null}
+          </>
         ) : null}
       </Box>
 
@@ -84,7 +113,7 @@ export function LeisureItemCard({ item, layout = 'grid' }: LeisureItemCardProps)
             {item.title}
           </Typography>
           {item.favorite ? (
-            <StarRoundedIcon
+            <StarOutlinedIcon
               aria-label="Favorito"
               fontSize="small"
               sx={(theme) => ({ color: themePalette(theme).kokyu.feedback.warning })}

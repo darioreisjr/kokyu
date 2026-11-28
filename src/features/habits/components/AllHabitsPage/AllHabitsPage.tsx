@@ -9,9 +9,9 @@ import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import AutorenewRoundedIcon from '@mui/icons-material/AutorenewRounded';
-import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
-import ViewListRoundedIcon from '@mui/icons-material/ViewListRounded';
+import AutorenewOutlinedIcon from '@mui/icons-material/AutorenewOutlined';
+import GridViewOutlinedIcon from '@mui/icons-material/GridViewOutlined';
+import ViewListOutlinedIcon from '@mui/icons-material/ViewListOutlined';
 import NextLink from 'next/link';
 
 import { EmptyState, KokyuButton } from '@/design-system/components';
@@ -92,8 +92,8 @@ export function AllHabitsPage() {
           }}
         >
           <Stack spacing={0.5}>
-            <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
-              Todos os Hábitos
+            <Typography variant="h2" component="h1">
+              Todos os hábitos
             </Typography>
             <Typography variant="body1" color="text.secondary">
               Gerencie, filtre e visualize todos os seus hábitos ativos, pausados e automáticos.
@@ -107,7 +107,7 @@ export function AllHabitsPage() {
                 color={viewMode === 'cards' ? 'primary' : 'default'}
                 aria-label="Modo cards"
               >
-                <GridViewRoundedIcon />
+                <GridViewOutlinedIcon />
               </IconButton>
             </Tooltip>
 
@@ -117,7 +117,7 @@ export function AllHabitsPage() {
                 color={viewMode === 'list' ? 'primary' : 'default'}
                 aria-label="Modo lista"
               >
-                <ViewListRoundedIcon />
+                <ViewListOutlinedIcon />
               </IconButton>
             </Tooltip>
 
@@ -142,7 +142,7 @@ export function AllHabitsPage() {
           </Stack>
         ) : filteredHabits.length === 0 ? (
           <EmptyState
-            icon={AutorenewRoundedIcon}
+            icon={AutorenewOutlinedIcon}
             title="Nenhum hábito encontrado"
             description="Você ainda não criou hábitos com os filtros selecionados."
             action={

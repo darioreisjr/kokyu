@@ -1,6 +1,6 @@
 'use client';
 
-import AddCircleOutlineRoundedIcon from '@mui/icons-material/AddCircleOutlineRounded';
+import AddCircleOutlineOutlinedIcon from '@mui/icons-material/AddCircleOutlineOutlined';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
@@ -21,14 +21,15 @@ export function FreeTimeSlotCard({ slot, onFillSlot, compact = false }: FreeTime
       sx={(theme) => {
         const palette = themePalette(theme);
         return {
-          p: compact ? 0.75 : 1.25,
+          paddingBlock: compact ? 1.5 : 2,
+          paddingInline: compact ? 2.5 : 3,
           borderRadius: 2,
           border: `1px dashed ${palette.kokyu.border.default}`,
-          backgroundColor: palette.kokyu.background.subtle,
-          transition: 'all 0.15s ease-in-out',
+          backgroundColor: 'transparent',
+          transition:
+            'background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1)',
           '&:hover': {
-            borderColor: palette.kokyu.action.primary,
-            backgroundColor: palette.kokyu.surface.primary,
+            borderColor: palette.kokyu.border.strong,
           },
         };
       }}
@@ -45,8 +46,9 @@ export function FreeTimeSlotCard({ slot, onFillSlot, compact = false }: FreeTime
           <Typography
             variant="caption"
             sx={(theme) => ({
-              fontWeight: 600,
               color: themePalette(theme).kokyu.text.secondary,
+              fontFamily: 'var(--font-kokyu-mono)',
+              fontVariantNumeric: 'tabular-nums',
             })}
           >
             {slot.startAt} - {slot.endAt} ({formatDurationDisplay(slot.duration)} livres)
@@ -57,7 +59,7 @@ export function FreeTimeSlotCard({ slot, onFillSlot, compact = false }: FreeTime
           size="small"
           variant="text"
           color="primary"
-          startIcon={<AddCircleOutlineRoundedIcon />}
+          startIcon={<AddCircleOutlineOutlinedIcon />}
           onClick={() => onFillSlot(slot)}
           sx={{ textTransform: 'none', fontSize: '0.75rem', py: 0.25 }}
         >
