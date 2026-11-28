@@ -54,18 +54,23 @@ export const dailyRhythmService = {
     const dayStartsAt = options.dayStartsAt ?? '06:00';
     const dayEndsAt = options.dayEndsAt ?? '23:00';
 
-    // 1. Fetch entries from all adapters in parallel
+    // 1. Fetch entries from all adapters and the external calendar in
+    // parallel — the calendar doesn't depend on the adapters, so it no
+    // longer waits for the slowest of them (the leisure one goes to the
+    // network) before starting.
     const adapterPromises = Object.values(sourceAdapters).map((adapter) =>
       adapter.getEntriesForDate(date),
     );
-    const adapterResults = await Promise.all(adapterPromises);
+    const [adapterResults, externalEvents] = await Promise.all([
+      Promise.all(adapterPromises),
+      mockExternalCalendarProvider.getEvents(date, date),
+    ]);
     const featureEntries = adapterResults.flat();
 
     // 2. Fetch manual entries from scheduleDb
     const manualEntries = scheduleDb.manualEntries.filter((e) => e.date === date);
 
-    // 3. Fetch external calendar events
-    const externalEvents = await mockExternalCalendarProvider.getEvents(date, date);
+    // 3. External calendar events (fetched above, alongside the adapters)
     const externalEntries = externalEvents.map(convertExternalEventToScheduleEntry);
 
     let allEntries = [...featureEntries, ...manualEntries, ...externalEntries];
