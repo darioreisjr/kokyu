@@ -217,3 +217,33 @@ ganho desta rodada nas rotas públicas é o CLS.
 3. **Streaming do shell de `/app`** (A6): exige redesenhar o gate de `/me` para decidir o redirect sem bloquear a UI.
 4. **Accent e contraste antes do primeiro paint** (resto do RD1): gerar o tema MUI como CSS vars por atributo
    (`data-kokyu-accent`/`-contrast`) para o script de boot poder aplicá-los.
+
+## 7. Produção
+
+Release `54d4c11` (PR #21), deploy de produção na Vercel em 2026-11-28. Smoke em produção: rotas públicas sem erros novos
+de console ou de página, container do Turnstile com 72,59 px e preferências salvas aplicadas antes do primeiro paint.
+
+### Lighthouse em produção (rotas públicas, mobile, mediana de 3 execuções)
+
+"Antes" é o deploy de produção anterior ao release (`kokyu-m08qx85bc`, imutável na Vercel); "depois" é o deploy do
+release (`kokyu-9s2s2nizh`). As duas medições foram feitas na mesma sessão, da mesma máquina, pela internet.
+
+| Rota               | Nota    | LCP               | TBT            | CLS               | TTI               |
+| ------------------ | ------- | ----------------- | -------------- | ----------------- | ----------------- |
+| `/login`           | 69 → 67 | 5,26 → **4,66 s** | 392 → 552 ms ¹ | 0,000 → 0,000     | 6,03 → **4,66 s** |
+| `/create-account`  | 62 → 64 | 5,34 → **4,96 s** | 628 → 631 ms   | **0,037 → 0,000** | 6,03 → **4,96 s** |
+| `/forgot-password` | 67 → 69 | 4,96 → **4,51 s** | 530 → 539 ms   | 0,000 → 0,000     | 5,97 → **4,51 s** |
+
+¹ O TBT do `/login` sobe por causa do script do Turnstile (Cloudflare), que passa a executar dentro da janela medida
+porque a página hidrata antes. Com o domínio da Cloudflare bloqueado, 5 execuções de cada lado: TBT mediano
+**613 → 561 ms** e LCP **5,11 → 4,51 s**. O trabalho do próprio app diminuiu; o tempo até a página ficar
+interativa (TTI) caiu em todas as rotas. O TBT varia bastante entre execuções (faixas de 361–663 ms antes e
+483–642 ms depois), então diferenças pequenas não são conclusivas. Dados em `lighthouse-prod-before.json` e
+`lighthouse-prod-after.json`.
+
+### Rotas `/app` em produção
+
+**Não medido.** Exige uma conta de teste. O script `perf-audit/run-lighthouse-auth.mjs` entra pelo formulário real
+(Chrome, para o Turnstile liberar) e roda o Lighthouse com a sessão; credenciais em `.env.lighthouse.local`
+(`LH_EMAIL`, `LH_PASSWORD`), ignorado pelo git. Comparação prevista: deploy anterior × deploy do release, nas rotas
+`/app`, `/app/habitos` e `/app/treinamento`.
