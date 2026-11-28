@@ -22,7 +22,7 @@ import { dailyRhythmService } from '../../services/dailyRhythmService';
 export function RoutinesView() {
   const [templates, setTemplates] = useState<DayTemplate[]>([]);
   const [selectedTemplate, setSelectedTemplate] = useState<DayTemplate | null>(null);
-  const [targetDate, setTargetDate] = useState<string>(format(new Date(), 'yyyy-MM-dd'));
+  const [targetDate, setTargetDate] = useState<string>(() => format(new Date(), 'yyyy-MM-dd'));
   const [applyDialogOpen, setApplyDialogOpen] = useState(false);
   const [isApplying, setIsApplying] = useState(false);
 

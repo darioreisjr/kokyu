@@ -14,7 +14,7 @@ export interface MonthDayInfo {
 
 export function useMonthlyRhythm(initialDate?: Date) {
   const [currentMonth, setCurrentMonth] = useState<Date>(initialDate ?? new Date());
-  const [selectedDay, setSelectedDay] = useState<string>(format(new Date(), 'yyyy-MM-dd'));
+  const [selectedDay, setSelectedDay] = useState<string>(() => format(new Date(), 'yyyy-MM-dd'));
   const [selectedDayEntries, setSelectedDayEntries] = useState<ScheduleEntry[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
