@@ -75,6 +75,8 @@ const eslintConfig = defineConfig([
     'playwright-report/**',
     'test-results/**',
     '.claude/**',
+    // Vendored agent skill (see skills-lock.json), kept as published upstream.
+    '.agents/**',
   ]),
   ...storybook.configs['flat/recommended'],
 ]);
