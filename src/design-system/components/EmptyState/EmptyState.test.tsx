@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import InventoryRoundedIcon from '@mui/icons-material/Inventory2Rounded';
+import InventoryOutlinedIcon from '@mui/icons-material/Inventory2Outlined';
 
 import { render, screen } from '../../../../test/test-utils';
 import { EmptyState } from './EmptyState';
@@ -22,7 +22,7 @@ describe('EmptyState', () => {
   });
 
   it('renders the icon when given one', () => {
-    render(<EmptyState title="Despensa vazia" icon={InventoryRoundedIcon} />);
+    render(<EmptyState title="Despensa vazia" icon={InventoryOutlinedIcon} />);
     expect(document.querySelector('svg[aria-hidden="true"]')).toBeInTheDocument();
   });
 

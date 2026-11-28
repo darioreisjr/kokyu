@@ -12,8 +12,8 @@ import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded';
-import UndoRoundedIcon from '@mui/icons-material/UndoRounded';
+import CheckCircleOutlineOutlinedIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
+import UndoOutlinedIcon from '@mui/icons-material/UndoOutlined';
 import NextLink from 'next/link';
 
 import { EmptyState, KokyuButton } from '@/design-system/components';
@@ -63,7 +63,7 @@ export function TodayHabitsPage() {
           }}
         >
           <Stack spacing={0.5}>
-            <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
+            <Typography variant="h2" component="h1">
               Hoje
             </Typography>
             <Typography variant="body1" color="text.secondary">
@@ -76,7 +76,7 @@ export function TodayHabitsPage() {
               <Button
                 variant="outlined"
                 size="small"
-                startIcon={<UndoRoundedIcon />}
+                startIcon={<UndoOutlinedIcon />}
                 onClick={undoLastAction}
               >
                 Desfazer
@@ -114,11 +114,18 @@ export function TodayHabitsPage() {
               }}
             >
               <Stack spacing={0.5}>
-                <Typography variant="caption" color="text.secondary">
-                  Score de Hoje (calculado apenas com hábitos agendados do dia)
+                <Typography variant="body2" color="text.secondary">
+                  Score de hoje
                 </Typography>
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: 'baseline' }}>
-                  <Typography variant="h4" sx={{ fontWeight: 700 }}>
+                <Stack direction="row" spacing={2} sx={{ alignItems: 'baseline' }}>
+                  <Typography
+                    sx={{
+                      fontFamily: 'var(--font-kokyu-mono)',
+                      fontVariantNumeric: 'tabular-nums',
+                      fontSize: '2rem',
+                      lineHeight: 1,
+                    }}
+                  >
                     {dailyScore?.scorePercent ?? 100}%
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
@@ -126,6 +133,9 @@ export function TodayHabitsPage() {
                     concluídos
                   </Typography>
                 </Stack>
+                <Typography variant="caption" color="text.secondary">
+                  Conta apenas os hábitos agendados para hoje
+                </Typography>
               </Stack>
 
               <Box sx={{ width: { xs: '100%', sm: 240 } }}>
@@ -143,8 +153,8 @@ export function TodayHabitsPage() {
         {/* Active Routines Strip */}
         {activeRoutines.length > 0 && (
           <Stack spacing={1.5}>
-            <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
-              Rotinas do Dia
+            <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
+              Rotinas do dia
             </Typography>
             <Grid container spacing={2}>
               {activeRoutines.map((routine) => (
@@ -163,7 +173,7 @@ export function TodayHabitsPage() {
           </Stack>
         ) : occurrences.length === 0 ? (
           <EmptyState
-            icon={CheckCircleOutlineRoundedIcon}
+            icon={CheckCircleOutlineOutlinedIcon}
             title="Nenhum hábito agendado para hoje"
             description="Você está livre ou seus hábitos estão agendados para outros dias."
             action={
@@ -176,7 +186,7 @@ export function TodayHabitsPage() {
           <Stack spacing={3}>
             {grouped.morning.length > 0 && (
               <Stack spacing={1.5}>
-                <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
+                <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
                   Manhã
                 </Typography>
                 <Grid container spacing={2}>
@@ -198,7 +208,7 @@ export function TodayHabitsPage() {
 
             {grouped.afternoon.length > 0 && (
               <Stack spacing={1.5}>
-                <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
+                <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
                   Tarde
                 </Typography>
                 <Grid container spacing={2}>
@@ -220,7 +230,7 @@ export function TodayHabitsPage() {
 
             {grouped.evening.length > 0 && (
               <Stack spacing={1.5}>
-                <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
+                <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
                   Noite
                 </Typography>
                 <Grid container spacing={2}>
@@ -242,7 +252,7 @@ export function TodayHabitsPage() {
 
             {grouped.anytime.length > 0 && (
               <Stack spacing={1.5}>
-                <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
+                <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
                   Qualquer horário
                 </Typography>
                 <Grid container spacing={2}>

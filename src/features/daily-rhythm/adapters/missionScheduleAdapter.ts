@@ -37,7 +37,7 @@ function toScheduleEntry(mission: Mission, date: string): ScheduleEntry {
     priority: toSchedulePriority(mission.priority),
     context: 'work',
     colorToken: 'schedule.source.mission',
-    icon: 'AssignmentRounded',
+    icon: 'AssignmentOutlined',
     syncMode: 'bidirectional',
     createdAt: mission.createdAt,
     updatedAt: mission.updatedAt,

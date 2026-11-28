@@ -27,7 +27,7 @@ export const leisureCandidateProvider: ScheduleCandidateProvider = {
           estimatedMinutes: dur,
           category: item.type,
           priority: item.priority ?? 'medium',
-          icon: 'MovieRounded',
+          icon: 'MovieOutlined',
         };
       });
   },
@@ -50,7 +50,7 @@ export const trainingCandidateProvider: ScheduleCandidateProvider = {
         estimatedMinutes: r.estimatedDurationMinutes ?? 45,
         category: 'Treino',
         priority: 'high',
-        icon: 'FitnessCenterRounded',
+        icon: 'FitnessCenterOutlined',
       }));
   },
 };
@@ -74,7 +74,7 @@ export const habitCandidateProvider: ScheduleCandidateProvider = {
         estimatedMinutes: h.estimatedDurationMinutes ?? 15,
         category: 'Hábito',
         priority: h.priority ?? 'medium',
-        icon: h.icon || 'AutorenewRounded',
+        icon: h.icon || 'AutorenewOutlined',
       }));
   },
 };
@@ -100,7 +100,7 @@ export const missionCandidateProvider: ScheduleCandidateProvider = {
         estimatedMinutes: m.duration,
         category: 'Missão',
         priority: m.priority ?? 'medium',
-        icon: 'AssignmentRounded',
+        icon: 'AssignmentOutlined',
         splittable: m.splittable,
         minChunkDuration: m.minChunkDuration,
       }));

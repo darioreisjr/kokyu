@@ -24,7 +24,7 @@ export function RatingInput({ value, onChange, readOnly, size = 'medium' }: Rati
       getLabelText={(rating) => `${rating} de ${leisureConfig.maxRating} estrelas`}
       sx={(theme) => ({
         color: themePalette(theme).kokyu.feedback.warning,
-        '& .MuiRating-iconEmpty': { color: themePalette(theme).kokyu.text.disabled },
+        '& .MuiRating-iconEmpty': { color: themePalette(theme).kokyu.text.muted },
       })}
     />
   );

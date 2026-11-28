@@ -135,7 +135,7 @@ export function ReviewMissionsPage() {
     <Container maxWidth="md" sx={{ py: 3 }}>
       <Stack spacing={3}>
         <Stack spacing={0.5}>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
+          <Typography variant="h2" component="h1">
             Revisão
           </Typography>
           <Typography variant="body1" color="text.secondary">

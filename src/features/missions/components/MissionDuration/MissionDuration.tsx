@@ -1,7 +1,7 @@
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
-import ScheduleRoundedIcon from '@mui/icons-material/ScheduleRounded';
+import ScheduleOutlinedIcon from '@mui/icons-material/ScheduleOutlined';
 
 import { formatMissionDuration } from '../../constants/missionDurationPresets';
 
@@ -27,7 +27,7 @@ export function MissionDuration({
       title={actualDurationMinutes !== undefined ? 'Tempo real / estimado' : 'Duração estimada'}
     >
       <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
-        <ScheduleRoundedIcon fontSize="inherit" sx={{ color: 'text.secondary' }} />
+        <ScheduleOutlinedIcon fontSize="inherit" sx={{ color: 'text.secondary' }} />
         <Typography variant="caption" color="text.secondary">
           {label}
         </Typography>

@@ -35,7 +35,7 @@ export const leisureScheduleAdapter: ScheduleSourceAdapter = {
         priority: 'medium',
         context: 'leisure',
         colorToken: 'schedule.source.leisure',
-        icon: 'MovieRounded',
+        icon: 'MovieOutlined',
         syncMode: 'bidirectional',
         metadata: {
           leisureItemId: plan.leisureItemId,

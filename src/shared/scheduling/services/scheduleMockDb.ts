@@ -31,7 +31,7 @@ export const defaultDayTemplates: DayTemplate[] = [
       },
       {
         id: 'tpl-2',
-        title: 'Bloco de Foco: Trabalho',
+        title: 'Bloco de foco: Trabalho',
         startAt: '09:00',
         endAt: '12:00',
         duration: 180,

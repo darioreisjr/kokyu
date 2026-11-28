@@ -1,6 +1,6 @@
 'use client';
 
-import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
@@ -52,7 +52,7 @@ export function GoalsPlanningPage() {
   return (
     <Stack spacing={3}>
       <Stack spacing={0.5}>
-        <Typography variant="displaySmall" component="h1">
+        <Typography variant="h2" component="h1">
           Planejamento
         </Typography>
         <Typography
@@ -78,7 +78,7 @@ export function GoalsPlanningPage() {
 
       {status === 'ready' && activeGoals.length === 0 ? (
         <EmptyState
-          icon={CalendarMonthRoundedIcon}
+          icon={CalendarMonthOutlinedIcon}
           title="Nenhuma meta ativa para planejar ainda."
         />
       ) : null}

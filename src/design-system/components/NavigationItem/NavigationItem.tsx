@@ -1,11 +1,11 @@
 'use client';
 
-import LockRoundedIcon from '@mui/icons-material/LockRounded';
-import Chip from '@mui/material/Chip';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import ListItemButton, { type ListItemButtonProps } from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Tooltip from '@mui/material/Tooltip';
+import Typography from '@mui/material/Typography';
 import type { SvgIconProps } from '@mui/material/SvgIcon';
 import type { SxProps, Theme } from '@mui/material/styles';
 import NextLink from 'next/link';
@@ -13,6 +13,7 @@ import type { ComponentType } from 'react';
 
 import { navigationTokens } from '../../tokens/component/navigation';
 import { duration, easing } from '../../tokens/primitives/motion';
+import { hinokami } from '../../tokens/primitives/colors';
 import { darkColorTokens } from '../../tokens/semantic/colors';
 
 /** Shape every navigation config entry (`navigationItems`, `bottomNavigationItems`) must satisfy. */
@@ -54,34 +55,37 @@ function itemSx(active: boolean, collapsed: boolean, locked: boolean): SxProps<T
     position: 'relative',
     height: navigationTokens.item.height,
     borderRadius: navigationTokens.item.radius,
-    paddingInlineStart: collapsed ? 0 : 2,
-    paddingInlineEnd: collapsed ? 0 : 1.5,
+    paddingInlineStart: collapsed ? 0 : 2.5,
+    paddingInlineEnd: collapsed ? 0 : 2,
     justifyContent: collapsed ? 'center' : 'flex-start',
     color: active ? darkColorTokens.text.primary : darkColorTokens.text.secondary,
     opacity: locked ? 0.55 : 1,
     cursor: locked ? 'not-allowed' : 'pointer',
     transition,
-    '&::before': {
+    // The ember — the logo's center dot — marks the current section.
+    '&::after': {
       content: '""',
       position: 'absolute',
-      insetInlineStart: 0,
-      top: '20%',
-      bottom: '20%',
-      width: navigationTokens.item.activeIndicatorWidth,
-      borderRadius: navigationTokens.item.radius,
-      backgroundColor: darkColorTokens.action.primary,
+      top: collapsed ? 6 : '50%',
+      insetInlineEnd: collapsed ? 10 : 12,
+      width: navigationTokens.item.emberSize,
+      height: navigationTokens.item.emberSize,
+      marginTop: collapsed ? 0 : `calc(${navigationTokens.item.emberSize} / -2)`,
+      borderRadius: '50%',
+      backgroundColor: hinokami[400],
       opacity: active ? 1 : 0,
       transition: `opacity ${duration.fast} ${easing.standard}`,
     },
     '&:hover': locked
       ? {}
       : {
-          backgroundColor: darkColorTokens.background.elevated,
+          backgroundColor: darkColorTokens.background.subtle,
           color: darkColorTokens.text.primary,
         },
     '&.Mui-selected': {
-      backgroundColor: darkColorTokens.background.elevated,
-      '&:hover': { backgroundColor: darkColorTokens.background.elevated },
+      backgroundColor: darkColorTokens.background.subtle,
+      boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.06)',
+      '&:hover': { backgroundColor: darkColorTokens.background.subtle },
     },
     '&.Mui-disabled': {
       color: darkColorTokens.text.secondary,
@@ -90,10 +94,6 @@ function itemSx(active: boolean, collapsed: boolean, locked: boolean): SxProps<T
       outline: `2px solid ${darkColorTokens.border.focus}`,
       outlineOffset: '2px',
     },
-    '& .navigation-item-icon': {
-      transition: `transform ${duration.fast} ${easing.standard}`,
-    },
-    '&:hover .navigation-item-icon': locked ? {} : { transform: 'translateX(2px)' },
   };
 }
 
@@ -115,17 +115,16 @@ export function NavigationItem({
   // Collapsed + locked swaps the icon for a padlock — the only cue that
   // fits an 80px-wide rail with no room for a label or badge; the
   // tooltip below carries the "Em breve" text in that case.
-  const DisplayIcon = locked && collapsed ? LockRoundedIcon : Icon;
+  const DisplayIcon = locked && collapsed ? LockOutlinedIcon : Icon;
 
   const content = (
     <>
       <ListItemIcon
-        className="navigation-item-icon"
         sx={{
           minWidth: 0,
-          marginInlineEnd: collapsed ? 0 : 2,
+          marginInlineEnd: collapsed ? 0 : 2.5,
           justifyContent: 'center',
-          color: 'inherit',
+          color: active ? darkColorTokens.text.primary : darkColorTokens.text.muted,
         }}
       >
         <DisplayIcon aria-hidden="true" sx={{ fontSize: navigationTokens.icon.size }} />
@@ -133,32 +132,29 @@ export function NavigationItem({
       {!collapsed && (
         <ListItemText
           primary={label}
-          slotProps={{ primary: { variant: 'labelLarge', noWrap: true } }}
+          slotProps={{
+            primary: { variant: 'body2', noWrap: true, sx: { fontWeight: 500 } },
+          }}
           sx={{ minWidth: 0 }}
         />
       )}
       {locked && !collapsed && (
         <>
-          <LockRoundedIcon
+          <LockOutlinedIcon
             aria-hidden="true"
             sx={{
-              fontSize: 16,
-              color: darkColorTokens.text.secondary,
+              fontSize: 14,
+              color: darkColorTokens.text.muted,
               flexShrink: 0,
-              marginInlineEnd: 0.75,
+              marginInlineEnd: 1,
             }}
           />
-          <Chip
-            label="Em breve"
-            size="small"
-            sx={{
-              flexShrink: 0,
-              height: 20,
-              fontSize: '0.6875rem',
-              backgroundColor: darkColorTokens.background.elevated,
-              color: darkColorTokens.text.secondary,
-            }}
-          />
+          <Typography
+            component="span"
+            sx={{ flexShrink: 0, fontSize: '0.75rem', color: darkColorTokens.text.muted }}
+          >
+            Em breve
+          </Typography>
         </>
       )}
     </>

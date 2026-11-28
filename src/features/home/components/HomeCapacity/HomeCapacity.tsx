@@ -38,13 +38,19 @@ export function HomeCapacity({
 }: HomeCapacityProps) {
   return (
     <HomeSectionCard>
-      <Typography variant="h6" component="h2" sx={{ mb: 1.5 }}>
+      <Typography variant="h6" component="h2" sx={{ mb: 1 }}>
         Ritmo do dia
       </Typography>
 
       <Typography
         variant="body1"
-        sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary, mb: 1.5 })}
+        sx={(theme) => ({
+          color: themePalette(theme).kokyu.text.secondary,
+          fontFamily: 'var(--font-kokyu-mono)',
+          fontVariantNumeric: 'tabular-nums',
+          fontSize: '0.875rem',
+          mb: 3,
+        })}
       >
         Agora {toHHmm(now)}
       </Typography>
@@ -57,7 +63,7 @@ export function HomeCapacity({
             variant="body1"
             sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })}
           >
-            Seu dia ainda não foi planejado.
+            Seu dia ainda não foi planejado
           </Typography>
           <KokyuButton size="small" variant="outlined" onClick={onOpenPlanning}>
             Planejar meu dia
@@ -72,7 +78,7 @@ export function HomeCapacity({
                 variant="caption"
                 sx={(theme) => ({
                   color: themePalette(theme).kokyu.feedback.error,
-                  fontWeight: 600,
+                  fontWeight: 500,
                 })}
               >
                 Seu planejamento está {formatDurationDisplay(capacity.differenceMinutes)} acima do

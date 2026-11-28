@@ -49,7 +49,7 @@ export function HomeAttention({ items, onOpen }: HomeAttentionProps) {
                   background: 'none',
                   border: 'none',
                   color: 'inherit',
-                  fontWeight: 700,
+                  fontWeight: 500,
                   textDecoration: 'underline',
                 }}
               >
@@ -58,7 +58,7 @@ export function HomeAttention({ items, onOpen }: HomeAttentionProps) {
             ) : undefined
           }
         >
-          <Typography variant="body1" sx={{ fontWeight: 600 }}>
+          <Typography variant="body1" sx={{ fontWeight: 500 }}>
             {item.title}
           </Typography>
           {item.description ? <Typography variant="caption">{item.description}</Typography> : null}

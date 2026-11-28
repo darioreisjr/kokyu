@@ -55,12 +55,12 @@ export function MissionBoard({ sections, missions, onMoveToSection }: MissionBoa
             sx={(theme) => ({
               minWidth: 280,
               flexShrink: 0,
-              p: 1.5,
+              p: 3,
               borderRadius: 3,
               backgroundColor: themePalette(theme).kokyu.surface.secondary,
             })}
           >
-            <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+            <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>
               {section.name} ({sectionMissions.length})
             </Typography>
 

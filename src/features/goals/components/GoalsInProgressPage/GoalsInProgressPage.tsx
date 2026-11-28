@@ -1,6 +1,6 @@
 'use client';
 
-import TrackChangesRoundedIcon from '@mui/icons-material/TrackChangesRounded';
+import TrackChangesOutlinedIcon from '@mui/icons-material/TrackChangesOutlined';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
@@ -57,7 +57,7 @@ export function GoalsInProgressPage() {
   return (
     <Stack spacing={3}>
       <Stack spacing={0.5}>
-        <Typography variant="displaySmall" component="h1">
+        <Typography variant="h2" component="h1">
           Em andamento
         </Typography>
         <Typography
@@ -98,7 +98,7 @@ export function GoalsInProgressPage() {
 
       {status === 'ready' && activeGoals.length === 0 ? (
         <EmptyState
-          icon={TrackChangesRoundedIcon}
+          icon={TrackChangesOutlinedIcon}
           title="Nenhuma meta está ativa agora."
           action={
             <KokyuButton component={NextLink} href={goalRoutes.new} variant="contained">

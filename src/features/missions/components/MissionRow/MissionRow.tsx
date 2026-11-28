@@ -35,10 +35,13 @@ export function MissionRow({
       spacing={1.5}
       sx={(theme) => ({
         alignItems: 'center',
-        py: 1,
-        px: 1.5,
-        borderRadius: 2,
-        border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
+        flex: 1,
+        minWidth: 0,
+        py: 2,
+        paddingInlineStart: 1,
+        paddingInlineEnd: 3,
+        borderRadius: 3,
+        border: `1px solid ${themePalette(theme).kokyu.border.default}`,
         backgroundColor: themePalette(theme).kokyu.background.paper,
       })}
     >

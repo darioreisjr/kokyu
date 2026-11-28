@@ -6,6 +6,6 @@ describe('ArchivedHabitsPage', () => {
   it('renders archived page title', () => {
     render(<ArchivedHabitsPage />);
 
-    expect(screen.getByRole('heading', { name: 'Hábitos Arquivados' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Hábitos arquivados' })).toBeInTheDocument();
   });
 });

@@ -1,7 +1,7 @@
 'use client';
 
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import CalendarViewMonthRoundedIcon from '@mui/icons-material/CalendarViewMonthRounded';
+import CalendarViewMonthOutlinedIcon from '@mui/icons-material/CalendarViewMonthOutlined';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
@@ -27,7 +27,7 @@ export function ProgramsPage() {
         sx={{ justifyContent: 'space-between', alignItems: { sm: 'flex-end' } }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="displaySmall" component="h1">
+          <Typography variant="h2" component="h1">
             Programas
           </Typography>
           <Typography
@@ -63,7 +63,7 @@ export function ProgramsPage() {
         <Alert severity="error">Não foi possível carregar seus programas.</Alert>
       ) : programs.length === 0 ? (
         <EmptyState
-          icon={CalendarViewMonthRoundedIcon}
+          icon={CalendarViewMonthOutlinedIcon}
           title="Nenhum programa criado ainda."
           description="Um programa organiza várias semanas de treino em blocos, com progressão e deload planejados."
           action={

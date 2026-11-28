@@ -1,4 +1,4 @@
-import AutorenewRoundedIcon from '@mui/icons-material/AutorenewRounded';
+import AutorenewOutlinedIcon from '@mui/icons-material/AutorenewOutlined';
 import Typography from '@mui/material/Typography';
 import type { HabitHomeProjection, HomeProviderResult } from '@/shared/home/types';
 import { HomeAreaCardShell } from '../HomeAreaCardShell/HomeAreaCardShell';
@@ -17,7 +17,7 @@ export function HomeHabitSummary({ result, isLoading = false, onOpen }: HomeHabi
   return (
     <HomeAreaCardShell
       title="Hábitos"
-      icon={AutorenewRoundedIcon}
+      icon={AutorenewOutlinedIcon}
       status={isLoading ? 'loading' : result.status}
       isEmpty={isEmpty}
       emptyMessage="Nenhum hábito programado hoje."

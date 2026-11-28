@@ -3,7 +3,7 @@
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import InputAdornment from '@mui/material/InputAdornment';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 
 import { KokyuTextField } from '@/design-system/components';
 import { missionDurationFilterPresets } from '../../constants/missionDurationPresets';
@@ -40,7 +40,7 @@ export function MissionFiltersBar({ value, onChange }: MissionFiltersBarProps) {
           input: {
             startAdornment: (
               <InputAdornment position="start">
-                <SearchRoundedIcon fontSize="small" />
+                <SearchOutlinedIcon fontSize="small" />
               </InputAdornment>
             ),
           },

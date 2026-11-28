@@ -15,7 +15,7 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
-import SaveRoundedIcon from '@mui/icons-material/SaveRounded';
+import SaveOutlinedIcon from '@mui/icons-material/SaveOutlined';
 import { zodResolver } from '@hookform/resolvers/zod';
 import NextLink from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -94,8 +94,8 @@ export function RoutineFormPage() {
         </Button>
 
         <Stack spacing={0.5}>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
-            Nova Rotina
+          <Typography variant="h2" component="h1">
+            Nova rotina
           </Typography>
           <Typography variant="body1" color="text.secondary">
             Crie blocos encadeados de hábitos para executar em sequência (Habit Stacking).
@@ -159,7 +159,7 @@ export function RoutineFormPage() {
                 </Stack>
 
                 <Stack spacing={1.5}>
-                  <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                  <Typography variant="h6" sx={{ fontWeight: 500 }}>
                     Selecione os hábitos desta rotina:
                   </Typography>
                   {errors.habitIds && (
@@ -188,7 +188,7 @@ export function RoutineFormPage() {
                         >
                           <Checkbox checked={isChecked} />
                           <Box sx={{ flex: 1 }}>
-                            <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                            <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>
                               {habit.name}
                             </Typography>
                             {habit.description && (
@@ -211,9 +211,9 @@ export function RoutineFormPage() {
                     type="submit"
                     variant="contained"
                     disabled={isSubmitting || selectedHabitIds.length === 0}
-                    startIcon={<SaveRoundedIcon />}
+                    startIcon={<SaveOutlinedIcon />}
                   >
-                    Salvar Rotina
+                    Salvar rotina
                   </KokyuButton>
                 </Stack>
               </Stack>

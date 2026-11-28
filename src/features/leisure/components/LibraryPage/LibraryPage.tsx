@@ -1,9 +1,9 @@
 'use client';
 
-import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
-import MenuBookRoundedIcon from '@mui/icons-material/MenuBookRounded';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
-import ViewListRoundedIcon from '@mui/icons-material/ViewListRounded';
+import GridViewOutlinedIcon from '@mui/icons-material/GridViewOutlined';
+import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
+import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
+import ViewListOutlinedIcon from '@mui/icons-material/ViewListOutlined';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import InputAdornment from '@mui/material/InputAdornment';
@@ -139,7 +139,7 @@ export function LibraryPage() {
         sx={{ justifyContent: 'space-between', alignItems: { sm: 'flex-end' } }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="displaySmall" component="h1">
+          <Typography variant="h2" component="h1">
             Biblioteca
           </Typography>
           <Typography
@@ -168,7 +168,7 @@ export function LibraryPage() {
               input: {
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchRoundedIcon fontSize="small" />
+                    <SearchOutlinedIcon fontSize="small" />
                   </InputAdornment>
                 ),
               },
@@ -183,10 +183,10 @@ export function LibraryPage() {
             size="small"
           >
             <ToggleButton value="grid" aria-label="Grade">
-              <GridViewRoundedIcon fontSize="small" />
+              <GridViewOutlinedIcon fontSize="small" />
             </ToggleButton>
             <ToggleButton value="list" aria-label="Lista">
-              <ViewListRoundedIcon fontSize="small" />
+              <ViewListOutlinedIcon fontSize="small" />
             </ToggleButton>
           </ToggleButtonGroup>
         </Stack>
@@ -275,7 +275,7 @@ export function LibraryPage() {
 
       {status === 'ready' && libraryItems.length === 0 ? (
         <EmptyState
-          icon={MenuBookRoundedIcon}
+          icon={MenuBookOutlinedIcon}
           title="Comece adicionando algo que você quer assistir, ler, jogar ou ouvir."
           action={
             <KokyuButton variant="contained" onClick={() => setAddDialogOpen(true)}>

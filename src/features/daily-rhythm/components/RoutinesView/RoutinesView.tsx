@@ -1,6 +1,6 @@
 'use client';
 
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
+import PlayArrowOutlinedIcon from '@mui/icons-material/PlayArrowOutlined';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
@@ -51,8 +51,8 @@ export function RoutinesView() {
 
   return (
     <Box sx={{ width: '100%', maxWidth: 960, mx: 'auto' }}>
-      <Typography variant="h4" component="h1" sx={{ fontWeight: 700, mb: 1 }}>
-        Rotinas e Modelos de Dia
+      <Typography variant="h2" component="h1" sx={{ mb: 1 }}>
+        Rotinas e modelos de dia
       </Typography>
       <Typography
         variant="body2"
@@ -86,7 +86,7 @@ export function RoutinesView() {
                     mb: 1,
                   }}
                 >
-                  <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>
                     {tpl.name}
                   </Typography>
                   <Chip
@@ -118,7 +118,7 @@ export function RoutinesView() {
                         fontSize: '0.75rem',
                       })}
                     >
-                      <Typography variant="caption" sx={{ fontWeight: 600, display: 'block' }}>
+                      <Typography variant="caption" sx={{ fontWeight: 500, display: 'block' }}>
                         {item.startAt ? `${item.startAt} - ` : ''}
                         {item.title}
                       </Typography>
@@ -128,14 +128,14 @@ export function RoutinesView() {
               </Box>
 
               <Button
-                variant="contained"
+                variant="outlined"
                 color="primary"
                 fullWidth
-                startIcon={<PlayArrowRoundedIcon />}
+                startIcon={<PlayArrowOutlinedIcon />}
                 onClick={() => handleOpenApply(tpl)}
                 sx={{ textTransform: 'none', mt: 2 }}
               >
-                Aplicar Modelo
+                Aplicar modelo
               </Button>
             </Box>
           </Grid>
@@ -149,7 +149,7 @@ export function RoutinesView() {
         maxWidth="xs"
         fullWidth
       >
-        <DialogTitle sx={{ fontWeight: 700 }}>
+        <DialogTitle sx={{ fontWeight: 500 }}>
           Aplicar &quot;{selectedTemplate?.name}&quot;
         </DialogTitle>
         <DialogContent>

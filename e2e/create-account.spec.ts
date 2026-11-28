@@ -1,5 +1,10 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
 
+import { SIGNED_OUT } from './fixtures/auth';
+
+// Starts without a session: this spec covers public pages or logs in itself.
+test.use(SIGNED_OUT);
+
 async function fillBirthDate(page: Page, day: string, month: string, year: string) {
   const group = page.getByRole('group', { name: 'Data de nascimento' });
   await group.locator('[aria-label="Day"]').click();
@@ -113,7 +118,7 @@ test.describe('Create account flow', () => {
     await page.getByRole('link', { name: 'Entrar' }).click();
 
     await expect(page).toHaveURL(/\/login$/);
-    await expect(page.getByRole('heading', { name: 'Bem-vindo de volta' }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Entrar no Kokyu' }).first()).toBeVisible();
   });
 });
 

@@ -1,7 +1,7 @@
 'use client';
 
-import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
+import CheckCircleOutlineOutlinedIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import IconButton from '@mui/material/IconButton';
 import LinearProgress from '@mui/material/LinearProgress';
 import Skeleton from '@mui/material/Skeleton';
@@ -64,9 +64,9 @@ export function HomeFocus({
                   disabled={priority.status === 'completed'}
                 >
                   {priority.status === 'completed' ? (
-                    <CheckCircleRoundedIcon color="success" fontSize="small" />
+                    <CheckCircleOutlinedIcon color="success" fontSize="small" />
                   ) : (
-                    <CheckCircleOutlineRoundedIcon fontSize="small" />
+                    <CheckCircleOutlineOutlinedIcon fontSize="small" />
                   )}
                 </IconButton>
                 <Typography
@@ -89,7 +89,7 @@ export function HomeFocus({
                   <Typography
                     variant="body1"
                     onClick={() => onNavigate(priority.actionHref)}
-                    sx={{ cursor: 'pointer', fontWeight: 600 }}
+                    sx={{ cursor: 'pointer', fontWeight: 500 }}
                   >
                     {priority.title}
                   </Typography>

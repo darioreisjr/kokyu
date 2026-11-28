@@ -9,11 +9,11 @@ describe('DailyPlanningDialog', () => {
     render(<DailyPlanningDialog open={true} onClose={onClose} targetDate="2026-08-31" />);
 
     expect(screen.getByText(/Planejar o Dia/)).toBeInTheDocument();
-    expect(await screen.findByText('Definir Prioridades')).toBeInTheDocument();
+    expect(await screen.findByText('Definir prioridades')).toBeInTheDocument();
 
     const advanceBtn = screen.getByRole('button', { name: 'Próximo' });
     fireEvent.click(advanceBtn);
 
-    expect(await screen.findByText('Ajustar Alocações')).toBeInTheDocument();
+    expect(await screen.findByText('Ajustar alocações')).toBeInTheDocument();
   });
 });

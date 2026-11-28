@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 import { useMemo, useState } from 'react';
 
 import { EmptyState, KokyuButton, KokyuTextField } from '@/design-system/components';
-import CalendarMonthRoundedIcon from '@mui/icons-material/CalendarMonthRounded';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
 import { useSnackbar } from '@/design-system/providers/SnackbarProvider';
 import { themePalette } from '@/design-system/theme/useThemePalette';
 import { usePreferences } from '@/features/settings/providers/PreferencesProvider';
@@ -147,7 +147,7 @@ export function PlannerPage() {
         sx={{ justifyContent: 'space-between', alignItems: { sm: 'flex-end' } }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="displaySmall" component="h1">
+          <Typography variant="h2" component="h1">
             Planejamento
           </Typography>
           <Typography
@@ -208,7 +208,7 @@ export function PlannerPage() {
 
       {status === 'ready' && meals.length === 0 && queue.length === 0 ? (
         <EmptyState
-          icon={CalendarMonthRoundedIcon}
+          icon={CalendarMonthOutlinedIcon}
           title="Sua semana ainda não tem refeições planejadas."
           description="Planeje sua primeira refeição para começar."
           action={

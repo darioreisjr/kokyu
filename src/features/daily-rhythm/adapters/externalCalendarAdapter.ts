@@ -51,7 +51,7 @@ export function convertExternalEventToScheduleEntry(event: ExternalCalendarEvent
     context: 'work',
     meetingUrl: event.meetingUrl,
     colorToken: 'schedule.source.calendar',
-    icon: 'EventRounded',
+    icon: 'EventOutlined',
     syncMode: 'sourceToSchedule',
     metadata: {
       provider: event.provider,

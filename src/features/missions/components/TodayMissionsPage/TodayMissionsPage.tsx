@@ -110,7 +110,7 @@ export function TodayMissionsPage() {
     if (list.length === 0) return null;
     return (
       <Stack spacing={1}>
-        <Typography variant="h6" component="h2" sx={{ fontWeight: 600 }}>
+        <Typography variant="h6" component="h2" sx={{ fontWeight: 500 }}>
           {title}
         </Typography>
         <Stack spacing={1}>
@@ -142,7 +142,7 @@ export function TodayMissionsPage() {
     <Container maxWidth="lg" sx={{ py: 3 }}>
       <Stack spacing={3}>
         <Stack spacing={0.5}>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
+          <Typography variant="h2" component="h1">
             Hoje
           </Typography>
           <Typography variant="body1" color="text.secondary">
@@ -204,7 +204,7 @@ export function TodayMissionsPage() {
         )}
 
         <Stack spacing={1.5}>
-          <Typography variant="h6" component="h2" sx={{ fontWeight: 600 }}>
+          <Typography variant="h6" component="h2" sx={{ fontWeight: 500 }}>
             Sugestões
           </Typography>
           <MissionSuggestions

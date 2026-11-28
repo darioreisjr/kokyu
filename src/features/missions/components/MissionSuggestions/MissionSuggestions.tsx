@@ -40,9 +40,10 @@ export function MissionSuggestions({
             sx={(theme) => ({
               alignItems: 'center',
               justifyContent: 'space-between',
-              p: 1.5,
-              borderRadius: 2,
-              border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
+              py: 2.5,
+              px: 4,
+              borderRadius: 3,
+              border: `1px solid ${themePalette(theme).kokyu.border.default}`,
             })}
           >
             <Stack spacing={0.25} sx={{ minWidth: 0 }}>

@@ -13,3 +13,4 @@ function createFontLoader() {
 
 export const Inter = createFontLoader();
 export const Manrope = createFontLoader();
+export const IBM_Plex_Mono = createFontLoader();

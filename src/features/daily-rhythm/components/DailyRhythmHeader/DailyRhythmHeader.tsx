@@ -1,12 +1,12 @@
 'use client';
 
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import AutoFixHighRoundedIcon from '@mui/icons-material/AutoFixHighRounded';
-import CenterFocusStrongRoundedIcon from '@mui/icons-material/CenterFocusStrongRounded';
+import AutoFixHighOutlinedIcon from '@mui/icons-material/AutoFixHighOutlined';
+import CenterFocusStrongOutlinedIcon from '@mui/icons-material/CenterFocusStrongOutlined';
 import ChevronLeftRoundedIcon from '@mui/icons-material/ChevronLeftRounded';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
-import EventRoundedIcon from '@mui/icons-material/EventRounded';
-import ScheduleRoundedIcon from '@mui/icons-material/ScheduleRounded';
+import EventOutlinedIcon from '@mui/icons-material/EventOutlined';
+import ScheduleOutlinedIcon from '@mui/icons-material/ScheduleOutlined';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
@@ -62,7 +62,7 @@ export function DailyRhythmHeader({
         }}
       >
         <Box>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
+          <Typography variant="h2" component="h1">
             Ritmo Diário
           </Typography>
           <Typography
@@ -77,7 +77,7 @@ export function DailyRhythmHeader({
           <Button
             variant="outlined"
             size="small"
-            startIcon={<AutoFixHighRoundedIcon />}
+            startIcon={<AutoFixHighOutlinedIcon />}
             onClick={onOpenReplan}
             sx={{ textTransform: 'none' }}
           >
@@ -87,7 +87,7 @@ export function DailyRhythmHeader({
           <Button
             variant="outlined"
             size="small"
-            startIcon={<CenterFocusStrongRoundedIcon />}
+            startIcon={<CenterFocusStrongOutlinedIcon />}
             onClick={onOpenFocus}
             sx={{ textTransform: 'none' }}
           >
@@ -98,7 +98,7 @@ export function DailyRhythmHeader({
             variant="contained"
             color="primary"
             size="small"
-            startIcon={<ScheduleRoundedIcon />}
+            startIcon={<ScheduleOutlinedIcon />}
             onClick={onOpenPlanning}
             sx={{ textTransform: 'none' }}
           >
@@ -106,8 +106,7 @@ export function DailyRhythmHeader({
           </Button>
 
           <Button
-            variant="contained"
-            color="secondary"
+            variant="outlined"
             size="small"
             startIcon={<AddRoundedIcon />}
             onClick={onOpenNewEntry}
@@ -124,10 +123,11 @@ export function DailyRhythmHeader({
         sx={(theme) => ({
           alignItems: 'center',
           justifyContent: 'space-between',
-          p: 1.5,
-          borderRadius: 2,
+          paddingBlock: 2,
+          paddingInline: 3,
+          borderRadius: 3,
           backgroundColor: themePalette(theme).kokyu.surface.primary,
-          border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
+          border: `1px solid ${themePalette(theme).kokyu.border.default}`,
         })}
       >
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
@@ -137,10 +137,17 @@ export function DailyRhythmHeader({
 
           <Button
             size="small"
-            variant={isCurrentDayToday ? 'contained' : 'outlined'}
-            color={isCurrentDayToday ? 'primary' : 'inherit'}
+            variant="outlined"
+            color="inherit"
             onClick={onToday}
-            sx={{ textTransform: 'none', px: 2, fontWeight: 600 }}
+            aria-pressed={isCurrentDayToday}
+            sx={(theme) => ({
+              px: 3,
+              borderColor: themePalette(theme).kokyu.border.default,
+              backgroundColor: isCurrentDayToday
+                ? themePalette(theme).kokyu.background.subtle
+                : 'transparent',
+            })}
           >
             Hoje
           </Button>
@@ -151,7 +158,7 @@ export function DailyRhythmHeader({
 
           <Typography
             variant="subtitle1"
-            sx={{ fontWeight: 600, ml: 1, display: { xs: 'none', sm: 'inline-block' } }}
+            sx={{ fontWeight: 500, ml: 2, display: { xs: 'none', sm: 'inline-block' } }}
           >
             {capitalizedHeading}
           </Typography>
@@ -161,9 +168,9 @@ export function DailyRhythmHeader({
           <Button
             size="small"
             variant="text"
-            startIcon={<EventRoundedIcon />}
+            startIcon={<EventOutlinedIcon />}
             onClick={() => setDatePickerOpen(true)}
-            sx={{ textTransform: 'none' }}
+            sx={{ fontFamily: 'var(--font-kokyu-mono)', fontVariantNumeric: 'tabular-nums' }}
           >
             {format(currentDate, 'dd/MM/yyyy')}
           </Button>

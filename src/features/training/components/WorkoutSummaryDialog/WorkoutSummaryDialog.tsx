@@ -1,6 +1,6 @@
 'use client';
 
-import EmojiEventsRoundedIcon from '@mui/icons-material/EmojiEventsRounded';
+import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -59,7 +59,15 @@ export function WorkoutSummaryDialog({
       <DialogTitle id="workout-summary-title">Treino concluído</DialogTitle>
       <DialogContent>
         <Stack spacing={2}>
-          <Typography variant="displaySmall" component="p">
+          <Typography
+            component="p"
+            sx={{
+              fontFamily: 'var(--font-kokyu-mono)',
+              fontVariantNumeric: 'tabular-nums',
+              fontSize: '1.75rem',
+              lineHeight: 1,
+            }}
+          >
             {session.name}
           </Typography>
 
@@ -78,7 +86,7 @@ export function WorkoutSummaryDialog({
               <Typography variant="labelLarge">Novos recordes pessoais</Typography>
               {achievedRecords.map((record, index) => (
                 <Stack key={index} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-                  <EmojiEventsRoundedIcon fontSize="small" color="warning" aria-hidden="true" />
+                  <EmojiEventsOutlinedIcon fontSize="small" color="warning" aria-hidden="true" />
                   <Typography variant="body2">
                     {personalRecordTypeLabels[record.recordType]}:{' '}
                     {record.recordType === 'maxReps'

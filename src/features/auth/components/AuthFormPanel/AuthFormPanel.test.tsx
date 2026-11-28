@@ -21,6 +21,6 @@ describe('AuthFormPanel', () => {
       </AuthFormPanel>,
     );
 
-    expect(screen.getByText('KOKYU')).toBeInTheDocument();
+    expect(screen.getByText('Kokyu')).toBeInTheDocument();
   });
 });

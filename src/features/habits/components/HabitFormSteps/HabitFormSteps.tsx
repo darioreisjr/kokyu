@@ -17,12 +17,12 @@ import type { SvgIconProps } from '@mui/material/SvgIcon';
 import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import FitnessCenterRoundedIcon from '@mui/icons-material/FitnessCenterRounded';
-import MenuBookRoundedIcon from '@mui/icons-material/MenuBookRounded';
-import RestaurantRoundedIcon from '@mui/icons-material/RestaurantRounded';
-import TrendingDownRoundedIcon from '@mui/icons-material/TrendingDownRounded';
-import VisibilityRoundedIcon from '@mui/icons-material/VisibilityRounded';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
+import FitnessCenterOutlinedIcon from '@mui/icons-material/FitnessCenterOutlined';
+import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
+import RestaurantOutlinedIcon from '@mui/icons-material/RestaurantOutlined';
+import TrendingDownOutlinedIcon from '@mui/icons-material/TrendingDownOutlined';
+import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import type { UseFormReturn } from 'react-hook-form';
 
 import { themePalette } from '@/design-system/theme/useThemePalette';
@@ -53,7 +53,7 @@ export function Step1Identification({ form }: StepProps) {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
+      <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
         O que você quer tornar consistente?
       </Typography>
       <Typography variant="body2" color="text.secondary">
@@ -106,25 +106,25 @@ export function Step2Direction({ form }: StepProps) {
       id: 'build',
       title: 'Construir',
       desc: 'Comportamento que você deseja repetir ou aumentar a frequência.',
-      icon: CheckCircleRoundedIcon,
+      icon: CheckCircleOutlinedIcon,
     },
     {
       id: 'reduce',
       title: 'Reduzir',
       desc: 'Comportamento que você deseja diminuir ou manter dentro de um limite máximo.',
-      icon: TrendingDownRoundedIcon,
+      icon: TrendingDownOutlinedIcon,
     },
     {
       id: 'observe',
       title: 'Acompanhar',
       desc: 'Comportamento que você quer apenas registrar sem meta de certo ou errado.',
-      icon: VisibilityRoundedIcon,
+      icon: VisibilityOutlinedIcon,
     },
   ];
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
+      <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
         O que você quer fazer com este hábito?
       </Typography>
 
@@ -154,9 +154,9 @@ export function Step2Direction({ form }: StepProps) {
             >
               <CardContent sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                 <Radio checked={isSelected} value={opt.id} />
-                <Icon sx={(theme) => ({ color: themePalette(theme).kokyu.action.primary })} />
+                <Icon sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })} />
                 <Box>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>
                     {opt.title}
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
@@ -195,14 +195,14 @@ export function Step3TrackingType({ form }: StepProps) {
     },
     {
       id: 'limit',
-      title: 'Limite Máximo',
+      title: 'Limite máximo',
       desc: 'Permanecer abaixo de um teto (ex: máx. 2x por semana).',
     },
   ];
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
+      <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
         Como você quer acompanhar?
       </Typography>
 
@@ -228,7 +228,7 @@ export function Step3TrackingType({ form }: StepProps) {
               <CardContent sx={{ display: 'flex', alignItems: 'center', gap: 2, p: 2 }}>
                 <Radio checked={isSelected} value={opt.id} />
                 <Box>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>
                     {opt.title}
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
@@ -250,8 +250,8 @@ export function Step4TargetConfig({ form }: StepProps) {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
-        Configurar Alvo
+      <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
+        Configurar alvo
       </Typography>
 
       {trackingType === 'binary' && (
@@ -375,7 +375,7 @@ export function Step5Schedule({ form }: StepProps) {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
+      <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
         Com que frequência?
       </Typography>
 
@@ -455,7 +455,7 @@ export function Step6TimeOfDay({ form }: StepProps) {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
+      <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
         Quando isso se encaixa melhor no seu dia?
       </Typography>
 
@@ -485,7 +485,7 @@ export function Step7Reminders({ form }: StepProps) {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
+      <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
         Lembretes
       </Typography>
       <Typography variant="body2" color="text.secondary">
@@ -520,27 +520,31 @@ export function Step8Integration({ form }: StepProps) {
   const source = watch('source');
 
   const sources = [
-    { id: 'manual', label: 'Manual (Acompanhado por você no Kokyu)', icon: CheckCircleRoundedIcon },
+    {
+      id: 'manual',
+      label: 'Manual (Acompanhado por você no Kokyu)',
+      icon: CheckCircleOutlinedIcon,
+    },
     {
       id: 'training',
       label: 'Treinamento (Atualizado quando registrar treinos)',
-      icon: FitnessCenterRoundedIcon,
+      icon: FitnessCenterOutlinedIcon,
     },
     {
       id: 'nutrition',
       label: 'Nutrição (Atualizado pelo planejamento e água)',
-      icon: RestaurantRoundedIcon,
+      icon: RestaurantOutlinedIcon,
     },
     {
       id: 'leisure',
       label: 'Tempo Livre (Atualizado por sessões de leitura)',
-      icon: MenuBookRoundedIcon,
+      icon: MenuBookOutlinedIcon,
     },
   ];
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
+      <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
         O Kokyu pode acompanhar isso automaticamente?
       </Typography>
 
@@ -566,8 +570,8 @@ export function Step8Integration({ form }: StepProps) {
             >
               <CardContent sx={{ display: 'flex', alignItems: 'center', gap: 2, p: 2 }}>
                 <Radio checked={isSelected} value={s.id} />
-                <Icon sx={(theme) => ({ color: themePalette(theme).kokyu.action.primary })} />
-                <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                <Icon sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })} />
+                <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>
                   {s.label}
                 </Typography>
               </CardContent>
@@ -584,8 +588,8 @@ export function Step9Motivation({ form }: StepProps) {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
-        Contexto e Habit Stacking
+      <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
+        Contexto e habit stacking
       </Typography>
 
       <TextField
@@ -619,8 +623,8 @@ export function Step10GoalConnection({ form }: StepProps) {
   void form;
   return (
     <Stack spacing={3}>
-      <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
-        Conexão com Metas
+      <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
+        Conexão com metas
       </Typography>
       <Typography variant="body2" color="text.secondary">
         Hábitos conectados a Metas alimentam o progresso automaticamente no Kokyu.

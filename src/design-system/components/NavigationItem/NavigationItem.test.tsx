@@ -1,4 +1,4 @@
-import HomeRoundedIcon from '@mui/icons-material/HomeRounded';
+import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -7,13 +7,13 @@ import { NavigationItem } from './NavigationItem';
 
 describe('NavigationItem', () => {
   it('renders as a link to its href', () => {
-    render(<NavigationItem icon={HomeRoundedIcon} label="Respiração" href="/app" />);
+    render(<NavigationItem icon={HomeOutlinedIcon} label="Respiração" href="/app" />);
 
     expect(screen.getByRole('link', { name: 'Respiração' })).toHaveAttribute('href', '/app');
   });
 
   it('marks the active item with aria-current="page"', () => {
-    render(<NavigationItem icon={HomeRoundedIcon} label="Respiração" href="/app" active />);
+    render(<NavigationItem icon={HomeOutlinedIcon} label="Respiração" href="/app" active />);
 
     expect(screen.getByRole('link', { name: 'Respiração' })).toHaveAttribute(
       'aria-current',
@@ -22,7 +22,7 @@ describe('NavigationItem', () => {
   });
 
   it('does not mark an inactive item as current', () => {
-    render(<NavigationItem icon={HomeRoundedIcon} label="Respiração" href="/app" />);
+    render(<NavigationItem icon={HomeOutlinedIcon} label="Respiração" href="/app" />);
 
     expect(screen.getByRole('link', { name: 'Respiração' })).not.toHaveAttribute('aria-current');
   });
@@ -30,7 +30,7 @@ describe('NavigationItem', () => {
   it('renders as a button (not a link) when given onClick instead of href', async () => {
     const onClick = vi.fn();
     const user = userEvent.setup();
-    render(<NavigationItem icon={HomeRoundedIcon} label="Sair" onClick={onClick} />);
+    render(<NavigationItem icon={HomeOutlinedIcon} label="Sair" onClick={onClick} />);
 
     const button = screen.getByRole('button', { name: 'Sair' });
     expect(button).toBeInTheDocument();
@@ -43,7 +43,7 @@ describe('NavigationItem', () => {
     const user = userEvent.setup();
     render(
       <NavigationItem
-        icon={HomeRoundedIcon}
+        icon={HomeOutlinedIcon}
         label="Missões"
         href="/app/missoes"
         onClick={onClick}
@@ -55,12 +55,12 @@ describe('NavigationItem', () => {
   });
 
   it('shows the visible label when expanded', () => {
-    render(<NavigationItem icon={HomeRoundedIcon} label="Respiração" href="/app" />);
+    render(<NavigationItem icon={HomeOutlinedIcon} label="Respiração" href="/app" />);
     expect(screen.getByText('Respiração')).toBeInTheDocument();
   });
 
   it('hides the visible label when collapsed, keeping it as the accessible name', () => {
-    render(<NavigationItem icon={HomeRoundedIcon} label="Respiração" href="/app" collapsed />);
+    render(<NavigationItem icon={HomeOutlinedIcon} label="Respiração" href="/app" collapsed />);
 
     expect(screen.queryByText('Respiração')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Respiração' })).toBeInTheDocument();
@@ -68,7 +68,7 @@ describe('NavigationItem', () => {
 
   it('exposes the label via a Tooltip when collapsed', async () => {
     const user = userEvent.setup();
-    render(<NavigationItem icon={HomeRoundedIcon} label="Respiração" href="/app" collapsed />);
+    render(<NavigationItem icon={HomeOutlinedIcon} label="Respiração" href="/app" collapsed />);
 
     await user.hover(screen.getByRole('link', { name: 'Respiração' }));
     expect(await screen.findByRole('tooltip')).toHaveTextContent('Respiração');

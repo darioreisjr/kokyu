@@ -52,7 +52,7 @@ export function PlannerMealChip({ meal, recipe, onClick }: PlannerMealChipProps)
         sx={(theme) => ({
           color: meal
             ? themePalette(theme).kokyu.text.primary
-            : themePalette(theme).kokyu.text.disabled,
+            : themePalette(theme).kokyu.text.muted,
         })}
       >
         {label ?? '+ Adicionar'}

@@ -1,6 +1,6 @@
 'use client';
 
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 import Dialog from '@mui/material/Dialog';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
@@ -74,7 +74,7 @@ export function ExercisePickerDialog({
             input: {
               startAdornment: (
                 <InputAdornment position="start">
-                  <SearchRoundedIcon fontSize="small" />
+                  <SearchOutlinedIcon fontSize="small" />
                 </InputAdornment>
               ),
             },

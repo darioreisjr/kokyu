@@ -148,7 +148,7 @@ export function HabitFormPage() {
         timeOfDay: values.timeOfDay,
         preferredTime: values.preferredTime || undefined,
         priority: values.priority ?? 'medium',
-        icon: values.icon || 'CheckCircleRounded',
+        icon: values.icon || 'CheckCircleOutlined',
         tags: values.tags || [],
         motivation: values.motivation || undefined,
         cue: values.cue || undefined,
@@ -178,8 +178,8 @@ export function HabitFormPage() {
     <Container maxWidth="md" sx={{ py: 3 }}>
       <Stack spacing={3}>
         <Stack spacing={0.5}>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
-            Novo Hábito
+          <Typography variant="h2" component="h1">
+            Novo hábito
           </Typography>
           <Typography variant="body1" color="text.secondary">
             Construa consistência no seu ritmo com um fluxo simples passo a passo.
@@ -188,7 +188,7 @@ export function HabitFormPage() {
 
         {currentStep === 1 && (
           <Stack spacing={1}>
-            <Typography variant="body2" sx={{ fontWeight: 600, color: 'text.secondary' }}>
+            <Typography variant="body2" sx={{ fontWeight: 500, color: 'text.secondary' }}>
               Ou escolha um modelo pronto:
             </Typography>
             <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap' }}>
@@ -211,7 +211,7 @@ export function HabitFormPage() {
             <Typography variant="caption" color="text.secondary">
               Etapa {currentStep} de {TOTAL_STEPS}
             </Typography>
-            <Typography variant="caption" sx={{ fontWeight: 600 }}>
+            <Typography variant="caption" sx={{ fontWeight: 500 }}>
               {progressPercent}%
             </Typography>
           </Stack>
@@ -272,7 +272,7 @@ export function HabitFormPage() {
                     disabled={isSubmitting}
                     startIcon={<CheckRoundedIcon />}
                   >
-                    Criar Hábito
+                    Criar hábito
                   </KokyuButton>
                 )}
               </Stack>

@@ -70,7 +70,15 @@ export function PlateCalculatorDialog({
                 Nenhuma anilha necessária.
               </Typography>
             ) : (
-              <Typography variant="displaySmall" component="p">
+              <Typography
+                component="p"
+                sx={{
+                  fontFamily: 'var(--font-kokyu-mono)',
+                  fontVariantNumeric: 'tabular-nums',
+                  fontSize: '1.75rem',
+                  lineHeight: 1,
+                }}
+              >
                 {breakdown.platesPerSide.join(' + ')}
               </Typography>
             )}

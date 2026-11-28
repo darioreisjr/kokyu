@@ -73,7 +73,7 @@ export function MissionEisenhower({ missions, getProjectName }: MissionEisenhowe
                 id={`eisenhower-${quadrant.key}`}
                 component="h3"
                 variant="subtitle1"
-                sx={{ fontWeight: 600 }}
+                sx={{ fontWeight: 500 }}
               >
                 {quadrant.title}
               </Typography>

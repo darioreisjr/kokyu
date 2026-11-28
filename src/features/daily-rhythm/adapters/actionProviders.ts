@@ -26,7 +26,7 @@ export function createScheduleEntryActionProvider(
           actions.push({
             id: 'register-habit',
             label: 'Registrar conclusão',
-            icon: 'CheckCircleRounded',
+            icon: 'CheckCircleOutlined',
             variant: 'primary',
             perform: async (e) => handlers.onComplete?.(e),
           });
@@ -34,21 +34,21 @@ export function createScheduleEntryActionProvider(
           actions.push({
             id: 'start-focus',
             label: 'Focar agora',
-            icon: 'CenterFocusStrongRounded',
+            icon: 'CenterFocusStrongOutlined',
             variant: 'primary',
             perform: async (e) => handlers.onStartFocus?.(e),
           });
           actions.push({
             id: 'complete-mission',
             label: 'Concluir missão',
-            icon: 'CheckCircleRounded',
+            icon: 'CheckCircleOutlined',
             perform: async (e) => handlers.onComplete?.(e),
           });
         } else if (entry.sourceType === 'training') {
           actions.push({
             id: 'start-training',
             label: 'Iniciar treino',
-            icon: 'FitnessCenterRounded',
+            icon: 'FitnessCenterOutlined',
             variant: 'primary',
             href: '/app/treinamento',
             perform: async () => handlers.onNavigate?.('/app/treinamento'),
@@ -57,14 +57,14 @@ export function createScheduleEntryActionProvider(
           actions.push({
             id: 'complete-leisure',
             label: 'Marcar concluído',
-            icon: 'CheckCircleRounded',
+            icon: 'CheckCircleOutlined',
             perform: async (e) => handlers.onComplete?.(e),
           });
         } else if (entry.sourceType === 'manual' || entry.sourceType === 'focus') {
           actions.push({
             id: 'complete-manual',
             label: 'Concluir',
-            icon: 'CheckCircleRounded',
+            icon: 'CheckCircleOutlined',
             perform: async (e) => handlers.onComplete?.(e),
           });
         }
@@ -74,7 +74,7 @@ export function createScheduleEntryActionProvider(
       actions.push({
         id: 'reschedule',
         label: 'Reagendar',
-        icon: 'UpdateRounded',
+        icon: 'UpdateOutlined',
         perform: async (e) => handlers.onReschedule?.(e),
       });
 
@@ -82,7 +82,7 @@ export function createScheduleEntryActionProvider(
         actions.push({
           id: 'edit-manual',
           label: 'Editar detalhes',
-          icon: 'EditRounded',
+          icon: 'EditOutlined',
           perform: async (e) => handlers.onEdit?.(e),
         });
       }
@@ -102,7 +102,7 @@ export function createScheduleEntryActionProvider(
         actions.push({
           id: 'open-source',
           label: `Abrir em ${entry.sourceType}`,
-          icon: 'OpenInNewRounded',
+          icon: 'OpenInNewOutlined',
           href: route,
           perform: async () => handlers.onNavigate?.(route),
         });
@@ -113,7 +113,7 @@ export function createScheduleEntryActionProvider(
         actions.push({
           id: 'delete-entry',
           label: 'Excluir da agenda',
-          icon: 'DeleteOutlineRounded',
+          icon: 'DeleteOutlineOutlined',
           variant: 'danger',
           perform: async (e) => handlers.onDelete?.(e),
         });

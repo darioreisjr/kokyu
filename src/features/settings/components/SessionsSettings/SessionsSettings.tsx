@@ -1,6 +1,6 @@
 'use client';
 
-import DevicesRoundedIcon from '@mui/icons-material/DevicesRounded';
+import DevicesOutlinedIcon from '@mui/icons-material/DevicesOutlined';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useEffect, useState } from 'react';
@@ -37,7 +37,7 @@ export function SessionsSettings() {
           spacing={2}
           sx={{ alignItems: 'center', paddingInline: 3, paddingBlock: 2.5 }}
         >
-          <DevicesRoundedIcon
+          <DevicesOutlinedIcon
             aria-hidden="true"
             sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })}
           />

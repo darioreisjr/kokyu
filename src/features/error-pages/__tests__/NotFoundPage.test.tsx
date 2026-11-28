@@ -34,7 +34,7 @@ describe('NotFoundPage', () => {
   it('marks every decorative scene SVG as hidden from assistive technology', () => {
     const { container } = render(<NotFoundPage />);
     const hiddenSvgs = container.querySelectorAll('svg[aria-hidden="true"]');
-    // BreathingOrb + NichirinSlash + ParticleField.
-    expect(hiddenSvgs.length).toBe(3);
+    // LostEmber — the one scene illustration.
+    expect(hiddenSvgs.length).toBe(1);
   });
 });

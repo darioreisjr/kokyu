@@ -2,8 +2,6 @@
 
 import Chip from '@mui/material/Chip';
 
-import { themePalette } from '@/design-system/theme/useThemePalette';
-
 import { getGoalStatusLabel } from '../../constants/goalStatusLabels';
 import type { GoalStatus } from '../../types';
 
@@ -17,25 +15,15 @@ export function GoalStatusChip({ status }: GoalStatusChipProps) {
     <Chip
       size="small"
       label={getGoalStatusLabel(status)}
-      sx={(theme) => {
-        const palette = themePalette(theme).kokyu;
-        const backgroundColor =
-          status === 'onTrack' || status === 'completed'
-            ? palette.feedback.success
-            : status === 'attention'
-              ? palette.feedback.warning
-              : status === 'atRisk'
-                ? palette.feedback.error
-                : palette.surface.secondary;
-        const color =
-          status === 'onTrack' ||
-          status === 'attention' ||
-          status === 'atRisk' ||
-          status === 'completed'
-            ? palette.text.inverse
-            : palette.text.primary;
-        return { backgroundColor, color };
-      }}
+      color={
+        status === 'onTrack' || status === 'completed'
+          ? 'success'
+          : status === 'attention'
+            ? 'warning'
+            : status === 'atRisk'
+              ? 'error'
+              : 'default'
+      }
     />
   );
 }

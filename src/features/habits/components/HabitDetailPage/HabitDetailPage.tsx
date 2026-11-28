@@ -15,18 +15,18 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import ArchiveRoundedIcon from '@mui/icons-material/ArchiveRounded';
+import ArchiveOutlinedIcon from '@mui/icons-material/ArchiveOutlined';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import ContentCopyRoundedIcon from '@mui/icons-material/ContentCopyRounded';
-import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
-import EditNoteRoundedIcon from '@mui/icons-material/EditNoteRounded';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
-import LocalFireDepartmentRoundedIcon from '@mui/icons-material/LocalFireDepartmentRounded';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
+import ContentCopyOutlinedIcon from '@mui/icons-material/ContentCopyOutlined';
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
+import EditNoteOutlinedIcon from '@mui/icons-material/EditNoteOutlined';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import LocalFireDepartmentOutlinedIcon from '@mui/icons-material/LocalFireDepartmentOutlined';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
-import PauseCircleOutlineRoundedIcon from '@mui/icons-material/PauseCircleOutlineRounded';
-import PlayCircleOutlineRoundedIcon from '@mui/icons-material/PlayCircleOutlineRounded';
-import TimerRoundedIcon from '@mui/icons-material/TimerRounded';
+import PauseCircleOutlineOutlinedIcon from '@mui/icons-material/PauseCircleOutlineOutlined';
+import PlayCircleOutlineOutlinedIcon from '@mui/icons-material/PlayCircleOutlineOutlined';
+import TimerOutlinedIcon from '@mui/icons-material/TimerOutlined';
 import NextLink from 'next/link';
 import { useRouter } from 'next/navigation';
 
@@ -150,7 +150,7 @@ export function HabitDetailPage({ habitId }: HabitDetailPageProps) {
             <Button
               component={NextLink}
               href={habitRoutes.edit(habitId)}
-              startIcon={<EditRoundedIcon />}
+              startIcon={<EditOutlinedIcon />}
               variant="outlined"
               size="small"
             >
@@ -165,23 +165,23 @@ export function HabitDetailPage({ habitId }: HabitDetailPageProps) {
               <MenuItem onClick={handleTogglePause}>
                 {habit.status === 'paused' ? (
                   <>
-                    <PlayCircleOutlineRoundedIcon sx={{ mr: 1.5 }} /> Retomar hábito
+                    <PlayCircleOutlineOutlinedIcon sx={{ mr: 1.5 }} /> Retomar hábito
                   </>
                 ) : (
                   <>
-                    <PauseCircleOutlineRoundedIcon sx={{ mr: 1.5 }} /> Pausar hábito
+                    <PauseCircleOutlineOutlinedIcon sx={{ mr: 1.5 }} /> Pausar hábito
                   </>
                 )}
               </MenuItem>
               <MenuItem onClick={handleDuplicate}>
-                <ContentCopyRoundedIcon sx={{ mr: 1.5 }} /> Duplicar hábito
+                <ContentCopyOutlinedIcon sx={{ mr: 1.5 }} /> Duplicar hábito
               </MenuItem>
               <MenuItem onClick={handleArchive}>
-                <ArchiveRoundedIcon sx={{ mr: 1.5 }} /> Arquivar
+                <ArchiveOutlinedIcon sx={{ mr: 1.5 }} /> Arquivar
               </MenuItem>
               <Divider />
               <MenuItem onClick={handleDelete} sx={{ color: 'error.main' }}>
-                <DeleteOutlineRoundedIcon sx={{ mr: 1.5 }} /> Excluir
+                <DeleteOutlineOutlinedIcon sx={{ mr: 1.5 }} /> Excluir
               </MenuItem>
             </Menu>
           </Stack>
@@ -203,7 +203,7 @@ export function HabitDetailPage({ habitId }: HabitDetailPageProps) {
                     spacing={1.5}
                     sx={{ alignItems: 'center', flexWrap: 'wrap' }}
                   >
-                    <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
+                    <Typography variant="h2" component="h1">
                       {habit.name}
                     </Typography>
                     <Chip label={getHabitAreaLabel(habit.area)} size="small" variant="outlined" />
@@ -233,27 +233,23 @@ export function HabitDetailPage({ habitId }: HabitDetailPageProps) {
                     <KokyuButton
                       variant="contained"
                       size="large"
-                      startIcon={<TimerRoundedIcon />}
+                      startIcon={<TimerOutlinedIcon />}
                       onClick={() => setIsTimerOpen(true)}
                     >
-                      Iniciar Timer
+                      Iniciar timer
                     </KokyuButton>
                   ) : (
                     <KokyuButton
                       variant={isCompletedToday ? 'outlined' : 'contained'}
                       size="large"
-                      startIcon={<CheckCircleRoundedIcon />}
+                      startIcon={<CheckCircleOutlinedIcon />}
                       onClick={handleQuickLog}
                     >
                       {isCompletedToday ? 'Concluído hoje' : 'Registrar agora'}
                     </KokyuButton>
                   )}
-                  <IconButton
-                    onClick={() => setIsNoteOpen(true)}
-                    color="primary"
-                    aria-label="Adicionar nota"
-                  >
-                    <EditNoteRoundedIcon />
+                  <IconButton onClick={() => setIsNoteOpen(true)} aria-label="Adicionar nota">
+                    <EditNoteOutlinedIcon />
                   </IconButton>
                 </Stack>
               </Stack>
@@ -267,9 +263,9 @@ export function HabitDetailPage({ habitId }: HabitDetailPageProps) {
               <CardContent>
                 <Stack spacing={0.5}>
                   <Typography variant="caption" color="text.secondary">
-                    Score de Consistência
+                    Score de consistência
                   </Typography>
-                  <Typography variant="h4" sx={{ fontWeight: 700 }}>
+                  <Typography variant="h4" sx={{ fontWeight: 500 }}>
                     {consistency?.score ?? 100}%
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -285,11 +281,11 @@ export function HabitDetailPage({ habitId }: HabitDetailPageProps) {
               <CardContent>
                 <Stack spacing={0.5}>
                   <Typography variant="caption" color="text.secondary">
-                    Sequência Atual
+                    Sequência atual
                   </Typography>
                   <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-                    <LocalFireDepartmentRoundedIcon sx={{ color: 'warning.main' }} />
-                    <Typography variant="h4" sx={{ fontWeight: 700 }}>
+                    <LocalFireDepartmentOutlinedIcon sx={{ color: 'warning.main' }} />
+                    <Typography variant="h4" sx={{ fontWeight: 500 }}>
                       {streak?.currentStreak ?? 0}{' '}
                       <Typography component="span" variant="body2" color="text.secondary">
                         {streak?.periodUnit === 'weeks' ? 'semanas' : 'dias'}
@@ -310,9 +306,9 @@ export function HabitDetailPage({ habitId }: HabitDetailPageProps) {
               <CardContent>
                 <Stack spacing={0.5}>
                   <Typography variant="caption" color="text.secondary">
-                    Progresso no Período
+                    Progresso no período
                   </Typography>
-                  <Typography variant="h4" sx={{ fontWeight: 700 }}>
+                  <Typography variant="h4" sx={{ fontWeight: 500 }}>
                     {periodProgress?.percent ?? 0}%
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -328,9 +324,9 @@ export function HabitDetailPage({ habitId }: HabitDetailPageProps) {
               <CardContent>
                 <Stack spacing={0.5}>
                   <Typography variant="caption" color="text.secondary">
-                    Total de Registros
+                    Total de registros
                   </Typography>
-                  <Typography variant="h4" sx={{ fontWeight: 700 }}>
+                  <Typography variant="h4" sx={{ fontWeight: 500 }}>
                     {logs.length}
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -345,8 +341,8 @@ export function HabitDetailPage({ habitId }: HabitDetailPageProps) {
         <Card variant="outlined" sx={{ borderRadius: 3 }}>
           <CardContent sx={{ p: 3 }}>
             <Stack spacing={2}>
-              <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
-                Mapa de Consistência
+              <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
+                Mapa de consistência
               </Typography>
               <HabitHeatmap logs={logs} habit={habit} />
             </Stack>
@@ -357,15 +353,15 @@ export function HabitDetailPage({ habitId }: HabitDetailPageProps) {
           <CardContent sx={{ p: 3 }}>
             <Stack spacing={2}>
               <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
-                <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
-                  Histórico e Notas
+                <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
+                  Histórico e notas
                 </Typography>
                 <Button
-                  startIcon={<EditNoteRoundedIcon />}
+                  startIcon={<EditNoteOutlinedIcon />}
                   onClick={() => setIsNoteOpen(true)}
                   size="small"
                 >
-                  Adicionar Nota
+                  Adicionar nota
                 </Button>
               </Stack>
 
@@ -389,7 +385,7 @@ export function HabitDetailPage({ habitId }: HabitDetailPageProps) {
                           direction="row"
                           sx={{ justifyContent: 'space-between', alignItems: 'center' }}
                         >
-                          <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                          <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>
                             {log.date}
                           </Typography>
                           <Chip
@@ -401,7 +397,7 @@ export function HabitDetailPage({ habitId }: HabitDetailPageProps) {
                                   : 'Parcial'
                             }
                             size="small"
-                            color={log.status === 'completed' ? 'primary' : 'default'}
+                            color={log.status === 'completed' ? 'success' : 'default'}
                           />
                         </Stack>
                         {log.note && <Typography variant="body2">{log.note}</Typography>}

@@ -2,7 +2,7 @@
 
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
-import ReplayRoundedIcon from '@mui/icons-material/ReplayRounded';
+import ReplayOutlinedIcon from '@mui/icons-material/ReplayOutlined';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
@@ -87,8 +87,8 @@ export function ReplanDialog({ open, onClose, date, onReplanApplied }: ReplanDia
         }}
       >
         <Box>
-          <Typography variant="h6" sx={{ fontWeight: 700 }}>
-            Reorganizar Resto do Dia
+          <Typography variant="h6" sx={{ fontWeight: 500 }}>
+            Reorganizar resto do dia
           </Typography>
           <Typography
             variant="caption"
@@ -113,8 +113,8 @@ export function ReplanDialog({ open, onClose, date, onReplanApplied }: ReplanDia
           </Box>
         ) : !replanResult || replanResult.preview.diffs.length === 0 ? (
           <Box sx={{ textAlign: 'center', py: 4 }}>
-            <Typography variant="body2" sx={{ fontWeight: 600 }}>
-              Sua agenda já está otimizada a partir deste horário!
+            <Typography variant="body2" sx={{ fontWeight: 500 }}>
+              Sua agenda já está organizada a partir deste horário
             </Typography>
             <Typography
               variant="caption"
@@ -129,7 +129,7 @@ export function ReplanDialog({ open, onClose, date, onReplanApplied }: ReplanDia
           </Box>
         ) : (
           <Stack spacing={2}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+            <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>
               Ajustes propostos ({replanResult.preview.diffs.length}):
             </Typography>
 
@@ -147,7 +147,7 @@ export function ReplanDialog({ open, onClose, date, onReplanApplied }: ReplanDia
                 >
                   <ListItemText
                     primary={
-                      <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>
                         {diff.title}
                       </Typography>
                     }
@@ -166,7 +166,7 @@ export function ReplanDialog({ open, onClose, date, onReplanApplied }: ReplanDia
                         <ArrowForwardRoundedIcon sx={{ fontSize: 14 }} />
                         <Typography
                           variant="caption"
-                          sx={{ color: 'primary.main', fontWeight: 700 }}
+                          sx={{ color: 'primary.main', fontWeight: 500 }}
                         >
                           {diff.newStartAt}
                         </Typography>
@@ -192,14 +192,14 @@ export function ReplanDialog({ open, onClose, date, onReplanApplied }: ReplanDia
         <Button
           variant="contained"
           color="primary"
-          startIcon={<ReplayRoundedIcon />}
+          startIcon={<ReplayOutlinedIcon />}
           disabled={
             isApplying || isLoading || !replanResult || replanResult.preview.diffs.length === 0
           }
           onClick={handleApply}
           sx={{ textTransform: 'none', px: 3 }}
         >
-          {isApplying ? 'Aplicando...' : 'Aplicar Reorganização'}
+          {isApplying ? 'Aplicando...' : 'Aplicar reorganização'}
         </Button>
       </DialogActions>
     </Dialog>

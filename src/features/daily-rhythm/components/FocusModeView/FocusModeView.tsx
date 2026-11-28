@@ -1,19 +1,21 @@
 'use client';
 
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import PauseRoundedIcon from '@mui/icons-material/PauseRounded';
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
+import PauseOutlinedIcon from '@mui/icons-material/PauseOutlined';
+import PlayArrowOutlinedIcon from '@mui/icons-material/PlayArrowOutlined';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import Chip from '@mui/material/Chip';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import React, { useState } from 'react';
+import { KokyuBreathTimer } from '@/design-system/components';
 import { themePalette } from '@/design-system/theme/useThemePalette';
 import { useFocusSession } from '../../hooks/useFocusSession';
 
@@ -69,18 +71,19 @@ export function FocusModeView() {
       {!activeSession ? (
         <Box
           sx={(theme) => ({
-            p: 4,
-            borderRadius: 3,
+            p: { xs: 6, sm: 8 },
+            borderRadius: 4,
+            textAlign: 'start',
             backgroundColor: themePalette(theme).kokyu.surface.primary,
-            border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
+            border: `1px solid ${themePalette(theme).kokyu.border.default}`,
           })}
         >
-          <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>
-            Modo de Foco
+          <Typography variant="h3" component="h2" sx={{ mb: 1 }}>
+            Modo de foco
           </Typography>
           <Typography
             variant="body2"
-            sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary, mb: 4 })}
+            sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary, mb: 6 })}
           >
             Escolha uma atividade e mergulhe em um bloco de concentração sem distrações.
           </Typography>
@@ -96,18 +99,28 @@ export function FocusModeView() {
                 size="medium"
               />
 
-              <Stack direction="row" spacing={1} sx={{ justifyContent: 'center' }}>
+              <ToggleButtonGroup
+                exclusive
+                value={durationMinutes}
+                onChange={(_, value: number | null) => {
+                  if (value) setDurationMinutes(value);
+                }}
+                aria-label="Duração do bloco"
+                sx={{ alignSelf: 'flex-start' }}
+              >
                 {[15, 25, 45, 60].map((mins) => (
-                  <Chip
+                  <ToggleButton
                     key={mins}
-                    label={`${mins} min`}
-                    clickable
-                    color={durationMinutes === mins ? 'primary' : 'default'}
-                    onClick={() => setDurationMinutes(mins)}
-                    sx={{ px: 1, fontWeight: 600 }}
-                  />
+                    value={mins}
+                    sx={{
+                      fontFamily: 'var(--font-kokyu-mono)',
+                      fontVariantNumeric: 'tabular-nums',
+                    }}
+                  >
+                    {mins} min
+                  </ToggleButton>
                 ))}
-              </Stack>
+              </ToggleButtonGroup>
 
               <Button
                 type="submit"
@@ -115,9 +128,8 @@ export function FocusModeView() {
                 color="primary"
                 size="large"
                 disabled={!taskTitle.trim()}
-                sx={{ textTransform: 'none', py: 1.5, fontWeight: 700 }}
               >
-                Começar Sessão de Foco
+                Começar sessão de foco
               </Button>
             </Stack>
           </Box>
@@ -125,43 +137,49 @@ export function FocusModeView() {
       ) : (
         <Box
           sx={(theme) => ({
-            p: { xs: 3, md: 5 },
-            borderRadius: 3,
+            p: { xs: 6, md: 10 },
+            borderRadius: 4,
             backgroundColor: themePalette(theme).kokyu.surface.primary,
-            border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
+            border: `1px solid ${themePalette(theme).kokyu.border.default}`,
           })}
         >
-          <Chip
-            label={activeSession.status === 'paused' ? 'Pausado' : 'Foco Ativo'}
-            color={activeSession.status === 'paused' ? 'warning' : 'primary'}
-            size="small"
-            sx={{ fontWeight: 700, mb: 2 }}
-          />
+          <Typography
+            variant="body2"
+            sx={(theme) => ({
+              color:
+                activeSession.status === 'paused'
+                  ? themePalette(theme).kokyu.feedback.warning
+                  : themePalette(theme).kokyu.text.secondary,
+              mb: 1,
+            })}
+          >
+            {activeSession.status === 'paused' ? 'Pausado' : 'Foco ativo'}
+          </Typography>
 
-          <Typography variant="h5" sx={{ fontWeight: 700, mb: 3 }}>
+          <Typography variant="h3" component="h2" sx={{ mb: 8 }}>
             {activeSession.title}
           </Typography>
 
-          {/* Big Timer Display */}
-          <Box sx={{ position: 'relative', display: 'inline-flex', mb: 4 }}>
-            <Box
-              sx={(theme) => ({
-                width: 220,
-                height: 220,
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                border: `6px solid ${themePalette(theme).kokyu.action.primary}`,
-                boxShadow: theme.shadows[2],
-              })}
-            >
-              <Typography variant="h3" sx={{ fontWeight: 800, letterSpacing: 2 }}>
-                {activeSession.mode === 'countdown'
+          <Box sx={{ display: 'flex', justifyContent: 'center', mb: 8 }}>
+            <KokyuBreathTimer
+              time={
+                activeSession.mode === 'countdown'
                   ? formatTimer(remainingSeconds)
-                  : formatTimer(elapsedSeconds)}
-              </Typography>
-            </Box>
+                  : formatTimer(elapsedSeconds)
+              }
+              progress={
+                activeSession.mode === 'countdown' && activeSession.plannedDuration > 0
+                  ? elapsedSeconds / (activeSession.plannedDuration * 60)
+                  : undefined
+              }
+              running={activeSession.status === 'active'}
+              caption={
+                activeSession.mode === 'countdown'
+                  ? `de ${activeSession.plannedDuration} min`
+                  : 'em andamento'
+              }
+              ariaLabel={activeSession.mode === 'countdown' ? 'Tempo restante' : 'Tempo decorrido'}
+            />
           </Box>
 
           {/* Primary Controls */}
@@ -176,9 +194,9 @@ export function FocusModeView() {
             {activeSession.status === 'active' ? (
               <Button
                 variant="contained"
-                color="warning"
+                color="primary"
                 size="large"
-                startIcon={<PauseRoundedIcon />}
+                startIcon={<PauseOutlinedIcon />}
                 onClick={pauseSession}
                 sx={{ textTransform: 'none', px: 3 }}
               >
@@ -189,7 +207,7 @@ export function FocusModeView() {
                 variant="contained"
                 color="primary"
                 size="large"
-                startIcon={<PlayArrowRoundedIcon />}
+                startIcon={<PlayArrowOutlinedIcon />}
                 onClick={resumeSession}
                 sx={{ textTransform: 'none', px: 3 }}
               >
@@ -198,10 +216,9 @@ export function FocusModeView() {
             )}
 
             <Button
-              variant="contained"
-              color="success"
+              variant="outlined"
               size="large"
-              startIcon={<CheckCircleRoundedIcon />}
+              startIcon={<CheckCircleOutlinedIcon />}
               onClick={() => setCompleteOpen(true)}
               sx={{ textTransform: 'none', px: 3 }}
             >
@@ -272,7 +289,7 @@ export function FocusModeView() {
         maxWidth="xs"
         fullWidth
       >
-        <DialogTitle sx={{ fontWeight: 700 }}>Anotar Interrupção</DialogTitle>
+        <DialogTitle sx={{ fontWeight: 500 }}>Anotar interrupção</DialogTitle>
         <DialogContent>
           <TextField
             autoFocus
@@ -301,10 +318,10 @@ export function FocusModeView() {
 
       {/* Complete Dialog */}
       <Dialog open={completeOpen} onClose={() => setCompleteOpen(false)} maxWidth="xs" fullWidth>
-        <DialogTitle sx={{ fontWeight: 700 }}>Concluir Sessão de Foco</DialogTitle>
+        <DialogTitle sx={{ fontWeight: 500 }}>Concluir sessão de foco</DialogTitle>
         <DialogContent>
           <Typography variant="caption" sx={{ mb: 2, display: 'block' }}>
-            Parabéns pelo bloco de foco! Deseja salvar alguma reflexão ou nota sobre esta sessão?
+            Bloco de foco concluído. Quer salvar alguma reflexão ou nota sobre esta sessão?
           </Typography>
           <TextField
             label="Nota da sessão (opcional)"
@@ -327,7 +344,7 @@ export function FocusModeView() {
               setCompleteOpen(false);
             }}
           >
-            Salvar e Concluir
+            Salvar e concluir
           </Button>
         </DialogActions>
       </Dialog>

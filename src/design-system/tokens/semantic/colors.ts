@@ -3,9 +3,9 @@ import {
   hinokami,
   kaminari,
   mizu,
-  neutral,
-  nichirin,
-  tanjiro,
+  signal,
+  sumi,
+  washi,
   type ColorScale,
 } from '../primitives/colors';
 
@@ -30,6 +30,8 @@ export interface SemanticColorTokens {
   text: {
     primary: string;
     secondary: string;
+    /** Meta, captions, counts — still ≥ 4.5:1 on the page background. */
+    muted: string;
     disabled: string;
     inverse: string;
   };
@@ -44,6 +46,8 @@ export interface SemanticColorTokens {
     primaryHover: string;
     primaryActive: string;
     primaryContrast: string;
+    /** The accent used as ink (links, the selected tab label) — tuned for text contrast, not fills. */
+    primaryText: string;
     secondary: string;
     secondaryHover: string;
     secondaryActive: string;
@@ -66,99 +70,103 @@ export interface SemanticColorTokens {
 
 export const darkColorTokens: SemanticColorTokens = {
   background: {
-    default: nichirin[950],
-    paper: nichirin[900],
-    subtle: nichirin[800],
-    elevated: nichirin[700],
+    default: sumi[950],
+    paper: sumi[900],
+    subtle: sumi[800],
+    elevated: sumi[800],
   },
   surface: {
-    primary: nichirin[900],
-    secondary: nichirin[800],
-    inverse: neutral[0],
+    primary: sumi[900],
+    secondary: sumi[800],
+    inverse: sumi[50],
   },
   text: {
-    primary: neutral[50],
-    secondary: neutral[300],
-    disabled: nichirin[400],
-    inverse: nichirin[950],
+    primary: sumi[50],
+    secondary: sumi[300],
+    muted: sumi[400],
+    disabled: sumi[500],
+    inverse: sumi[950],
   },
   border: {
-    default: nichirin[700],
-    subtle: nichirin[800],
-    strong: nichirin[500],
+    default: 'rgba(236, 237, 239, 0.10)',
+    subtle: 'rgba(236, 237, 239, 0.06)',
+    strong: 'rgba(236, 237, 239, 0.20)',
     focus: hinokami[400],
   },
   action: {
-    primary: hinokami[500],
-    primaryHover: hinokami[400],
-    primaryActive: hinokami[600],
-    primaryContrast: neutral[0],
-    secondary: fuji[500],
-    secondaryHover: fuji[400],
-    secondaryActive: fuji[600],
-    secondaryContrast: neutral[0],
-    disabled: nichirin[500],
-    disabledBackground: nichirin[700],
+    primary: hinokami[400],
+    primaryHover: hinokami[300],
+    primaryActive: hinokami[500],
+    primaryContrast: sumi[1000],
+    primaryText: hinokami[400],
+    secondary: sumi[50],
+    secondaryHover: sumi[100],
+    secondaryActive: sumi[200],
+    secondaryContrast: sumi[950],
+    disabled: sumi[500],
+    disabledBackground: sumi[800],
   },
   feedback: {
-    success: tanjiro[400],
+    success: signal.successDark,
     warning: kaminari[400],
-    error: hinokami[400],
-    info: mizu[400],
+    error: signal.errorDark,
+    info: mizu[300],
   },
   icon: {
-    primary: neutral[50],
-    secondary: neutral[300],
-    disabled: nichirin[500],
+    primary: sumi[50],
+    secondary: sumi[400],
+    disabled: sumi[600],
   },
 } as const;
 
 export const lightColorTokens: SemanticColorTokens = {
   background: {
-    default: neutral[0],
-    paper: neutral[0],
-    subtle: neutral[50],
-    elevated: neutral[0],
+    default: washi[50],
+    paper: washi[0],
+    subtle: washi[100],
+    elevated: washi[0],
   },
   surface: {
-    primary: neutral[0],
-    secondary: neutral[50],
-    inverse: nichirin[950],
+    primary: washi[0],
+    secondary: washi[100],
+    inverse: washi[900],
   },
   text: {
-    primary: nichirin[950],
-    secondary: neutral[600],
-    disabled: neutral[400],
-    inverse: neutral[0],
+    primary: washi[900],
+    secondary: washi[600],
+    muted: washi[500],
+    disabled: washi[400],
+    inverse: washi[0],
   },
   border: {
-    default: neutral[200],
-    subtle: neutral[100],
-    strong: neutral[400],
+    default: 'rgba(24, 24, 27, 0.10)',
+    subtle: 'rgba(24, 24, 27, 0.06)',
+    strong: 'rgba(24, 24, 27, 0.22)',
     focus: hinokami[600],
   },
   action: {
-    primary: hinokami[500],
-    primaryHover: hinokami[600],
-    primaryActive: hinokami[700],
-    primaryContrast: neutral[0],
-    secondary: fuji[500],
-    secondaryHover: fuji[600],
-    secondaryActive: fuji[700],
-    secondaryContrast: neutral[0],
-    disabled: neutral[400],
-    disabledBackground: neutral[200],
+    primary: hinokami[600],
+    primaryHover: hinokami[700],
+    primaryActive: hinokami[800],
+    primaryContrast: washi[0],
+    primaryText: hinokami[700],
+    secondary: washi[900],
+    secondaryHover: washi[800],
+    secondaryActive: washi[950],
+    secondaryContrast: washi[0],
+    disabled: washi[400],
+    disabledBackground: washi[100],
   },
   feedback: {
-    success: tanjiro[600],
+    success: signal.successLight,
     warning: kaminari[700],
-    error: hinokami[600],
+    error: signal.errorLight,
     info: mizu[600],
   },
   icon: {
-    primary: neutral[800],
-    secondary: neutral[500],
-    disabled: neutral[300],
+    primary: washi[800],
+    secondary: washi[500],
+    disabled: washi[300],
   },
 } as const;
 
@@ -181,13 +189,42 @@ export type ContrastMode = 'normal' | 'high';
 
 const ACCENT_FAMILIES: Record<AccentStyle, ColorScale> = { hinokami, mizu, fuji, kaminari };
 
-/** Kaminari (yellow) reads poorly with white text at the 500/600 weights the other three accents use with white fine. */
-const ACCENT_ON_COLOR_TEXT: Record<AccentStyle, string> = {
-  hinokami: neutral[0],
-  mizu: neutral[0],
-  fuji: neutral[0],
-  kaminari: nichirin[950],
-};
+/**
+ * Every accent follows one rule so text on it stays ≥ 4.5:1: on dark the
+ * light 400 tone carries dark ink; on light the deep 600 tone carries
+ * white — except Kaminari (yellow), which is too light for white at any
+ * usable weight and keeps dark ink with its 400/500 tones.
+ */
+function accentAction(scheme: ColorScheme, accent: AccentStyle, family: ColorScale) {
+  if (scheme === 'dark') {
+    return {
+      primary: family[400],
+      primaryHover: family[300],
+      primaryActive: family[500],
+      primaryContrast: sumi[1000],
+      primaryText: family[400],
+      focus: family[400],
+    };
+  }
+  if (accent === 'kaminari') {
+    return {
+      primary: family[400],
+      primaryHover: family[300],
+      primaryActive: family[500],
+      primaryContrast: washi[900],
+      primaryText: family[800],
+      focus: family[700],
+    };
+  }
+  return {
+    primary: family[600],
+    primaryHover: family[700],
+    primaryActive: family[800],
+    primaryContrast: washi[0],
+    primaryText: family[700],
+    focus: family[600],
+  };
+}
 
 /**
  * Builds the theme's semantic tokens for a given color scheme, accent
@@ -204,22 +241,12 @@ export function getThemeSemanticTokens(
   contrast: ContrastMode,
 ): SemanticColorTokens {
   const base = semanticColors[scheme];
-  const family = ACCENT_FAMILIES[accent];
-  const onAccentText = ACCENT_ON_COLOR_TEXT[accent];
+  const { focus, ...accentTokens } = accentAction(scheme, accent, ACCENT_FAMILIES[accent]);
 
   const accented: SemanticColorTokens = {
     ...base,
-    border: {
-      ...base.border,
-      focus: scheme === 'dark' ? family[400] : family[600],
-    },
-    action: {
-      ...base.action,
-      primary: family[500],
-      primaryHover: scheme === 'dark' ? family[400] : family[600],
-      primaryActive: scheme === 'dark' ? family[600] : family[700],
-      primaryContrast: onAccentText,
-    },
+    border: { ...base.border, focus },
+    action: { ...base.action, ...accentTokens },
   };
 
   if (contrast === 'normal') return accented;
@@ -236,7 +263,8 @@ export function getThemeSemanticTokens(
     },
     text: {
       ...accented.text,
-      secondary: scheme === 'dark' ? neutral[50] : nichirin[950],
+      secondary: scheme === 'dark' ? sumi[100] : washi[800],
+      muted: scheme === 'dark' ? sumi[300] : washi[600],
     },
   };
 }

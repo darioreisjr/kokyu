@@ -1,7 +1,7 @@
 'use client';
 
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import FitnessCenterRoundedIcon from '@mui/icons-material/FitnessCenterRounded';
+import FitnessCenterOutlinedIcon from '@mui/icons-material/FitnessCenterOutlined';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
@@ -57,7 +57,7 @@ export function ExerciseLibraryPage() {
         sx={{ justifyContent: 'space-between', alignItems: { sm: 'flex-end' } }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="displaySmall" component="h1">
+          <Typography variant="h2" component="h1">
             Exercícios
           </Typography>
           <Typography
@@ -98,7 +98,7 @@ export function ExerciseLibraryPage() {
         <Alert severity="error">Não foi possível carregar os exercícios.</Alert>
       ) : visibleExercises.length === 0 ? (
         <EmptyState
-          icon={FitnessCenterRoundedIcon}
+          icon={FitnessCenterOutlinedIcon}
           title="Nenhum exercício encontrado."
           description="Tente ajustar os filtros ou crie um exercício personalizado."
           action={

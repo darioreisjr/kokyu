@@ -31,23 +31,28 @@ export interface GetHomeSnapshotOptions {
 }
 
 const QUICK_ACTIONS: HomeQuickAction[] = [
-  { id: 'new-mission', label: 'Nova Missão', icon: 'AssignmentRounded', href: '/app/missoes' },
-  { id: 'log-habit', label: 'Registrar Hábito', icon: 'AutorenewRounded', href: '/app/habitos' },
+  { id: 'new-mission', label: 'Nova missão', icon: 'AssignmentOutlined', href: '/app/missoes' },
+  { id: 'log-habit', label: 'Registrar hábito', icon: 'AutorenewOutlined', href: '/app/habitos' },
   {
     id: 'plan-training',
-    label: 'Planejar Treino',
-    icon: 'FitnessCenterRounded',
+    label: 'Planejar treino',
+    icon: 'FitnessCenterOutlined',
     href: '/app/treinamento',
   },
-  { id: 'add-meal', label: 'Adicionar Refeição', icon: 'RestaurantRounded', href: '/app/nutricao' },
+  {
+    id: 'add-meal',
+    label: 'Adicionar refeição',
+    icon: 'RestaurantOutlined',
+    href: '/app/nutricao',
+  },
   {
     id: 'save-for-later',
-    label: 'Guardar para Depois',
-    icon: 'MovieRounded',
+    label: 'Guardar para depois',
+    icon: 'MovieOutlined',
     href: '/app/tempo-livre',
   },
-  { id: 'new-goal', label: 'Nova Meta', icon: 'TrackChangesRounded', href: '/app/metas' },
-  { id: 'new-entry', label: 'Novo Compromisso', icon: 'EventRounded', href: '/app/ritmo-diario' },
+  { id: 'new-goal', label: 'Nova meta', icon: 'TrackChangesOutlined', href: '/app/metas' },
+  { id: 'new-entry', label: 'Novo compromisso', icon: 'EventOutlined', href: '/app/ritmo-diario' },
 ];
 
 /**

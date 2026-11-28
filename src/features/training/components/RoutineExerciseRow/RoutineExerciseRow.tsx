@@ -4,8 +4,8 @@ import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import ArrowDownwardRoundedIcon from '@mui/icons-material/ArrowDownwardRounded';
 import ArrowUpwardRoundedIcon from '@mui/icons-material/ArrowUpwardRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
-import ContentCopyRoundedIcon from '@mui/icons-material/ContentCopyRounded';
-import LinkRoundedIcon from '@mui/icons-material/LinkRounded';
+import ContentCopyOutlinedIcon from '@mui/icons-material/ContentCopyOutlined';
+import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 import Box from '@mui/material/Box';
 import FormControl from '@mui/material/FormControl';
 import IconButton from '@mui/material/IconButton';
@@ -90,7 +90,7 @@ export function RoutineExerciseRow({
       >
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           {isGrouped ? (
-            <LinkRoundedIcon fontSize="small" aria-label="Faz parte de um superset" />
+            <LinkOutlinedIcon fontSize="small" aria-label="Faz parte de um superset" />
           ) : null}
           <Typography variant="labelLarge" component="p">
             {exerciseName}
@@ -114,7 +114,7 @@ export function RoutineExerciseRow({
             <ArrowDownwardRoundedIcon fontSize="small" />
           </IconButton>
           <IconButton size="small" aria-label="Duplicar exercício" onClick={onDuplicate}>
-            <ContentCopyRoundedIcon fontSize="small" />
+            <ContentCopyOutlinedIcon fontSize="small" />
           </IconButton>
           <IconButton size="small" aria-label="Remover exercício" onClick={onRemove}>
             <CloseRoundedIcon fontSize="small" />

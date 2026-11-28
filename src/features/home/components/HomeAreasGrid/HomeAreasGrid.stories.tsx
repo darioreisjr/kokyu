@@ -32,7 +32,7 @@ const habits: HomeProviderResult<HabitHomeProjection> = {
     next: {
       id: 'h1',
       name: 'Beber água',
-      icon: 'WaterDropRounded',
+      icon: 'WaterDropOutlined',
       timeOfDay: 'afternoon',
       isCompleted: false,
       canQuickComplete: true,

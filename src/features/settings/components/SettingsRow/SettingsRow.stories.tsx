@@ -1,4 +1,4 @@
-import PaletteRoundedIcon from '@mui/icons-material/PaletteRounded';
+import PaletteOutlinedIcon from '@mui/icons-material/PaletteOutlined';
 import Box from '@mui/material/Box';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { useState } from 'react';
@@ -32,7 +32,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    icon: PaletteRoundedIcon,
+    icon: PaletteOutlinedIcon,
   },
 };
 

@@ -3,15 +3,15 @@ import { fontWeight } from '../primitives/typography';
 
 export const buttonTokens = {
   height: {
-    sm: '36px',
-    md: '48px',
-    lg: '56px',
+    sm: '32px',
+    md: '40px',
+    lg: '48px',
   },
   paddingX: {
-    sm: '16px',
-    md: '24px',
-    lg: '32px',
+    sm: '12px',
+    md: '16px',
+    lg: '20px',
   },
-  radius: borderRadius.lg,
-  fontWeight: fontWeight.semibold,
+  radius: borderRadius.md,
+  fontWeight: fontWeight.medium,
 } as const;

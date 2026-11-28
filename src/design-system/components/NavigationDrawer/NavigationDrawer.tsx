@@ -1,12 +1,13 @@
 'use client';
 
-import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
+import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
 import Divider from '@mui/material/Divider';
 import Drawer from '@mui/material/Drawer';
 import List from '@mui/material/List';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
+import { sumi } from '../../tokens/primitives/colors';
 import { darkColorTokens } from '../../tokens/semantic/colors';
 import type { AppShellUser } from '../KokyuAppShell/AppShellUser';
 import { KokyuAvatar } from '../KokyuAvatar/KokyuAvatar';
@@ -57,7 +58,8 @@ export function NavigationDrawer({
           sx: {
             width: 280,
             maxWidth: '85vw',
-            backgroundColor: darkColorTokens.background.default,
+            backgroundColor: sumi[1000],
+            color: darkColorTokens.text.primary,
             paddingTop: 'env(safe-area-inset-top)',
             paddingBottom: 'env(safe-area-inset-bottom)',
           },
@@ -88,7 +90,16 @@ export function NavigationDrawer({
         {user ? <Divider sx={{ borderColor: darkColorTokens.border.subtle }} /> : null}
 
         <nav aria-label="Navegação principal" style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
-          <List component="div" sx={{ paddingInline: 1.5 }}>
+          <List
+            component="div"
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '2px',
+              paddingInline: 1.5,
+              paddingBlock: 1,
+            }}
+          >
             {items.map((item) => (
               <NavigationItem
                 key={item.id}
@@ -105,7 +116,16 @@ export function NavigationDrawer({
 
         <div style={{ flexShrink: 0 }}>
           <Divider sx={{ borderColor: darkColorTokens.border.subtle }} />
-          <List component="div" sx={{ paddingInline: 1.5, paddingBlock: 1 }}>
+          <List
+            component="div"
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '2px',
+              paddingInline: 1.5,
+              paddingBlock: 1.5,
+            }}
+          >
             {bottomItems.map((item) => (
               <NavigationItem
                 key={item.id}
@@ -117,7 +137,7 @@ export function NavigationDrawer({
                 locked={item.locked}
               />
             ))}
-            <NavigationItem icon={LogoutRoundedIcon} label={logoutLabel} onClick={handleLogout} />
+            <NavigationItem icon={LogoutOutlinedIcon} label={logoutLabel} onClick={handleLogout} />
           </List>
         </div>
       </Stack>

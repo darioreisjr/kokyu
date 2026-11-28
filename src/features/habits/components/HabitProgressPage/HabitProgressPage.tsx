@@ -9,7 +9,7 @@ import Grid from '@mui/material/Grid';
 import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
+import TrendingUpOutlinedIcon from '@mui/icons-material/TrendingUpOutlined';
 
 import { themePalette } from '@/design-system/theme/useThemePalette';
 import { useHabitAnalytics } from '../../hooks/useHabitAnalytics';
@@ -30,8 +30,8 @@ export function HabitProgressPage() {
     <Container maxWidth="lg" sx={{ py: 3 }}>
       <Stack spacing={3}>
         <Stack spacing={0.5}>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
-            Progresso & Análise de Consistência
+          <Typography variant="h2" component="h1">
+            Progresso e consistência
           </Typography>
           <Typography variant="body1" color="text.secondary">
             Métricas de longo prazo, ritmo semanal, distribuição por áreas e insights de
@@ -49,8 +49,8 @@ export function HabitProgressPage() {
                     Consistência Geral (30d)
                   </Typography>
                   <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-                    <TrendingUpRoundedIcon color="primary" />
-                    <Typography variant="h4" sx={{ fontWeight: 700 }}>
+                    <TrendingUpOutlinedIcon sx={{ fontSize: 18 }} color="action" />
+                    <Typography variant="h4" sx={{ fontWeight: 500 }}>
                       {analytics.overallConsistency}%
                     </Typography>
                   </Stack>
@@ -67,9 +67,9 @@ export function HabitProgressPage() {
               <CardContent>
                 <Stack spacing={0.5}>
                   <Typography variant="caption" color="text.secondary">
-                    Hábitos no Trilho
+                    Hábitos no trilho
                   </Typography>
-                  <Typography variant="h4" sx={{ fontWeight: 700 }}>
+                  <Typography variant="h4" sx={{ fontWeight: 500 }}>
                     {analytics.habitsOnTrackCount}
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -85,9 +85,9 @@ export function HabitProgressPage() {
               <CardContent>
                 <Stack spacing={0.5}>
                   <Typography variant="caption" color="text.secondary">
-                    Hábitos Ativos
+                    Hábitos ativos
                   </Typography>
-                  <Typography variant="h4" sx={{ fontWeight: 700 }}>
+                  <Typography variant="h4" sx={{ fontWeight: 500 }}>
                     {analytics.activeHabitsCount}
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -103,9 +103,9 @@ export function HabitProgressPage() {
               <CardContent>
                 <Stack spacing={0.5}>
                   <Typography variant="caption" color="text.secondary">
-                    Total de Execuções
+                    Total de execuções
                   </Typography>
-                  <Typography variant="h4" sx={{ fontWeight: 700 }}>
+                  <Typography variant="h4" sx={{ fontWeight: 500 }}>
                     {analytics.totalExecutionsInPeriod}
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
@@ -121,8 +121,8 @@ export function HabitProgressPage() {
         <Card variant="outlined" sx={{ borderRadius: 3, p: 2 }}>
           <CardContent>
             <Stack spacing={2.5}>
-              <Typography variant="h5" sx={{ fontWeight: 600 }}>
-                Ritmo Semanal
+              <Typography variant="h5" sx={{ fontWeight: 500 }}>
+                Ritmo semanal
               </Typography>
               <Typography variant="body2" color="text.secondary">
                 Percentual médio de cumprimento dos hábitos em cada dia da semana nas últimas 4
@@ -140,10 +140,10 @@ export function HabitProgressPage() {
                         backgroundColor: themePalette(theme).kokyu.surface.secondary,
                       })}
                     >
-                      <Typography variant="caption" sx={{ fontWeight: 600 }}>
+                      <Typography variant="caption" sx={{ fontWeight: 500 }}>
                         {day.label}
                       </Typography>
-                      <Typography variant="h5" sx={{ my: 1, fontWeight: 700 }}>
+                      <Typography variant="h5" sx={{ my: 1, fontWeight: 500 }}>
                         {day.completionRate}%
                       </Typography>
                       <Typography variant="caption" color="text.secondary">
@@ -161,7 +161,7 @@ export function HabitProgressPage() {
         <Card variant="outlined" sx={{ borderRadius: 3, p: 2 }}>
           <CardContent>
             <Stack spacing={2.5}>
-              <Typography variant="h5" sx={{ fontWeight: 600 }}>
+              <Typography variant="h5" sx={{ fontWeight: 500 }}>
                 Distribuição por Áreas da Vida
               </Typography>
 
@@ -180,14 +180,14 @@ export function HabitProgressPage() {
                         <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
                           <HabitAreaIcon area={item.area} size="small" />
                           <Box sx={{ flex: 1 }}>
-                            <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                            <Typography variant="subtitle1" sx={{ fontWeight: 500 }}>
                               {item.label}
                             </Typography>
                             <Typography variant="caption" color="text.secondary">
                               {item.count} {item.count === 1 ? 'hábito' : 'hábitos'}
                             </Typography>
                           </Box>
-                          <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                          <Typography variant="h6" sx={{ fontWeight: 500 }}>
                             {item.percentage}%
                           </Typography>
                         </Stack>

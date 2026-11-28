@@ -10,8 +10,8 @@ import Grid from '@mui/material/Grid';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import ArrowBackIosNewRoundedIcon from '@mui/icons-material/ArrowBackIosNewRounded';
-import ArrowForwardIosRoundedIcon from '@mui/icons-material/ArrowForwardIosRounded';
+import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined';
+import ArrowForwardIosOutlinedIcon from '@mui/icons-material/ArrowForwardIosOutlined';
 
 import { themePalette } from '@/design-system/theme/useThemePalette';
 import { useHabits } from '../../hooks/useHabits';
@@ -103,8 +103,8 @@ export function HabitCalendarPage() {
     <Container maxWidth="lg" sx={{ py: 3 }}>
       <Stack spacing={3}>
         <Stack spacing={0.5}>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
-            Calendário de Hábitos
+          <Typography variant="h2" component="h1">
+            Calendário de hábitos
           </Typography>
           <Typography variant="body1" color="text.secondary">
             Visão temporal detalhada e histórico de cada dia do mês.
@@ -121,16 +121,16 @@ export function HabitCalendarPage() {
                     direction="row"
                     sx={{ justifyContent: 'space-between', alignItems: 'center' }}
                   >
-                    <Typography variant="h5" sx={{ fontWeight: 700 }}>
+                    <Typography variant="h5" sx={{ fontWeight: 500 }}>
                       {MONTH_NAMES[currentMonth]} {currentYear}
                     </Typography>
 
                     <Stack direction="row" spacing={0.5}>
                       <IconButton onClick={handlePrevMonth} aria-label="Mês anterior" size="small">
-                        <ArrowBackIosNewRoundedIcon fontSize="small" />
+                        <ArrowBackIosNewOutlinedIcon fontSize="small" />
                       </IconButton>
                       <IconButton onClick={handleNextMonth} aria-label="Próximo mês" size="small">
-                        <ArrowForwardIosRoundedIcon fontSize="small" />
+                        <ArrowForwardIosOutlinedIcon fontSize="small" />
                       </IconButton>
                     </Stack>
                   </Stack>
@@ -140,7 +140,7 @@ export function HabitCalendarPage() {
                       <Grid key={name} size={1} sx={{ textAlign: 'center', py: 1 }}>
                         <Typography
                           variant="caption"
-                          sx={{ fontWeight: 600, color: 'text.secondary' }}
+                          sx={{ fontWeight: 500, color: 'text.secondary' }}
                         >
                           {name}
                         </Typography>
@@ -170,7 +170,8 @@ export function HabitCalendarPage() {
                                   ? themePalette(theme).kokyu.background.paper
                                   : themePalette(theme).kokyu.surface.secondary,
                               opacity: day.isCurrentMonth ? 1 : 0.4,
-                              transition: 'all 0.15s ease',
+                              transition:
+                                'background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1)',
                               '&:hover': {
                                 borderColor: themePalette(theme).kokyu.border.strong,
                               },
@@ -201,7 +202,7 @@ export function HabitCalendarPage() {
               <CardContent sx={{ p: 3 }}>
                 <Stack spacing={2.5}>
                   <Stack spacing={0.5}>
-                    <Typography variant="h5" sx={{ fontWeight: 700 }}>
+                    <Typography variant="h5" sx={{ fontWeight: 500 }}>
                       {selectedDate}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
@@ -209,7 +210,7 @@ export function HabitCalendarPage() {
                     </Typography>
                   </Stack>
 
-                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                  <Typography variant="body1" sx={{ fontWeight: 500 }}>
                     Hábitos do dia ({selectedDayOccurrences.length}):
                   </Typography>
 
@@ -228,7 +229,7 @@ export function HabitCalendarPage() {
                       >
                         <HabitAreaIcon area={occ.habit.area} size="small" />
                         <Box sx={{ flex: 1 }}>
-                          <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                          <Typography variant="body2" sx={{ fontWeight: 500 }}>
                             {occ.habit.name}
                           </Typography>
                           <Typography variant="caption" color="text.secondary">
@@ -244,7 +245,7 @@ export function HabitCalendarPage() {
                         <Chip
                           label={occ.status}
                           size="small"
-                          color={occ.status === 'completed' ? 'primary' : 'default'}
+                          color={occ.status === 'completed' ? 'success' : 'default'}
                         />
                       </Box>
                     ))}

@@ -1,4 +1,4 @@
-import RestaurantRoundedIcon from '@mui/icons-material/RestaurantRounded';
+import RestaurantOutlinedIcon from '@mui/icons-material/RestaurantOutlined';
 import Typography from '@mui/material/Typography';
 import type { HomeProviderResult, NutritionHomeProjection } from '@/shared/home/types';
 import { HomeAreaCardShell } from '../HomeAreaCardShell/HomeAreaCardShell';
@@ -20,7 +20,7 @@ export function HomeNutritionSummary({
   return (
     <HomeAreaCardShell
       title="Nutrição"
-      icon={RestaurantRoundedIcon}
+      icon={RestaurantOutlinedIcon}
       status={isLoading ? 'loading' : result.status}
       isEmpty={isEmpty}
       emptyMessage="Nenhuma refeição planejada hoje."

@@ -1,7 +1,7 @@
 'use client';
 
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import ErrorOutlineRoundedIcon from '@mui/icons-material/ErrorOutlineRounded';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
+import ErrorOutlineOutlinedIcon from '@mui/icons-material/ErrorOutlineOutlined';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
@@ -50,7 +50,7 @@ export function ResetPasswordForm({ hasValidSession }: ResetPasswordFormProps) {
   if (!hasValidSession) {
     return (
       <Stack spacing={3} role="status" sx={{ alignItems: 'center', textAlign: 'center' }}>
-        <ErrorOutlineRoundedIcon
+        <ErrorOutlineOutlinedIcon
           sx={(theme) => ({ fontSize: 48, color: themePalette(theme).kokyu.feedback.error })}
         />
         <Stack spacing={1}>
@@ -80,7 +80,7 @@ export function ResetPasswordForm({ hasValidSession }: ResetPasswordFormProps) {
   if (isSuccess) {
     return (
       <Stack spacing={3} role="status" sx={{ alignItems: 'center', textAlign: 'center' }}>
-        <CheckCircleRoundedIcon
+        <CheckCircleOutlinedIcon
           sx={(theme) => ({ fontSize: 48, color: themePalette(theme).kokyu.feedback.success })}
         />
         <Stack spacing={1}>

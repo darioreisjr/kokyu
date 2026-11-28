@@ -1,13 +1,17 @@
 'use client';
 
 import { motion } from 'motion/react';
+import type { ReactNode } from 'react';
 
 import { useEffectiveReducedMotion } from '@/design-system/providers/MotionPreferenceProvider';
 import type { ColorScale } from '@/design-system/tokens/primitives/colors';
 import { duration, motionEasing, msToSeconds } from '@/design-system/tokens/primitives/motion';
 
 export interface RecoveryOrbProps {
+  /** The ember's color family — kept on the wrapper as a data attribute for styling hooks and tests. */
   color: ColorScale;
+  /** The ink rings it settles (see `AuthVisualPanel`'s `InkRings`). */
+  children?: ReactNode;
   /**
    * Storybook-only override — `useReducedMotion()` caches its first
    * `matchMedia` read for the session (see `AuthTransition`), so a
@@ -17,36 +21,26 @@ export interface RecoveryOrbProps {
 }
 
 /**
- * Redraws the login visual panel's top-right orb for `/forgot-password`
- * with a one-shot "recompose" entrance: it starts smaller and dimmer —
- * as if the breathing rhythm had scattered — then settles into its
- * normal size, echoing "recuperar o ritmo" without introducing a new
- * visual language. The orb's continuous breathing loop (`kokyu-breathe`,
- * plain CSS, unchanged from the other auth screens) still runs
- * underneath; only this initial settle is Motion-driven.
+ * The `/forgot-password` variant of the auth panel's rings: a one-shot
+ * "recompose" entrance — they start a little smaller and fainter, as if
+ * the rhythm had scattered, then settle into place, echoing "recuperar o
+ * ritmo". It plays once and stops; nothing loops.
  */
-export function RecoveryOrb({ color, reducedMotion }: RecoveryOrbProps) {
+export function RecoveryOrb({ color, children, reducedMotion }: RecoveryOrbProps) {
   const shouldReduceMotion = useEffectiveReducedMotion(reducedMotion);
 
   return (
     <motion.div
-      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.6 }}
+      data-ember={color[400]}
+      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{
         duration: msToSeconds(shouldReduceMotion ? duration.normal : duration.slower),
         ease: motionEasing.enter,
       }}
-      style={{
-        position: 'absolute',
-        top: '8%',
-        insetInlineEnd: '-10%',
-        width: 380,
-        height: 380,
-        borderRadius: '50%',
-        background: `radial-gradient(circle, color-mix(in srgb, ${color[500]} 55%, transparent) 0%, transparent 70%)`,
-        filter: 'blur(2px)',
-        animation: 'kokyu-breathe 7s ease-in-out infinite',
-      }}
-    />
+      style={{ width: '100%', height: '100%' }}
+    >
+      {children}
+    </motion.div>
   );
 }

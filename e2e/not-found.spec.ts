@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
 
+import { SIGNED_OUT } from './fixtures/auth';
+
+// The public 404: signed out, its CTA leads to /login.
+test.use(SIGNED_OUT);
+
 test.describe('404 — Respiração Perdida', () => {
   test('shows the 404 page for an unknown route', async ({ page }) => {
     const response = await page.goto('/essa-rota-nao-existe');
@@ -9,9 +14,7 @@ test.describe('404 — Respiração Perdida', () => {
     await expect(
       page.getByRole('heading', { level: 2, name: 'Você saiu da rota de respiração' }),
     ).toBeVisible();
-    await expect(
-      page.getByText('Parece que esta missão levou você para um caminho que não existe.'),
-    ).toBeVisible();
+    await expect(page.getByText('Este endereço não existe no Kokyu.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Voltar ao início' })).toBeVisible();
   });
 

@@ -15,7 +15,7 @@ describe('HabitFormPage', () => {
     const user = userEvent.setup();
     render(<HabitFormPage />);
 
-    expect(screen.getByRole('heading', { name: 'Novo Hábito' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Novo hábito' })).toBeInTheDocument();
     expect(screen.getByText('O que você quer tornar consistente?')).toBeInTheDocument();
 
     const nameInput = screen.getByLabelText('Nome do hábito');

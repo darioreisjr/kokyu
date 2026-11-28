@@ -77,7 +77,7 @@ export function MissionListPage({
     <Container maxWidth="lg" sx={{ py: 3 }}>
       <Stack spacing={3}>
         <Stack spacing={0.5}>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
+          <Typography variant="h2" component="h1">
             {title}
           </Typography>
           {description && (

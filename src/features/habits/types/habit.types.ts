@@ -140,7 +140,7 @@ export interface Habit {
   endDate?: string; // "yyyy-MM-dd"
   priority?: HabitPriority;
   colorToken?: string;
-  icon: string; // e.g. "AutoStoriesRounded", "FitnessCenterRounded"
+  icon: string; // e.g. "AutoStoriesOutlined", "FitnessCenterOutlined"
   tags: string[];
   motivation?: string;
   cue?: string; // "Depois de..."

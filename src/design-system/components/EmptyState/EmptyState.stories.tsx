@@ -1,4 +1,4 @@
-import InventoryRoundedIcon from '@mui/icons-material/Inventory2Rounded';
+import InventoryOutlinedIcon from '@mui/icons-material/Inventory2Outlined';
 import Box from '@mui/material/Box';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
@@ -33,7 +33,7 @@ export const WithDescription: Story = {
 
 export const WithIconAndAction: Story = {
   args: {
-    icon: InventoryRoundedIcon,
+    icon: InventoryOutlinedIcon,
     description: 'Adicione o que você já tem em casa.',
     action: <KokyuButton variant="contained">Adicionar item</KokyuButton>,
   },

@@ -1,12 +1,12 @@
 'use client';
 
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
-import ContentCopyRoundedIcon from '@mui/icons-material/ContentCopyRounded';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
+import ContentCopyOutlinedIcon from '@mui/icons-material/ContentCopyOutlined';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
-import InventoryRoundedIcon from '@mui/icons-material/InventoryRounded';
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
+import InventoryOutlinedIcon from '@mui/icons-material/InventoryOutlined';
+import PlayArrowOutlinedIcon from '@mui/icons-material/PlayArrowOutlined';
 import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
 import Skeleton from '@mui/material/Skeleton';
@@ -117,7 +117,7 @@ export function RoutineDetailPage({ routineId }: RoutineDetailPageProps) {
         >
           <ArrowBackRoundedIcon />
         </IconButton>
-        <Typography variant="displaySmall" component="h1" sx={{ flexGrow: 1 }}>
+        <Typography variant="h2" component="h1" sx={{ flexGrow: 1 }}>
           {routine.name}
         </Typography>
         <IconButton
@@ -142,7 +142,7 @@ export function RoutineDetailPage({ routineId }: RoutineDetailPageProps) {
       <Stack direction="row" spacing={1.5} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
         <KokyuButton
           variant="contained"
-          startIcon={<PlayArrowRoundedIcon />}
+          startIcon={<PlayArrowOutlinedIcon />}
           onClick={() => startWorkout.requestStartRoutine(routine, exercises)}
         >
           Iniciar treino
@@ -151,13 +151,13 @@ export function RoutineDetailPage({ routineId }: RoutineDetailPageProps) {
           variant="outlined"
           component={NextLink}
           href={trainingRoutes.editRoutine(routineId)}
-          startIcon={<EditRoundedIcon />}
+          startIcon={<EditOutlinedIcon />}
         >
           Editar
         </KokyuButton>
         <KokyuButton
           variant="outlined"
-          startIcon={<ContentCopyRoundedIcon />}
+          startIcon={<ContentCopyOutlinedIcon />}
           onClick={handleDuplicate}
         >
           Duplicar
@@ -166,7 +166,7 @@ export function RoutineDetailPage({ routineId }: RoutineDetailPageProps) {
           <KokyuButton
             variant="text"
             color="error"
-            startIcon={<InventoryRoundedIcon />}
+            startIcon={<InventoryOutlinedIcon />}
             onClick={handleArchive}
           >
             Arquivar

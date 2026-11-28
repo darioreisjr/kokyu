@@ -1,9 +1,9 @@
 'use client';
 
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
-import PauseRoundedIcon from '@mui/icons-material/PauseRounded';
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import PauseOutlinedIcon from '@mui/icons-material/PauseOutlined';
+import PlayArrowOutlinedIcon from '@mui/icons-material/PlayArrowOutlined';
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
@@ -56,7 +56,7 @@ export function ProgramDetailPage({ programId }: ProgramDetailPageProps) {
         title="Programa não encontrado."
         action={
           <KokyuButton variant="contained" component={NextLink} href={trainingRoutes.programs}>
-            Voltar para Programas
+            Voltar para programas
           </KokyuButton>
         }
       />
@@ -91,12 +91,12 @@ export function ProgramDetailPage({ programId }: ProgramDetailPageProps) {
         <IconButton
           component={NextLink}
           href={trainingRoutes.programs}
-          aria-label="Voltar para Programas"
+          aria-label="Voltar para programas"
           size="small"
         >
           <ArrowBackRoundedIcon />
         </IconButton>
-        <Typography variant="displaySmall" component="h1" sx={{ flexGrow: 1 }}>
+        <Typography variant="h2" component="h1" sx={{ flexGrow: 1 }}>
           {program.name}
         </Typography>
         <Chip label={programStatusLabels[program.status]} />
@@ -120,28 +120,28 @@ export function ProgramDetailPage({ programId }: ProgramDetailPageProps) {
           variant="outlined"
           component={NextLink}
           href={trainingRoutes.editProgram(programId)}
-          startIcon={<EditRoundedIcon />}
+          startIcon={<EditOutlinedIcon />}
         >
           Editar
         </KokyuButton>
         {program.status === 'draft' ? (
           <KokyuButton
             variant="contained"
-            startIcon={<PlayArrowRoundedIcon />}
+            startIcon={<PlayArrowOutlinedIcon />}
             onClick={handleStart}
           >
             Iniciar programa
           </KokyuButton>
         ) : null}
         {program.status === 'active' ? (
-          <KokyuButton variant="outlined" startIcon={<PauseRoundedIcon />} onClick={handlePause}>
+          <KokyuButton variant="outlined" startIcon={<PauseOutlinedIcon />} onClick={handlePause}>
             Pausar
           </KokyuButton>
         ) : null}
         {program.status === 'paused' ? (
           <KokyuButton
             variant="contained"
-            startIcon={<PlayArrowRoundedIcon />}
+            startIcon={<PlayArrowOutlinedIcon />}
             onClick={handleResume}
           >
             Retomar

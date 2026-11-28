@@ -1,4 +1,4 @@
-import HomeRoundedIcon from '@mui/icons-material/HomeRounded';
+import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import Box from '@mui/material/Box';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
@@ -10,7 +10,7 @@ const meta = {
   component: NavigationItem,
   tags: ['autodocs'],
   args: {
-    icon: HomeRoundedIcon,
+    icon: HomeOutlinedIcon,
     label: 'Respiração',
     href: '/app',
   },

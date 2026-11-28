@@ -1,10 +1,10 @@
-import ChecklistRoundedIcon from '@mui/icons-material/ChecklistRounded';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import EqualizerRoundedIcon from '@mui/icons-material/EqualizerRounded';
-import FlagRoundedIcon from '@mui/icons-material/FlagRounded';
-import PercentRoundedIcon from '@mui/icons-material/PercentRounded';
-import RepeatRoundedIcon from '@mui/icons-material/RepeatRounded';
-import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
+import ChecklistOutlinedIcon from '@mui/icons-material/ChecklistOutlined';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
+import EqualizerOutlinedIcon from '@mui/icons-material/EqualizerOutlined';
+import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
+import PercentOutlinedIcon from '@mui/icons-material/PercentOutlined';
+import RepeatOutlinedIcon from '@mui/icons-material/RepeatOutlined';
+import TrendingUpOutlinedIcon from '@mui/icons-material/TrendingUpOutlined';
 import type { SvgIconProps } from '@mui/material/SvgIcon';
 import type { ComponentType } from 'react';
 
@@ -33,42 +33,42 @@ export const goalTypeOptionDefinitions: GoalTypeOptionDefinition[] = [
     label: 'Número',
     description: 'Um valor que sobe até (ou desce até) uma meta — livros lidos, km percorridos.',
     resultingType: 'numeric',
-    icon: TrendingUpRoundedIcon,
+    icon: TrendingUpOutlinedIcon,
   },
   {
     id: 'completion',
     label: 'Conclusão',
     description: 'Feito ou não feito — sem meio-termo.',
     resultingType: 'binary',
-    icon: CheckCircleRoundedIcon,
+    icon: CheckCircleOutlinedIcon,
   },
   {
     id: 'steps',
     label: 'Etapas',
     description: 'Dividida em marcos importantes.',
     resultingType: 'milestone',
-    icon: FlagRoundedIcon,
+    icon: FlagOutlinedIcon,
   },
   {
     id: 'consistency',
     label: 'Consistência',
     description: 'Repetir algo com regularidade — vezes por semana, por exemplo.',
     resultingType: 'consistency',
-    icon: RepeatRoundedIcon,
+    icon: RepeatOutlinedIcon,
   },
   {
     id: 'average',
     label: 'Média',
     description: 'Uma média a manter ao longo do tempo — minutos por dia, por exemplo.',
     resultingType: 'average',
-    icon: EqualizerRoundedIcon,
+    icon: EqualizerOutlinedIcon,
   },
   {
     id: 'percentage',
     label: 'Porcentagem',
     description: 'Um percentual a atingir — 90% de consistência, por exemplo.',
     resultingType: 'numeric',
-    icon: PercentRoundedIcon,
+    icon: PercentOutlinedIcon,
     presetUnit: 'percentage',
   },
   {
@@ -77,7 +77,7 @@ export const goalTypeOptionDefinitions: GoalTypeOptionDefinition[] = [
     description:
       'Para metas maiores: divida em alguns resultados concretos, cada um com sua própria medida.',
     resultingType: 'keyResult',
-    icon: ChecklistRoundedIcon,
+    icon: ChecklistOutlinedIcon,
   },
 ];
 

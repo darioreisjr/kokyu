@@ -7,7 +7,7 @@ export const missionHabitAdapter: HabitSourceAdapter = {
     {
       id: 'missions.dailyMissionCompleted',
       module: 'missions',
-      label: 'Missão do Dia Concluída',
+      label: 'Missão do dia concluída',
       unit: 'times',
       description: 'Disparado quando a missão diária é concluída.',
     },

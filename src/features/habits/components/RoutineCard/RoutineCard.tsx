@@ -7,8 +7,8 @@ import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import EditRoundedIcon from '@mui/icons-material/EditRounded';
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import PlayArrowOutlinedIcon from '@mui/icons-material/PlayArrowOutlined';
 import NextLink from 'next/link';
 
 import { KokyuButton } from '@/design-system/components';
@@ -45,7 +45,8 @@ export function RoutineCard({ routine, habits }: RoutineCardProps) {
         borderRadius: 3,
         borderColor: themePalette(theme).kokyu.border.default,
         backgroundColor: themePalette(theme).kokyu.background.paper,
-        transition: 'all 0.2s ease',
+        transition:
+          'background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1)',
         '&:hover': {
           borderColor: themePalette(theme).kokyu.border.strong,
         },
@@ -56,7 +57,7 @@ export function RoutineCard({ routine, habits }: RoutineCardProps) {
           <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <Stack spacing={0.5}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-                <Typography variant="h5" component="h2" sx={{ fontWeight: 600 }}>
+                <Typography variant="h5" component="h2" sx={{ fontWeight: 500 }}>
                   {routine.name}
                 </Typography>
                 <Chip label={timeLabel} size="small" variant="outlined" />
@@ -64,7 +65,6 @@ export function RoutineCard({ routine, habits }: RoutineCardProps) {
                   <Chip
                     label={`~${routine.estimatedDurationMinutes} min`}
                     size="small"
-                    color="primary"
                     variant="outlined"
                   />
                 )}
@@ -82,12 +82,12 @@ export function RoutineCard({ routine, habits }: RoutineCardProps) {
               size="small"
               aria-label={`Editar rotina ${routine.name}`}
             >
-              <EditRoundedIcon fontSize="small" />
+              <EditOutlinedIcon fontSize="small" />
             </IconButton>
           </Stack>
 
           <Stack spacing={1}>
-            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 500 }}>
               Sequência ({routineHabits.length} hábitos):
             </Typography>
             <Stack spacing={1}>
@@ -109,15 +109,17 @@ export function RoutineCard({ routine, habits }: RoutineCardProps) {
                     <Typography
                       variant="caption"
                       sx={(theme) => ({
-                        fontWeight: 700,
+                        fontWeight: 500,
                         width: 20,
                         height: 20,
                         borderRadius: '50%',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        backgroundColor: themePalette(theme).kokyu.action.primary,
-                        color: themePalette(theme).kokyu.text.inverse,
+                        fontFamily: 'var(--font-kokyu-mono)',
+                        backgroundColor: themePalette(theme).kokyu.background.paper,
+                        color: themePalette(theme).kokyu.text.secondary,
+                        border: `1px solid ${themePalette(theme).kokyu.border.default}`,
                       })}
                     >
                       {idx + 1}
@@ -139,11 +141,11 @@ export function RoutineCard({ routine, habits }: RoutineCardProps) {
           <KokyuButton
             component={NextLink}
             href={habitRoutes.routinePlayer(routine.id)}
-            variant="contained"
-            fullWidth
-            startIcon={<PlayArrowRoundedIcon />}
+            variant="outlined"
+            startIcon={<PlayArrowOutlinedIcon />}
+            sx={{ alignSelf: 'flex-start' }}
           >
-            Iniciar Rotina
+            Iniciar rotina
           </KokyuButton>
         </Stack>
       </CardContent>

@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import ArrowDownwardRoundedIcon from '@mui/icons-material/ArrowDownwardRounded';
 import ArrowUpwardRoundedIcon from '@mui/icons-material/ArrowUpwardRounded';
-import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import Autocomplete from '@mui/material/Autocomplete';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
@@ -220,7 +220,7 @@ export function RecipeForm({
                 onClick={() => ingredientFields.remove(index)}
                 sx={{ alignSelf: { xs: 'flex-end', sm: 'center' } }}
               >
-                <DeleteOutlineRoundedIcon fontSize="small" />
+                <DeleteOutlineOutlinedIcon fontSize="small" />
               </IconButton>
             </Stack>
           </Paper>
@@ -286,7 +286,7 @@ export function RecipeForm({
               onClick={() => stepFields.remove(index)}
               sx={{ marginTop: 0.5 }}
             >
-              <DeleteOutlineRoundedIcon fontSize="small" />
+              <DeleteOutlineOutlinedIcon fontSize="small" />
             </IconButton>
           </Stack>
         ))}

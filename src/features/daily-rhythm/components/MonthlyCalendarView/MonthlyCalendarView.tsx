@@ -78,7 +78,7 @@ export function MonthlyCalendarView() {
             <ChevronRightRoundedIcon />
           </IconButton>
 
-          <Typography variant="h6" sx={{ fontWeight: 700, ml: 1 }}>
+          <Typography variant="h6" sx={{ fontWeight: 500, ml: 1 }}>
             {capitalizedMonthTitle}
           </Typography>
         </Stack>
@@ -115,7 +115,7 @@ export function MonthlyCalendarView() {
                     variant="caption"
                     sx={(theme) => ({
                       color: themePalette(theme).kokyu.text.secondary,
-                      fontWeight: 700,
+                      fontWeight: 500,
                     })}
                   >
                     {adjustedName}
@@ -162,11 +162,12 @@ export function MonthlyCalendarView() {
                           ? palette.kokyu.action.primaryContrast
                           : inCurrentMonth
                             ? palette.kokyu.text.primary
-                            : palette.kokyu.text.disabled,
+                            : palette.kokyu.text.muted,
                         border: isSelected
                           ? `1px solid ${palette.kokyu.action.primary}`
                           : `1px solid ${palette.kokyu.border.subtle}`,
-                        transition: 'all 0.15s ease-in-out',
+                        transition:
+                          'background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1)',
                         '&:hover': {
                           borderColor: palette.kokyu.action.primary,
                         },
@@ -196,7 +197,7 @@ export function MonthlyCalendarView() {
               border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
             })}
           >
-            <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1.5 }}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 500, mb: 1.5 }}>
               Agenda de {format(fromDateKey(selectedDay), "d 'de' MMMM", { locale: ptBR })}
             </Typography>
 

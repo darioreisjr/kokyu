@@ -12,9 +12,7 @@ import { useEffectiveReducedMotion } from '@/design-system/providers/MotionPrefe
 import { themePalette } from '@/design-system/theme/useThemePalette';
 import { duration, motionEasing, msToSeconds } from '@/design-system/tokens/primitives/motion';
 
-import { BreathingOrb } from '../BreathingOrb/BreathingOrb';
-import { NichirinSlash } from '../NichirinSlash/NichirinSlash';
-import { ParticleField } from '../ParticleField/ParticleField';
+import { LostEmber } from '../LostEmber/LostEmber';
 
 export interface NotFoundAnimationProps {
   code: string;
@@ -35,7 +33,7 @@ export interface NotFoundAnimationProps {
 
 const containerVariants: Variants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.15, delayChildren: 0.05 } },
+  visible: { transition: { staggerChildren: 0.05 } },
 };
 
 /**
@@ -60,7 +58,7 @@ export function NotFoundAnimation({
   const shouldReduceMotion = useEffectiveReducedMotion(reducedMotion);
 
   const itemVariants: Variants = {
-    hidden: shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 },
+    hidden: shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 },
     visible: {
       opacity: 1,
       y: 0,
@@ -75,23 +73,22 @@ export function NotFoundAnimation({
           <Box
             sx={{
               position: 'relative',
-              width: { xs: 176, sm: 220, md: 260 },
-              height: { xs: 176, sm: 220, md: 260 },
+              width: { xs: 160, sm: 200 },
+              height: { xs: 160, sm: 200 },
             }}
           >
-            <ParticleField reducedMotion={shouldReduceMotion} />
-            <NichirinSlash reducedMotion={shouldReduceMotion} />
-            <BreathingOrb reducedMotion={shouldReduceMotion} />
+            <LostEmber reducedMotion={shouldReduceMotion} />
           </Box>
         </motion.div>
 
         <motion.div variants={itemVariants}>
           <Typography
             component="h1"
-            variant="displayLarge"
             sx={{
-              color: 'text.primary',
-              textShadow: `0 0 2px color-mix(in srgb, ${palette.primary.main} 55%, transparent), 0 0 18px color-mix(in srgb, ${palette.primary.main} 25%, transparent)`,
+              fontFamily: 'var(--font-kokyu-mono)',
+              fontSize: '0.875rem',
+              fontVariantNumeric: 'tabular-nums',
+              color: palette.kokyu.text.muted,
             }}
           >
             {code}
@@ -105,7 +102,7 @@ export function NotFoundAnimation({
         </motion.div>
 
         <motion.div variants={itemVariants}>
-          <Stack spacing={0.5} sx={{ maxWidth: 440 }}>
+          <Stack spacing={1} sx={{ maxWidth: 440 }}>
             <Typography variant="body1" sx={{ color: 'text.secondary' }}>
               {description}
             </Typography>
@@ -117,11 +114,7 @@ export function NotFoundAnimation({
           </Stack>
         </motion.div>
 
-        <motion.div
-          variants={itemVariants}
-          whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
-          whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-        >
+        <motion.div variants={itemVariants}>
           <KokyuButton component={NextLink} href={ctaHref} size="large">
             {ctaLabel}
           </KokyuButton>

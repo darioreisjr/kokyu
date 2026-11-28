@@ -1,8 +1,8 @@
 import { borderRadius, borderWidth } from '../primitives/borders';
 
 export const inputTokens = {
-  height: '52px',
-  radius: borderRadius.lg,
+  height: '48px',
+  radius: borderRadius.md,
   border: borderWidth.thin,
   focusRingWidth: '3px',
 } as const;

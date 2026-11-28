@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
 
+import { SIGNED_OUT } from './fixtures/auth';
+
+// Starts without a session: this spec covers public pages or logs in itself.
+test.use(SIGNED_OUT);
+
 test.describe('Login flow', () => {
   test('redirects the root route to /login', async ({ page }) => {
     await page.goto('/');
@@ -9,7 +14,7 @@ test.describe('Login flow', () => {
   test('shows the login form with its main fields and actions', async ({ page }) => {
     await page.goto('/login');
 
-    await expect(page.getByRole('heading', { name: 'Bem-vindo de volta' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Entrar no Kokyu' })).toBeVisible();
     await expect(page.getByLabel('E-mail')).toBeVisible();
     await expect(page.getByLabel('Senha', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Entrar' })).toBeVisible();

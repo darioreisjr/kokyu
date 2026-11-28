@@ -22,14 +22,14 @@ export function ScheduleAnalyticsCard({ analytics }: ScheduleAnalyticsCardProps)
         border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
       })}
     >
-      <Typography variant="h6" sx={{ fontWeight: 700, mb: 2 }}>
-        Análise do Uso do Tempo
+      <Typography variant="h6" sx={{ fontWeight: 500, mb: 2 }}>
+        Análise do uso do tempo
       </Typography>
 
       <Stack spacing={2.5}>
         {/* Tempo por Origem */}
         <Box>
-          <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, display: 'block' }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 500, mb: 1, display: 'block' }}>
             Distribuição por Área
           </Typography>
           <Stack spacing={1}>
@@ -42,7 +42,7 @@ export function ScheduleAnalyticsCard({ analytics }: ScheduleAnalyticsCardProps)
                     mb: 0.5,
                   }}
                 >
-                  <Typography variant="caption" sx={{ fontWeight: 600 }}>
+                  <Typography variant="caption" sx={{ fontWeight: 500 }}>
                     {src.label}
                   </Typography>
                   <Typography
@@ -70,8 +70,8 @@ export function ScheduleAnalyticsCard({ analytics }: ScheduleAnalyticsCardProps)
             backgroundColor: themePalette(theme).kokyu.background.subtle,
           })}
         >
-          <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 0.5, display: 'block' }}>
-            Sessões de Foco
+          <Typography variant="subtitle2" sx={{ fontWeight: 500, mb: 0.5, display: 'block' }}>
+            Sessões de foco
           </Typography>
           <Typography
             variant="caption"

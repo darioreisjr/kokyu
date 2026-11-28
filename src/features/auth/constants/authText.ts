@@ -4,7 +4,7 @@
  */
 export const authText = {
   login: {
-    title: 'Bem-vindo de volta',
+    title: 'Entrar no Kokyu',
     description: 'Respire fundo e continue de onde parou.',
     emailLabel: 'E-mail',
     passwordLabel: 'Senha',
@@ -23,8 +23,8 @@ export const authText = {
   },
   loginVisual: {
     eyebrow: 'Kokyu',
-    headline: 'Respire. Organize. Evolua.',
-    body: 'Um único lugar para equilibrar trabalho, estudos, saúde e rotina — no seu ritmo.',
+    headline: 'Trabalho, estudos, treino e rotina no mesmo ritmo',
+    body: 'Um único lugar para equilibrar o seu dia, sem pressa e sem ruído.',
   },
   createAccount: {
     title: 'Crie sua conta',
@@ -48,11 +48,11 @@ export const authText = {
   },
   createAccountVisual: {
     eyebrow: 'Kokyu',
-    headline: 'Sua rotina começa com uma respiração.',
+    headline: 'Sua rotina começa com uma respiração',
     body: 'Crie seu espaço e organize cada parte do seu dia.',
   },
   username: {
-    checking: 'Verificando username...',
+    checking: 'Verificando username',
     available: 'Username disponível',
     unavailable: 'Este username já está em uso',
     error: 'Não foi possível verificar o username agora',
@@ -88,7 +88,7 @@ export const authText = {
   },
   forgotPasswordVisual: {
     eyebrow: 'Kokyu',
-    headline: 'Encontre novamente o seu ritmo.',
+    headline: 'Encontre novamente o seu ritmo',
     body: 'Uma pequena pausa é suficiente para retomar sua respiração.',
   },
   resetPassword: {

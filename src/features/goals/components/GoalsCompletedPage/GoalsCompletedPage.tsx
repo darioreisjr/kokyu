@@ -1,6 +1,6 @@
 'use client';
 
-import EmojiEventsRoundedIcon from '@mui/icons-material/EmojiEventsRounded';
+import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import Alert from '@mui/material/Alert';
 import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
@@ -50,7 +50,7 @@ export function GoalsCompletedPage() {
   return (
     <Stack spacing={3}>
       <Stack spacing={0.5}>
-        <Typography variant="displaySmall" component="h1">
+        <Typography variant="h2" component="h1">
           Concluídas
         </Typography>
         <Typography
@@ -75,7 +75,7 @@ export function GoalsCompletedPage() {
       ) : null}
 
       {status === 'ready' && completedGoals.length === 0 ? (
-        <EmptyState icon={EmojiEventsRoundedIcon} title="Suas metas concluídas aparecerão aqui." />
+        <EmptyState icon={EmojiEventsOutlinedIcon} title="Suas metas concluídas aparecerão aqui." />
       ) : null}
 
       {status === 'ready' && completedGoals.length > 0 ? (

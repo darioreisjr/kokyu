@@ -1,6 +1,6 @@
 'use client';
 
-import ImageRoundedIcon from '@mui/icons-material/ImageRounded';
+import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -85,9 +85,9 @@ export function CoverImageField({ value, onChange, error }: CoverImageFieldProps
         })}
       >
         {!previewUrl ? (
-          <ImageRoundedIcon
+          <ImageOutlinedIcon
             aria-hidden="true"
-            sx={(theme) => ({ fontSize: 28, color: themePalette(theme).kokyu.text.disabled })}
+            sx={(theme) => ({ fontSize: 28, color: themePalette(theme).kokyu.text.muted })}
           />
         ) : null}
       </Box>

@@ -9,7 +9,7 @@ describe('habitService', () => {
 
   it('creates, reads, updates, and deletes habits', async () => {
     const created = await habitService.createHabit({
-      name: 'Novo Hábito de Teste',
+      name: 'Novo hábito de Teste',
       area: 'routine',
       direction: 'build',
       trackingType: 'binary',
@@ -22,7 +22,7 @@ describe('habitService', () => {
       reminders: [],
       timeOfDay: 'morning',
       startDate: '2026-01-01',
-      icon: 'CheckCircleRounded',
+      icon: 'CheckCircleOutlined',
       tags: [],
       source: 'manual',
       goalIds: [],
@@ -30,10 +30,10 @@ describe('habitService', () => {
     });
 
     expect(created.id).toBeDefined();
-    expect(created.name).toBe('Novo Hábito de Teste');
+    expect(created.name).toBe('Novo hábito de Teste');
 
     const fetched = await habitService.getHabit(created.id);
-    expect(fetched?.name).toBe('Novo Hábito de Teste');
+    expect(fetched?.name).toBe('Novo hábito de Teste');
 
     const updated = await habitService.updateHabit(created.id, {
       name: 'Nome Atualizado',

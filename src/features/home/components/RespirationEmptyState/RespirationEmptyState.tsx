@@ -1,4 +1,4 @@
-import SelfImprovementRoundedIcon from '@mui/icons-material/SelfImprovementRounded';
+import SelfImprovementOutlinedIcon from '@mui/icons-material/SelfImprovementOutlined';
 import Stack from '@mui/material/Stack';
 import { EmptyState, KokyuButton } from '@/design-system/components';
 
@@ -14,7 +14,7 @@ export interface RespirationEmptyStateProps {
 export function RespirationEmptyState({ onNavigate }: RespirationEmptyStateProps) {
   return (
     <EmptyState
-      icon={SelfImprovementRoundedIcon}
+      icon={SelfImprovementOutlinedIcon}
       title="Comece definindo o ritmo do seu dia."
       description="Adicione sua primeira Missão, Hábito ou Treino para ver a Respiração ganhar vida."
       action={
@@ -27,10 +27,10 @@ export function RespirationEmptyState({ onNavigate }: RespirationEmptyStateProps
             Criar primeira Missão
           </KokyuButton>
           <KokyuButton variant="outlined" onClick={() => onNavigate('/app/habitos')}>
-            Criar Hábito
+            Criar hábito
           </KokyuButton>
           <KokyuButton variant="outlined" onClick={() => onNavigate('/app/treinamento')}>
-            Planejar Treino
+            Planejar treino
           </KokyuButton>
           <KokyuButton variant="text" onClick={() => onNavigate('/app/ritmo-diario')}>
             Explorar Kokyu

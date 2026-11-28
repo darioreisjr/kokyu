@@ -70,7 +70,7 @@ export function SlotSuggestionDialog({
         }}
       >
         <Box>
-          <Typography variant="h6" sx={{ fontWeight: 700 }}>
+          <Typography variant="h6" sx={{ fontWeight: 500 }}>
             Preencher tempo livre
           </Typography>
           <Typography
@@ -123,7 +123,7 @@ export function SlotSuggestionDialog({
                 <ListItemText
                   primary={
                     <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-                      <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 500 }}>
                         {candidate.title}
                       </Typography>
                       <Chip

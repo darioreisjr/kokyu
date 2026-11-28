@@ -133,7 +133,7 @@ export function NoteFormPage({ mode, initialNote }: NoteFormPageProps) {
 
   return (
     <Stack component="form" spacing={3} onSubmit={handleSubmit} noValidate>
-      <Typography variant="displaySmall" component="h1">
+      <Typography variant="h2" component="h1">
         {mode === 'edit' ? 'Editar nota' : 'Nova nota'}
       </Typography>
 

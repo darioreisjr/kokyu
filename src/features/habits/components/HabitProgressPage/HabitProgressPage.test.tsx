@@ -7,9 +7,9 @@ describe('HabitProgressPage', () => {
     render(<HabitProgressPage />);
 
     expect(
-      await screen.findByRole('heading', { name: 'Progresso & Análise de Consistência' }),
+      await screen.findByRole('heading', { name: 'Progresso e consistência' }),
     ).toBeInTheDocument();
     expect(await screen.findByText('Consistência Geral (30d)')).toBeInTheDocument();
-    expect(await screen.findByText('Ritmo Semanal')).toBeInTheDocument();
+    expect(await screen.findByText('Ritmo semanal')).toBeInTheDocument();
   });
 });

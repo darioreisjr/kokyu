@@ -1,4 +1,4 @@
-import AssignmentRoundedIcon from '@mui/icons-material/AssignmentRounded';
+import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
 import Typography from '@mui/material/Typography';
 import type { HomeProviderResult, MissionHomeProjection } from '@/shared/home/types';
 import { HomeAreaCardShell } from '../HomeAreaCardShell/HomeAreaCardShell';
@@ -17,7 +17,7 @@ export function HomeMissionSummary({ result, isLoading = false, onOpen }: HomeMi
   return (
     <HomeAreaCardShell
       title="Missões"
-      icon={AssignmentRoundedIcon}
+      icon={AssignmentOutlinedIcon}
       status={isLoading ? 'loading' : result.status}
       isEmpty={isEmpty}
       emptyMessage="Nenhuma missão para hoje."

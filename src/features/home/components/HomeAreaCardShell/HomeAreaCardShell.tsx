@@ -36,12 +36,9 @@ export function HomeAreaCardShell({
 }: HomeAreaCardShellProps) {
   return (
     <HomeSectionCard compact muted={status !== 'success' || isEmpty}>
-      <Stack spacing={1}>
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-          <Icon
-            fontSize="small"
-            sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })}
-          />
+      <Stack spacing={1.5}>
+        <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+          <Icon sx={(theme) => ({ fontSize: 18, color: themePalette(theme).kokyu.text.muted })} />
           <Typography variant="labelLarge" component="h3">
             {title}
           </Typography>
@@ -55,7 +52,7 @@ export function HomeAreaCardShell({
         ) : status === 'error' ? (
           <Typography
             variant="caption"
-            sx={(theme) => ({ color: themePalette(theme).kokyu.text.disabled })}
+            sx={(theme) => ({ color: themePalette(theme).kokyu.text.muted })}
           >
             Não foi possível carregar agora.
           </Typography>
@@ -73,7 +70,14 @@ export function HomeAreaCardShell({
         <KokyuButton
           size="small"
           variant="text"
-          sx={{ alignSelf: 'flex-start', mt: 0.5 }}
+          sx={{
+            alignSelf: 'flex-start',
+            mt: 1,
+            paddingInline: 0,
+            minWidth: 0,
+            height: 24,
+            '&:hover': { backgroundColor: 'transparent', textDecoration: 'underline' },
+          }}
           onClick={onOpen}
         >
           {actionLabel}

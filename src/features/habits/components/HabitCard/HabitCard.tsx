@@ -8,11 +8,11 @@ import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import EditNoteRoundedIcon from '@mui/icons-material/EditNoteRounded';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
+import EditNoteOutlinedIcon from '@mui/icons-material/EditNoteOutlined';
 import FastForwardRoundedIcon from '@mui/icons-material/FastForwardRounded';
-import RadioButtonUncheckedRoundedIcon from '@mui/icons-material/RadioButtonUncheckedRounded';
-import TimerRoundedIcon from '@mui/icons-material/TimerRounded';
+import RadioButtonUncheckedOutlinedIcon from '@mui/icons-material/RadioButtonUncheckedOutlined';
+import TimerOutlinedIcon from '@mui/icons-material/TimerOutlined';
 import NextLink from 'next/link';
 
 import { KokyuButton } from '@/design-system/components';
@@ -60,17 +60,16 @@ export function HabitCard({
       variant="outlined"
       sx={(theme) => ({
         borderRadius: 3,
-        borderColor: isCompleted
-          ? themePalette(theme).kokyu.action.primary
-          : themePalette(theme).kokyu.border.default,
-        backgroundColor: themePalette(theme).kokyu.background.paper,
-        transition: 'all 0.2s ease-in-out',
+        borderColor: themePalette(theme).kokyu.border.default,
+        backgroundColor: isCompleted ? 'transparent' : themePalette(theme).kokyu.background.paper,
+        transition:
+          'background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1)',
         '&:hover': {
           borderColor: themePalette(theme).kokyu.border.strong,
         },
       })}
     >
-      <CardContent sx={{ p: 2.5, '&:last-child': { pb: 2.5 } }}>
+      <CardContent sx={{ p: 5, '&:last-child': { pb: 5 } }}>
         <Stack spacing={2}>
           <Stack direction="row" spacing={1.5} sx={{ alignItems: 'flex-start' }}>
             <HabitAreaIcon area={habit.area} size="medium" />
@@ -84,9 +83,9 @@ export function HabitCard({
                   sx={(theme) => ({
                     textDecoration: 'none',
                     color: themePalette(theme).kokyu.text.primary,
-                    fontWeight: 600,
+                    fontWeight: 500,
                     '&:hover': {
-                      color: themePalette(theme).kokyu.action.primary,
+                      textDecoration: 'underline',
                     },
                   })}
                 >
@@ -153,9 +152,11 @@ export function HabitCard({
                 <Typography
                   variant="caption"
                   sx={(theme) => ({
-                    fontWeight: 600,
+                    fontWeight: 500,
+                    fontFamily: 'var(--font-kokyu-mono)',
+                    fontVariantNumeric: 'tabular-nums',
                     color: isCompleted
-                      ? themePalette(theme).kokyu.action.primary
+                      ? themePalette(theme).kokyu.feedback.success
                       : themePalette(theme).kokyu.text.secondary,
                   })}
                 >
@@ -183,10 +184,11 @@ export function HabitCard({
             <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
               {target.type === 'binary' && (
                 <KokyuButton
-                  variant={isCompleted ? 'contained' : 'outlined'}
+                  variant="outlined"
+                  color={isCompleted ? 'success' : 'primary'}
                   size="small"
                   startIcon={
-                    isCompleted ? <CheckCircleRoundedIcon /> : <RadioButtonUncheckedRoundedIcon />
+                    isCompleted ? <CheckCircleOutlinedIcon /> : <RadioButtonUncheckedOutlinedIcon />
                   }
                   onClick={() => onQuickComplete?.(habit.id)}
                   aria-label={`Marcar ${habit.name} como ${isCompleted ? 'não concluído' : 'concluído'}`}
@@ -216,7 +218,8 @@ export function HabitCard({
                     </KokyuButton>
                   )}
                   <KokyuButton
-                    variant={isCompleted ? 'contained' : 'outlined'}
+                    variant="outlined"
+                    color={isCompleted ? 'success' : 'primary'}
                     size="small"
                     onClick={() => onQuickComplete?.(habit.id)}
                     aria-label={`Concluir hábito ${habit.name}`}
@@ -229,16 +232,17 @@ export function HabitCard({
               {target.type === 'duration' && (
                 <Stack direction="row" spacing={1}>
                   <KokyuButton
-                    variant="contained"
+                    variant="outlined"
                     size="small"
-                    startIcon={<TimerRoundedIcon />}
+                    startIcon={<TimerOutlinedIcon />}
                     onClick={() => onOpenTimer?.(habit.id)}
                     aria-label={`Iniciar timer para ${habit.name}`}
                   >
                     Timer
                   </KokyuButton>
                   <KokyuButton
-                    variant={isCompleted ? 'contained' : 'outlined'}
+                    variant="outlined"
+                    color={isCompleted ? 'success' : 'primary'}
                     size="small"
                     onClick={() => onQuickComplete?.(habit.id)}
                     aria-label={`Concluir ${habit.name}`}
@@ -277,7 +281,7 @@ export function HabitCard({
                   onClick={() => onAddNote?.(habit.id)}
                   aria-label={`Adicionar nota para ${habit.name}`}
                 >
-                  <EditNoteRoundedIcon fontSize="small" />
+                  <EditNoteOutlinedIcon fontSize="small" />
                 </IconButton>
               </Tooltip>
             </Stack>

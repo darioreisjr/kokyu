@@ -1,7 +1,7 @@
 'use client';
 
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
-import InventoryRoundedIcon from '@mui/icons-material/Inventory2Rounded';
+import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
+import InventoryOutlinedIcon from '@mui/icons-material/Inventory2Outlined';
 import Alert from '@mui/material/Alert';
 import InputAdornment from '@mui/material/InputAdornment';
 import MenuItem from '@mui/material/MenuItem';
@@ -162,7 +162,7 @@ export function PantryPage() {
         sx={{ justifyContent: 'space-between', alignItems: { sm: 'flex-end' } }}
       >
         <Stack spacing={0.5}>
-          <Typography variant="displaySmall" component="h1">
+          <Typography variant="h2" component="h1">
             Despensa
           </Typography>
           <Typography
@@ -191,7 +191,7 @@ export function PantryPage() {
               input: {
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchRoundedIcon fontSize="small" />
+                    <SearchOutlinedIcon fontSize="small" />
                   </InputAdornment>
                 ),
               },
@@ -230,7 +230,7 @@ export function PantryPage() {
 
       {status === 'ready' && items.length === 0 ? (
         <EmptyState
-          icon={InventoryRoundedIcon}
+          icon={InventoryOutlinedIcon}
           title="Despensa vazia"
           description="Adicione o que você já tem em casa."
           action={
