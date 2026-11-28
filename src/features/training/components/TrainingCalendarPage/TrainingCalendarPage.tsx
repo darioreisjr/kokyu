@@ -22,7 +22,7 @@ import { addDays, endOfMonth, endOfWeek, startOfMonth, startOfWeek } from 'date-
 import type { MouseEvent } from 'react';
 import { useMemo, useState } from 'react';
 
-import { KokyuButton, KokyuDateField, EmptyState } from '@/design-system/components';
+import { KokyuButton, KokyuDateField, KokyuEmber, EmptyState } from '@/design-system/components';
 import { usePreferences } from '@/features/settings/providers/PreferencesProvider';
 import { themePalette } from '@/design-system/theme/useThemePalette';
 import { cardTokens } from '@/design-system/tokens/component';
@@ -295,7 +295,7 @@ export function TrainingCalendarPage() {
                 spacing={1}
                 sx={(innerTheme) => ({
                   borderRadius: cardTokens.radius,
-                  border: `1px solid ${isToday ? themePalette(innerTheme).kokyu.action.primary : themePalette(innerTheme).kokyu.border.subtle}`,
+                  border: `1px solid ${isToday ? themePalette(innerTheme).kokyu.border.strong : themePalette(innerTheme).kokyu.border.default}`,
                   padding: 1.5,
                   minHeight: 140,
                 })}
@@ -303,7 +303,18 @@ export function TrainingCalendarPage() {
                 <Typography variant="labelSmall">
                   {day.toLocaleDateString('pt-BR', { weekday: 'short' })}
                 </Typography>
-                <Typography variant="labelMedium">{day.getDate()}</Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Typography
+                    variant="labelMedium"
+                    sx={{
+                      fontFamily: 'var(--font-kokyu-mono)',
+                      fontVariantNumeric: 'tabular-nums',
+                    }}
+                  >
+                    {day.getDate()}
+                  </Typography>
+                  {isToday ? <KokyuEmber size={6} /> : null}
+                </Box>
                 <Stack spacing={0.5}>
                   {dayEntries.map((entry) => (
                     <EntryChip

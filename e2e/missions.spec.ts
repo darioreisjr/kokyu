@@ -9,7 +9,7 @@ test.describe('Missões — fluxo principal', () => {
   test('captura, processa a Inbox, planeja e conclui uma missão', async ({ page }) => {
     // 1. Acessar Missões (Hoje).
     await page.goto('/app/missoes');
-    await expect(page.getByRole('heading', { name: 'Hoje', level: 1 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Missões', level: 1 })).toBeVisible();
 
     // 2. Criar via Quick Add (Inbox) — navega pela aba, não por goto(), para preservar o mock DB em memória entre as etapas.
     await page.getByRole('tab', { name: 'Inbox' }).click();

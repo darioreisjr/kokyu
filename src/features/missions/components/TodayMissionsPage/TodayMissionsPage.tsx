@@ -143,7 +143,7 @@ export function TodayMissionsPage() {
       <Stack spacing={3}>
         <Stack spacing={0.5}>
           <Typography variant="h2" component="h1">
-            Hoje
+            Missões
           </Typography>
           <Typography variant="body1" color="text.secondary">
             Qual missão merece seu foco agora?

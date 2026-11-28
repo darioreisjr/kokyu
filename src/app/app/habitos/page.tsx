@@ -1,7 +1,7 @@
 import { TodayHabitsPage } from '@/features/habits/components/TodayHabitsPage/TodayHabitsPage';
 
 export const metadata = {
-  title: 'Hábitos Hoje | Kokyu',
+  title: 'Hábitos | Kokyu',
   description: 'Acompanhe seus hábitos e rotinas do dia no Kokyu.',
 };
 

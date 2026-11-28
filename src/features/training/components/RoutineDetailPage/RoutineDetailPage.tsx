@@ -124,7 +124,7 @@ export function RoutineDetailPage({ routineId }: RoutineDetailPageProps) {
           aria-label={routine.favorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
           onClick={handleToggleFavorite}
         >
-          {routine.favorite ? <FavoriteIcon color="error" /> : <FavoriteBorderIcon />}
+          {routine.favorite ? <FavoriteIcon /> : <FavoriteBorderIcon />}
         </IconButton>
       </Stack>
 
@@ -165,7 +165,7 @@ export function RoutineDetailPage({ routineId }: RoutineDetailPageProps) {
         {!routine.archived ? (
           <KokyuButton
             variant="text"
-            color="error"
+            color="inherit"
             startIcon={<InventoryOutlinedIcon />}
             onClick={handleArchive}
           >

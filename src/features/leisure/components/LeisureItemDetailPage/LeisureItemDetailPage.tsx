@@ -273,18 +273,38 @@ export function LeisureItemDetailPage({ itemId }: LeisureItemDetailPageProps) {
             borderRadius: 2,
             backgroundColor: themePalette(theme).kokyu.background.subtle,
             display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            flexDirection: 'column',
+            alignItems: coverUrl ? 'center' : 'flex-start',
+            justifyContent: coverUrl ? 'center' : 'space-between',
+            padding: coverUrl ? 0 : 5,
+            border: coverUrl ? 'none' : `1px solid ${themePalette(theme).kokyu.border.subtle}`,
             backgroundImage: coverUrl ? `url("${encodeURI(coverUrl)}")` : undefined,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           })}
         >
           {!coverUrl ? (
-            <TheaterComedyOutlinedIcon
-              aria-hidden="true"
-              sx={(theme) => ({ fontSize: 56, color: themePalette(theme).kokyu.text.muted })}
-            />
+            <>
+              <TheaterComedyOutlinedIcon
+                aria-hidden="true"
+                sx={(theme) => ({ fontSize: 20, color: themePalette(theme).kokyu.text.muted })}
+              />
+              {/* Typographic cover — the title set like a jacket; drawn from
+                  an attribute so it never duplicates the page heading text. */}
+              <Box
+                aria-hidden="true"
+                data-title={item.title}
+                sx={(theme) => ({
+                  fontFamily: 'var(--font-kokyu-display)',
+                  fontWeight: 500,
+                  fontSize: '1.75rem',
+                  lineHeight: 1.1,
+                  letterSpacing: '-0.015em',
+                  color: themePalette(theme).kokyu.text.secondary,
+                  '&::after': { content: 'attr(data-title)' },
+                })}
+              />
+            </>
           ) : null}
         </Box>
 
