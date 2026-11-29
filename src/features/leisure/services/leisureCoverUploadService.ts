@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/client';
-import { apiFetchClient } from '@/lib/api/client';
+import { leisureApiFetch } from './leisureCache';
 
 /** The Supabase Storage bucket the backend issues signed cover upload URLs for — matches the bucket created in supabase/migrations/20260103000000_leisure_covers_storage.sql and `LEISURE_COVERS_BUCKET` in the backend's leisure-items.repository.ts. */
 const LEISURE_COVERS_BUCKET = 'leisure-covers';
@@ -45,7 +45,7 @@ function friendlyStorageUploadError(error: { message?: string } | null): string 
  * exactly what `coverImage` expects - the caller just sets it on the form.
  */
 export async function uploadLeisureCoverImage(file: File): Promise<string> {
-  const uploadTarget = await apiFetchClient<CoverUploadUrlResponse>(
+  const uploadTarget = await leisureApiFetch<CoverUploadUrlResponse>(
     '/leisure/items/covers/upload-url',
     { method: 'POST', body: { contentType: file.type || 'image/jpeg' } },
   );

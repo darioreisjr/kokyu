@@ -1,4 +1,4 @@
-import { apiFetchClient } from '@/lib/api/client';
+import { leisureApiFetch } from './leisureCache';
 import { ApiError } from '@/lib/api/errors';
 
 import type { DistributiveOmit, LeisureItem, LeisureItemType } from '../types/leisureItem.types';
@@ -13,12 +13,12 @@ export type LeisureItemInput = DistributiveOmit<LeisureItem, 'id' | 'createdAt' 
  */
 export const leisureItemService = {
   async getLeisureItems(): Promise<LeisureItem[]> {
-    return apiFetchClient<LeisureItem[]>('/leisure/items');
+    return leisureApiFetch<LeisureItem[]>('/leisure/items');
   },
 
   async getLeisureItem(id: string): Promise<LeisureItem | null> {
     try {
-      return await apiFetchClient<LeisureItem>(`/leisure/items/${id}`);
+      return await leisureApiFetch<LeisureItem>(`/leisure/items/${id}`);
     } catch (error) {
       if (error instanceof ApiError && error.status === 404) return null;
       throw error;
@@ -26,7 +26,7 @@ export const leisureItemService = {
   },
 
   async createLeisureItem(input: LeisureItemInput): Promise<LeisureItem> {
-    return apiFetchClient<LeisureItem>('/leisure/items', { method: 'POST', body: input });
+    return leisureApiFetch<LeisureItem>('/leisure/items', { method: 'POST', body: input });
   },
 
   async updateLeisureItem(
@@ -34,7 +34,7 @@ export const leisureItemService = {
     patch: Partial<LeisureItemInput>,
   ): Promise<LeisureItem | null> {
     try {
-      return await apiFetchClient<LeisureItem>(`/leisure/items/${id}`, {
+      return await leisureApiFetch<LeisureItem>(`/leisure/items/${id}`, {
         method: 'PATCH',
         body: patch,
       });
@@ -45,12 +45,12 @@ export const leisureItemService = {
   },
 
   async deleteLeisureItem(id: string): Promise<void> {
-    await apiFetchClient<void>(`/leisure/items/${id}`, { method: 'DELETE' });
+    await leisureApiFetch<void>(`/leisure/items/${id}`, { method: 'DELETE' });
   },
 
   async archiveLeisureItem(id: string): Promise<LeisureItem | null> {
     try {
-      return await apiFetchClient<LeisureItem>(`/leisure/items/${id}/archive`, { method: 'POST' });
+      return await leisureApiFetch<LeisureItem>(`/leisure/items/${id}/archive`, { method: 'POST' });
     } catch (error) {
       if (error instanceof ApiError && error.status === 404) return null;
       throw error;
@@ -59,7 +59,9 @@ export const leisureItemService = {
 
   async toggleFavorite(id: string): Promise<LeisureItem | null> {
     try {
-      return await apiFetchClient<LeisureItem>(`/leisure/items/${id}/favorite`, { method: 'POST' });
+      return await leisureApiFetch<LeisureItem>(`/leisure/items/${id}/favorite`, {
+        method: 'POST',
+      });
     } catch (error) {
       if (error instanceof ApiError && error.status === 404) return null;
       throw error;
@@ -69,7 +71,7 @@ export const leisureItemService = {
   /** Merges a patch into the item's own type-specific data slice - e.g. `{ currentPage: 155 }` for a book. Never touches base fields. */
   async updateProgress(id: string, patch: Record<string, unknown>): Promise<LeisureItem | null> {
     try {
-      return await apiFetchClient<LeisureItem>(`/leisure/items/${id}/progress`, {
+      return await leisureApiFetch<LeisureItem>(`/leisure/items/${id}/progress`, {
         method: 'PATCH',
         body: { progress: patch },
       });
@@ -86,7 +88,7 @@ export const leisureItemService = {
     typeData: Record<string, unknown> = {},
   ): Promise<LeisureItem | null> {
     try {
-      return await apiFetchClient<LeisureItem>(`/leisure/items/${id}/reclassify`, {
+      return await leisureApiFetch<LeisureItem>(`/leisure/items/${id}/reclassify`, {
         method: 'POST',
         body: { type: newType, details: typeData },
       });
