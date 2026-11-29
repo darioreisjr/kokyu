@@ -70,7 +70,10 @@ export function useOnboardingForm(
   const form = useForm<OnboardingFormValues>({
     resolver: zodResolver(onboardingSchema),
     defaultValues: toFormValues(currentUser),
-    mode: 'onBlur',
+    // 'onChange', not 'onBlur': "Continuar" is enabled by `isValid`, and with
+    // 'onBlur' typing the last field (often the birth date, typed section by
+    // section) left it disabled until focus moved somewhere else.
+    mode: 'onChange',
   });
 
   const avatar = useAvatarEditor(currentUser.profile.avatarUrl);
