@@ -1,6 +1,28 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 import { navigationFlags } from './fixtures/flags';
+
+/**
+ * The home only shows its sections once something is going on: modules still
+ * locked by feature flag contribute no data, and a fresh account would see
+ * the empty state instead. Starting a Tempo Livre item gives it something.
+ */
+async function startLeisureItem(page: Page): Promise<void> {
+  const title = `Home e2e ${Date.now()}`;
+  await page.goto('/app/tempo-livre/para-depois');
+  await page.getByRole('button', { name: 'Guardar para depois' }).first().click();
+  const dialog = page.getByRole('dialog', { name: 'Guardar para depois' });
+  await dialog.getByRole('textbox', { name: 'Título' }).fill(title);
+  await dialog.getByRole('button', { name: 'Salvar' }).click();
+  const row = page
+    .locator('*')
+    .filter({ has: page.getByText(title, { exact: true }) })
+    .filter({ has: page.getByRole('button', { name: 'Mais ações' }) })
+    .last();
+  await row.getByRole('button', { name: 'Mais ações' }).click();
+  await page.getByRole('menuitem', { name: 'Iniciar' }).click();
+  await expect(page.getByText(title, { exact: true })).toBeVisible();
+}
 
 test.describe('Respiração (Home)', () => {
   test('shows the day synthesis, completes a quick mission, and stays consistent after visiting Ritmo Diário', async ({
@@ -54,6 +76,7 @@ test.describe('Respiração (Home)', () => {
   });
 
   test('opens "Personalizar Respiração" and hides a section', async ({ page }) => {
+    await startLeisureItem(page);
     await page.goto('/app');
     await expect(page.getByRole('heading', { name: 'Agora' })).toBeVisible();
 
@@ -71,6 +94,7 @@ test.describe('Respiração — mobile', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test('renders Agora/Próximo/Áreas/Adicionar without horizontal overflow', async ({ page }) => {
+    await startLeisureItem(page);
     await page.goto('/app');
 
     await expect(page.getByRole('heading', { name: 'Agora' })).toBeVisible();
