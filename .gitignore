@@ -95,3 +95,11 @@ $RECYCLE.BIN/
 
 # e2e session saved by e2e/setup/auth.setup.ts
 /e2e/.auth
+
+# e2e session and accounts of tests/e2e (see tests/e2e/setup/sessao.setup.ts)
+/tests/e2e/.auth
+
+# e2e Python harness: run outputs (screenshots, traces, videos) and sessions
+/e2e/reports/*/
+/e2e/.auth/py-*.json
+__pycache__/
