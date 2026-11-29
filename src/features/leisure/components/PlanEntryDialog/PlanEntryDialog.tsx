@@ -21,6 +21,7 @@ import {
   type PlanEntryFormValues,
 } from '../../schemas/planEntrySchema';
 import { fromDateKey, toDateKey } from '../../utils/dateHelpers';
+import { minutesBetween } from '../../utils/minutesBetween';
 
 const recurrenceOptions = [
   { id: 'none', label: 'Não repetir' },
@@ -73,12 +74,23 @@ export function PlanEntryDialog({
     register,
     handleSubmit,
     reset,
+    getValues,
+    getFieldState,
+    setValue,
     formState: { errors, isValid },
   } = useForm<PlanEntryFormValues>({
     resolver: zodResolver(buildPlanEntrySchema(pastReference)),
     mode: 'onChange',
     defaultValues: { ...planEntryDefaultValues, ...defaultValues },
   });
+
+  // Duration is required, but it follows from Início/Fim: fill it in from
+  // them until the user types a duration of their own (then it's theirs).
+  function fillDurationFromTimes() {
+    if (getFieldState('duration').isDirty) return;
+    const minutes = minutesBetween(getValues('startTime'), getValues('endTime'));
+    if (minutes !== null) setValue('duration', minutes, { shouldValidate: true });
+  }
 
   useEffect(() => {
     if (open) reset({ ...planEntryDefaultValues, ...defaultValues });
@@ -153,7 +165,7 @@ export function PlanEntryDialog({
               sx={{ flex: 1 }}
               error={Boolean(errors.startTime)}
               helperText={errors.startTime?.message}
-              {...register('startTime')}
+              {...register('startTime', { onChange: fillDurationFromTimes })}
             />
             <KokyuTextField
               label="Fim"
@@ -162,7 +174,7 @@ export function PlanEntryDialog({
               sx={{ flex: 1 }}
               error={Boolean(errors.endTime)}
               helperText={errors.endTime?.message}
-              {...register('endTime')}
+              {...register('endTime', { onChange: fillDurationFromTimes })}
             />
           </Stack>
           <KokyuTextField

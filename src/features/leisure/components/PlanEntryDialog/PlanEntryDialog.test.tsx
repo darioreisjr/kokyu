@@ -65,7 +65,8 @@ describe('PlanEntryDialog', () => {
     await user.type(screen.getByLabelText('Título'), 'Ler O Hobbit');
     fireEvent.change(screen.getByLabelText('Início'), { target: { value: '19:00' } });
     fireEvent.change(screen.getByLabelText('Fim'), { target: { value: '20:00' } });
-    await user.type(screen.getByLabelText('Duração em minutos'), '60');
+    // Duration follows from Início/Fim on its own.
+    await waitFor(() => expect(screen.getByLabelText('Duração em minutos')).toHaveValue(60));
 
     await waitFor(() => expect(screen.getByRole('button', { name: 'Salvar' })).toBeEnabled());
   });

@@ -84,7 +84,10 @@ describe('TodayPage', () => {
     await user.click(screen.getByRole('button', { name: 'Adicionar' }));
     await user.click(screen.getByRole('menuitem', { name: 'Nota' }));
     const dialog = await screen.findByRole('dialog', { name: 'Nova nota' });
-    await user.type(within(dialog).getByLabelText('Conteúdo'), 'Lembrar de comprar cordas.');
+    await user.type(
+      within(dialog).getByLabelText('Conteúdo (opcional)'),
+      'Lembrar de comprar cordas.',
+    );
     await user.click(within(dialog).getByRole('button', { name: 'Salvar' }));
 
     await waitFor(() => expect(screen.getByText('Nota salva.')).toBeInTheDocument());

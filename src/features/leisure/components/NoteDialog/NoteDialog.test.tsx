@@ -10,7 +10,7 @@ describe('NoteDialog', () => {
     const onSave = vi.fn();
     render(<NoteDialog open onClose={vi.fn()} onSave={onSave} />);
 
-    await user.type(screen.getByLabelText('Conteúdo'), 'Prestar atenção na fotografia.');
+    await user.type(screen.getByLabelText('Conteúdo (opcional)'), 'Prestar atenção na fotografia.');
     await user.click(screen.getByRole('button', { name: 'Salvar' }));
 
     expect(onSave).toHaveBeenCalledWith(

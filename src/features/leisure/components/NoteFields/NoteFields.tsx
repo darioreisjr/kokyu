@@ -145,7 +145,7 @@ export function NoteFields({ draft, setDraft, autoFocus }: NoteFieldsProps) {
 
       {draft.type !== 'checklist' ? (
         <KokyuTextField
-          label="Conteúdo"
+          label="Conteúdo (opcional)"
           multiline
           minRows={3}
           value={draft.content}
