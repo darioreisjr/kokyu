@@ -8,6 +8,7 @@ import { KokyuButton } from '@/design-system/components';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { formatDateHeading } from '@/features/leisure/utils/dateHelpers';
+import { useIsPathUnlocked } from '@/features/navigation';
 import { profileService } from '@/features/profile/services/profileService';
 import type { UserProfile } from '@/features/profile/types/profile.types';
 import { usePreferences } from '@/features/settings/providers/PreferencesProvider';
@@ -46,6 +47,8 @@ export function RespirationPage() {
   const router = useRouter();
   const { preferences, updateSection } = usePreferences();
   const { snapshot, isLoading, refresh } = useHomeSnapshot();
+  const isPathUnlocked = useIsPathUnlocked();
+  const rhythmUnlocked = isPathUnlocked('/app/ritmo-diario');
 
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [personalizationOpen, setPersonalizationOpen] = useState(false);
@@ -120,6 +123,9 @@ export function RespirationPage() {
     if (homePrefs.hiddenSections.includes(id)) return false;
     if (id === 'attention') return (snapshot?.alerts.length ?? 0) > 0;
     if (id === 'freeTime') return Boolean(snapshot?.currentFreeSlot) && !snapshot?.currentEntry;
+    // Sections fed only by locked modules have nothing real to show yet.
+    if (id === 'rhythm') return rhythmUnlocked;
+    if (id === 'focus') return isPathUnlocked('/app/missoes') || isPathUnlocked('/app/metas');
     return true;
   });
 
@@ -146,7 +152,9 @@ export function RespirationPage() {
             key={id}
             entries={snapshot?.nextEntries ?? EMPTY_ENTRIES}
             isLoading={isLoading && !snapshot}
-            onNavigateToRhythm={() => handleNavigate('/app/ritmo-diario')}
+            onNavigateToRhythm={
+              rhythmUnlocked ? () => handleNavigate('/app/ritmo-diario') : undefined
+            }
           />
         );
       case 'focus':
@@ -189,6 +197,7 @@ export function RespirationPage() {
             leisure={snapshot?.leisure ?? { sourceType: 'leisure', status: 'success', data: null }}
             isLoading={isLoading && !snapshot}
             onOpen={handleNavigate}
+            isAvailable={isPathUnlocked}
           />
         );
       case 'attention':
@@ -208,6 +217,7 @@ export function RespirationPage() {
             key={id}
             actions={snapshot?.quickActions ?? []}
             onSelect={handleQuickAction}
+            isAvailable={isPathUnlocked}
           />
         );
       default:
@@ -281,7 +291,7 @@ export function RespirationPage() {
       </Stack>
 
       {showEmptyOnboarding ? (
-        <RespirationEmptyState onNavigate={handleNavigate} />
+        <RespirationEmptyState onNavigate={handleNavigate} isAvailable={isPathUnlocked} />
       ) : (
         <Stack key={sectionsKey} spacing={4}>
           {visibleSections.map((id) => renderSection(id))}

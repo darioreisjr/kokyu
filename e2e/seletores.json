@@ -559,6 +559,26 @@
     "dlg.categoria": {
       "role": "combobox",
       "name": "Categoria"
+    },
+    "home.switch_saudacao": {
+      "role": "switch",
+      "name": "Mostrar saudação"
+    },
+    "home.saudacao": {
+      "text": "^(Bom dia|Boa tarde|Boa noite)",
+      "regex": true
+    },
+    "home.vazio_guardar": {
+      "role": "button",
+      "name": "Guardar algo para depois"
+    },
+    "home.vazio_criar_missao": {
+      "role": "button",
+      "name": "Criar primeira Missão"
+    },
+    "menu.iniciar": {
+      "role": "menuitem",
+      "name": "Iniciar"
     }
   },
   "rotas": {

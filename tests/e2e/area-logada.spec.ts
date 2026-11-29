@@ -8,29 +8,53 @@ import { COMPLETO_USERNAME, sufixo } from './support/contas';
 // Starts signed in (project storageState = tests/e2e/.auth/completo.json).
 
 test.describe('Respiração (home)', () => {
-  test('esconde e restaura a seção Em foco, e a preferência sobrevive ao reload', async ({
+  test('esconde e mostra a saudação, e a preferência sobrevive ao reload', async ({
     page,
     home,
   }) => {
     await page.goto('/app');
-    await expect(home.secaoEmFoco()).toBeVisible();
+    await expect(home.saudacao()).toBeVisible();
     await home.personalizar().click();
     await expect(home.dialogoPersonalizar()).toBeVisible();
-    await home.switchEmFoco().click();
-    await expect(home.switchEmFoco()).not.toBeChecked();
+    await home.switchSaudacao().click();
+    await expect(home.switchSaudacao()).not.toBeChecked();
     await home.fecharDialogo().click();
-    await expect(home.secaoEmFoco()).toBeHidden();
+    await expect(home.saudacao()).toBeHidden();
     await page.reload();
     await expect(home.titulo()).toBeVisible();
-    await expect(home.secaoEmFoco()).toBeHidden();
+    await expect(home.saudacao()).toBeHidden();
 
     await home.personalizar().click();
-    await home.switchEmFoco().click();
+    await home.switchSaudacao().click();
     await home.fecharDialogo().click();
-    await expect(home.secaoEmFoco()).toBeVisible();
+    await expect(home.saudacao()).toBeVisible();
+  });
+
+  test('conta nova só vê primeiros passos de seções liberadas', async ({
+    page,
+    login,
+    home,
+    contaNova,
+  }) => {
+    await page.context().clearCookies();
+    const conta = await contaNova({ completo: true });
+    await login.abrir();
+    await login.entrarCom(conta.email, conta.senha);
+    await expect(home.titulo()).toBeVisible({ timeout: 20_000 });
+    // Missões, Hábitos e Treino estão bloqueados: nada de botão para eles nem dados de exemplo.
+    await expect(home.vazioGuardar()).toBeVisible();
+    await expect(home.vazioCriarMissao()).toBeHidden();
+    await home.vazioGuardar().click();
+    await expect(page).toHaveURL(/\/app\/tempo-livre\/para-depois$/, { timeout: 15_000 });
   });
 
   test('atalho para módulo liberado navega', async ({ page, home, tempoLivre }) => {
+    // Com algo em andamento em Tempo Livre a home mostra o card da área.
+    const titulo = `Em andamento PW ${sufixo()}`;
+    await page.goto('/app/tempo-livre/para-depois');
+    await tempoLivre.guardarParaDepois(titulo);
+    await tempoLivre.iniciar(titulo);
+
     await page.goto('/app');
     await aguardarHidratacao(home.abrirTempoLivre());
     await home.abrirTempoLivre().click();
@@ -55,17 +79,15 @@ test.describe('Módulos bloqueados por feature flag', () => {
     });
   }
 
-  test('atalho da home não abre módulo bloqueado', async ({ page, home }) => {
-    // Regressão do A1: o gate do layout raiz não roda em navegação client-side;
-    // o layout da própria seção (requireUnlockedSection) é quem barra aqui.
+  test('a home não oferece atalho para módulo bloqueado', async ({ page, home }) => {
+    // Os cards e o 'Ver dia completo' de seções bloqueadas não aparecem; ainda
+    // assim, se alguém chegar lá por navegação client-side, o layout da própria
+    // seção (requireUnlockedSection) devolve para /app.
     await page.goto('/app');
-    await aguardarHidratacao(home.abrirMissoes());
-    await home.abrirMissoes().click();
-    // Dá tempo à navegação client-side (lenta com vários workers) antes de checar o destino.
-    await page.waitForURL(/\/app\/missoes/, { timeout: 15_000 }).catch(() => undefined);
-    await expect(page).toHaveURL(/\/app$/);
     await expect(home.titulo()).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Missões', level: 1 })).toBeHidden();
+    await expect(home.abrirMissoes()).toHaveCount(0);
+    await expect(home.abrirMetas()).toHaveCount(0);
+    await expect(home.verDiaCompleto()).toHaveCount(0);
   });
 });
 

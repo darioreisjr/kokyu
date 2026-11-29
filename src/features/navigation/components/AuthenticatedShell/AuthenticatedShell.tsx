@@ -13,6 +13,7 @@ import { preferencesStorage } from '@/features/settings/services/preferencesStor
 import { bottomNavigationItems, navigationItems } from '../../config/navigationItems';
 import { useLogout } from '../../hooks/useLogout';
 import { applyNavigationFlags } from '../../utils/applyNavigationFlags';
+import { NavigationFlagsProvider } from '../NavigationFlagsProvider/NavigationFlagsProvider';
 
 /**
  * `CurrentUser.profile` → the shell's generic `AppShellUser` — kept
@@ -120,7 +121,7 @@ export function AuthenticatedShell({ children, navigationFlags }: AuthenticatedS
       onToggleCollapse={toggleCollapsed}
       user={profile ? toAppShellUser(profile) : undefined}
     >
-      {children}
+      <NavigationFlagsProvider flags={navigationFlags}>{children}</NavigationFlagsProvider>
     </KokyuAppShell>
   );
 }
