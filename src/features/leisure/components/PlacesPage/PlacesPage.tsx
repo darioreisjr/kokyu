@@ -39,6 +39,9 @@ const filterOptions: { id: FilterValue; label: string }[] = [
   { id: 'completed', label: 'Visitado' },
 ];
 
+/** A new item added from Lugares starts as a place (events stay one pick away); the form's own default is a movie, which this list never shows. */
+const NEW_PLACE_DEFAULTS: Partial<LeisureItemFormValues> = { type: 'place' };
+
 /** `/app/tempo-livre/lugares` — restaurantes, cafés, parques, eventos, viagens curtas: everywhere the user wants to go, sharing the same `LeisureItem`/plan/log architecture as the rest of the feature. */
 export function PlacesPage() {
   const { status, items, reload } = useLeisureItems();
@@ -224,6 +227,8 @@ export function PlacesPage() {
 
       <LeisureItemDialog
         open={addOpen}
+        defaultValues={NEW_PLACE_DEFAULTS}
+        isEditing={false}
         onClose={() => setAddOpen(false)}
         onSave={handleAdd}
         isSubmitting={isSubmitting}

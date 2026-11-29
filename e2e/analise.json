@@ -1,0 +1,169 @@
+{
+  "_leia_me": "Análise humana das falhas, mesclada ao relatorio.md por (fluxo, trecho do passo). Palpites de causa vêm da leitura do código depois de reproduzir a falha; não foram verificados por correção.",
+  "falhas": [
+    {
+      "fluxo": "F15",
+      "passo": "atalho da home para módulo bloqueado",
+      "achado": "A1",
+      "severidade": "alta",
+      "esperado": "Seção bloqueada por feature flag termina em /app, como acontece no deep link.",
+      "aconteceu": "O clique em 'Abrir Missões', 'Ver dia completo' ou 'Abrir Metas' renderiza o módulo bloqueado (Missões, Ritmo Diário, Metas) com dados fictícios. Só um reload aplica o redirect.",
+      "arquivo": "src/app/app/layout.tsx:94-101; atalhos em src/features/home/components/HomeMissionSummary/HomeMissionSummary.tsx:24, HomeGoalSummary.tsx:25, HomeNextTimeline/HomeNextTimeline.tsx:55",
+      "palpite": "O gate de flags está no layout de /app, que é Server Component compartilhado. No App Router, navegar entre filhos de /app pelo cliente não renderiza o layout de novo, então o `redirect('/app')` nunca roda. A sidebar desabilita os itens, mas os atalhos da home navegam com router/Link. Saídas possíveis: aplicar a flag no proxy.ts ou num template.tsx/página de cada módulo, e desabilitar os atalhos de seções bloqueadas.",
+      "reproduzir": [
+        "Entrar com uma conta de perfil completo.",
+        "Em /app (Respiração), clicar em 'Abrir Missões' no card Missões.",
+        "Ver a página Missões renderizada em /app/missoes, apesar de 'Em breve' na sidebar.",
+        "Recarregar (F5): o servidor redireciona para /app."
+      ]
+    },
+    {
+      "fluxo": "F05",
+      "passo": "voltar do navegador",
+      "achado": "A2",
+      "severidade": "alta",
+      "esperado": "Depois de 'Sair', o botão Voltar não mostra conteúdo da conta: fica em /login.",
+      "aconteceu": "Voltar reabre /app com a home completa e o nome do usuário na sidebar (cache do router). As chamadas de API nesse momento voltam 401.",
+      "arquivo": "src/features/navigation/hooks/useLogout.ts:24-27",
+      "palpite": "O logout faz `router.push('/login')` depois do signOut, sem `router.refresh()` nem navegação completa. O Router Cache do cliente guarda o payload RSC de /app e o Voltar o reaproveita sem passar pelo proxy. Trocar por `router.replace('/login')` + `router.refresh()`, ou `window.location.replace('/login')`, descarta esse cache.",
+      "reproduzir": [
+        "Entrar e esperar a home carregar.",
+        "Clicar em 'Sair' (sidebar ou drawer).",
+        "Em /login, apertar Voltar no navegador.",
+        "A home da conta aparece de novo, com nome e seções."
+      ]
+    },
+    {
+      "fluxo": "F03",
+      "passo": "link de confirmação passa por /auth/callback",
+      "achado": "A3",
+      "severidade": "alta",
+      "esperado": "O link do e-mail de confirmação passa por /auth/callback, abre a sessão e leva a /perfil/completar (como documenta src/app/auth/callback/route.ts).",
+      "aconteceu": "O link redireciona para http://localhost:3001/?code=... (raiz). O proxy manda para /login?code=..., o código nunca é trocado e o usuário cai no login sem sessão e sem aviso de conta confirmada.",
+      "arquivo": "src/features/auth/services/createAccountService.ts:63-77",
+      "palpite": "`supabase.auth.signUp` não passa `options.emailRedirectTo`, então o Supabase usa o site_url (raiz). A recuperação de senha passa `redirectTo: ${origin}/auth/callback?next=/reset-password` e funciona. Adicionar `emailRedirectTo: ${window.location.origin}/auth/callback` (e manter essa URL na allowlist de cada ambiente).",
+      "reproduzir": [
+        "Criar conta em /create-account com dados válidos.",
+        "Abrir o e-mail 'Confirm your email address' (Mailpit local em http://127.0.0.1:54324).",
+        "Clicar no link: o navegador termina em /login?code=..., sem sessão e sem mensagem.",
+        "Só entrando manualmente o usuário chega a /perfil/completar."
+      ]
+    },
+    {
+      "fluxo": "F09",
+      "passo": "arquivar pelo menu",
+      "achado": "A4",
+      "severidade": "média",
+      "esperado": "Item arquivado sai da lista Para depois.",
+      "aconteceu": "POST /leisure/items/:id/archive responde 201 e aparece 'Item arquivado.', mas o item continua na lista, inclusive depois do reload. A API devolve status 'archived'.",
+      "arquivo": "src/features/leisure/components/LaterPage/LaterPage.tsx:154",
+      "palpite": "`items.filter((item) => item.type === 'unsorted')` não exclui `status === 'archived'`. Observação do backend: o item arquivado vem com `archivedAt: null`.",
+      "reproduzir": [
+        "Em /app/tempo-livre/para-depois, guardar um item sem tipo.",
+        "No item, 'Mais ações' > 'Arquivar'.",
+        "O toast 'Item arquivado.' aparece e o item continua na lista; recarregar não muda."
+      ]
+    },
+    {
+      "fluxo": "F11",
+      "passo": "'Adicionar' em Lugares",
+      "achado": "A5",
+      "severidade": "média",
+      "esperado": "'Adicionar' em Lugares & Passeios cria um lugar que aparece nessa lista.",
+      "aconteceu": "O diálogo 'Novo item' abre com Tipo = Filme e Status = Para assistir. Salvo assim, o item vai para a Biblioteca e não aparece em Lugares.",
+      "arquivo": "src/features/leisure/components/PlacesPage/PlacesPage.tsx:225-230 (a lista filtra place/event na linha 53)",
+      "palpite": "O `LeisureItemDialog` da página de Lugares é aberto sem `defaultValues={{ type: 'place' }}` nem `lockedType`, então o form usa o padrão 'movie'. HobbyFormPage trava o tipo ('Hobby', desabilitado).",
+      "reproduzir": [
+        "Abrir /app/tempo-livre/lugares e clicar em 'Adicionar'.",
+        "Ver Tipo = Filme no diálogo; informar só o título e salvar.",
+        "O item não aparece em Lugares (está na Biblioteca)."
+      ]
+    },
+    {
+      "fluxo": "F09",
+      "passo": "item salvo com tipo",
+      "achado": "A6",
+      "severidade": "média",
+      "esperado": "Depois de 'Adicionado para depois.', o item está na lista Para depois (onde foi salvo).",
+      "aconteceu": "Com um tipo escolhido no diálogo 'Guardar para depois', o item vai para a Biblioteca. O toast diz 'Adicionado para depois.' e a lista continua sem ele.",
+      "arquivo": "src/features/leisure/components/LaterPage/LaterPage.tsx:154-171 (também TodayPage.tsx:64)",
+      "palpite": "A lista só mostra `type === 'unsorted'`, mas o diálogo oferece o campo Tipo e o toast é fixo. Ou o diálogo de Para depois não deveria ter tipo, ou o toast deveria dizer para onde o item foi ('Adicionado à Biblioteca').",
+      "reproduzir": [
+        "Em Para depois, 'Guardar para depois' com título e Tipo = Filme.",
+        "O toast 'Adicionado para depois.' aparece e o item não está na lista; está em Biblioteca."
+      ]
+    },
+    {
+      "fluxo": "F10",
+      "passo": "nota só com título",
+      "achado": "A7",
+      "severidade": "baixa",
+      "esperado": "'Conteúdo' é o único campo sem '(opcional)', então uma nota sem conteúdo não deveria ser salva (ou o rótulo deveria dizer que é opcional).",
+      "aconteceu": "Com só o título, 'Salvar' habilita e a nota é criada com o corpo vazio.",
+      "arquivo": "src/features/leisure/schemas/noteSchema.ts:7",
+      "palpite": "`content: z.optional(z.string())` no schema; o rótulo do campo não tem '(opcional)'. Alinhar um com o outro.",
+      "reproduzir": [
+        "Em /app/tempo-livre/notas/nova, preencher só 'Título (opcional)'.",
+        "Clicar em 'Salvar': a nota é criada sem conteúdo."
+      ]
+    },
+    {
+      "fluxo": "F11",
+      "passo": "Salvar desabilitado explica o motivo",
+      "achado": "A8",
+      "severidade": "baixa",
+      "esperado": "Com título, início e fim preenchidos, 'Salvar' habilita ou o form mostra o que falta.",
+      "aconteceu": "'Salvar' fica desabilitado sem nenhuma mensagem. O motivo é a duração, obrigatória, que não é calculada a partir de Início/Fim e cujo rótulo ('Duração em minutos') não indica obrigatoriedade.",
+      "arquivo": "src/features/leisure/schemas/planEntrySchema.ts:119-121; src/features/leisure/components/PlanEntryFormPage/PlanEntryFormPage.tsx:315",
+      "palpite": "A regra 'Informe uma duração' está no superRefine e o botão usa `!isValid`, mas o erro só aparece depois que o campo é tocado. Calcular a duração de Início/Fim ou mostrar o erro.",
+      "reproduzir": [
+        "Em /app/tempo-livre/planejamento/nova, preencher Título, Início e Fim.",
+        "'Salvar' continua desabilitado e nada na tela diz por quê."
+      ]
+    },
+    {
+      "fluxo": "F06",
+      "passo": "único link 'Voltar para entrar'",
+      "achado": "A9",
+      "severidade": "baixa",
+      "esperado": "Um único link 'Voltar para entrar' na confirmação de envio.",
+      "aconteceu": "A tela mostra dois links 'Voltar para entrar' (o do bloco de sucesso e o do rodapé).",
+      "arquivo": "src/features/auth/components/PasswordRecoverySuccess/PasswordRecoverySuccess.tsx e ForgotPasswordFooter/ForgotPasswordFooter.tsx:23",
+      "palpite": "O rodapé continua renderizado depois do envio; esconder um dos dois no estado de sucesso.",
+      "reproduzir": [
+        "Em /forgot-password, enviar um e-mail válido.",
+        "Ver dois links 'Voltar para entrar' na tela."
+      ]
+    },
+    {
+      "fluxo": "F12",
+      "passo": "drawer tem nome acessível",
+      "achado": "A10",
+      "severidade": "baixa",
+      "esperado": "O drawer de navegação (role=dialog) tem nome acessível, como 'Menu'.",
+      "aconteceu": "O dialog não tem aria-label nem aria-labelledby; leitores de tela anunciam só 'diálogo'.",
+      "arquivo": "src/design-system/components/NavigationDrawer/NavigationDrawer.tsx:52-60",
+      "palpite": "Passar `aria-label` ao Paper/Modal pelo `slotProps` do Drawer.",
+      "reproduzir": [
+        "Em 390px de largura, abrir o menu ('Abrir menu').",
+        "Inspecionar a árvore de acessibilidade: dialog sem nome."
+      ]
+    },
+    {
+      "fluxo": "F02",
+      "passo": "voltar logo após o login",
+      "achado": "A11",
+      "severidade": "baixa",
+      "esperado": "Com a sessão aberta, Voltar a partir de /app não mostra o formulário de login (num reload o proxy manda /login para /app).",
+      "aconteceu": "Logo depois de entrar, Voltar mostra o formulário 'Entrar no Kokyu' em /login para um usuário já logado. Só uma navegação completa (reload) leva de volta a /app.",
+      "arquivo": "src/features/auth/hooks/useLoginForm.ts:66 e :83",
+      "palpite": "O login navega com `router.push(target)`, deixando /login no histórico, e o Voltar client-side reaproveita o payload de /login do Router Cache sem passar pelo proxy. `router.replace(target)` tira /login do histórico. Mesma família do achado do logout.",
+      "reproduzir": [
+        "Abrir /login e entrar com uma conta de perfil completo.",
+        "Na home, apertar Voltar no navegador.",
+        "O formulário de login aparece, embora a sessão continue ativa."
+      ]
+    }
+  ],
+  "secoes_extras": []
+}

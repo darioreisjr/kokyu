@@ -24,7 +24,7 @@ test.use(SIGNED_OUT);
 
 async function fillBirthDate(page: Page, day: string, month: string, year: string) {
   const group = page.getByRole('group', { name: 'Data de nascimento' });
-  await group.locator('[aria-label="Day"]').click();
+  await group.locator('[aria-label="Dia"]').click();
   await page.keyboard.type(day + month + year);
 }
 
@@ -68,7 +68,7 @@ test.describe('Onboarding (profile completion)', () => {
     }
     const birthDateEmpty = await page
       .getByRole('group', { name: 'Data de nascimento' })
-      .locator('[aria-label="Day"]')
+      .locator('[aria-label="Dia"]')
       .textContent();
     if (!birthDateEmpty || birthDateEmpty === 'DD') {
       await fillBirthDate(page, '28', '08', '2000');
@@ -122,7 +122,7 @@ test.describe('Onboarding (profile completion)', () => {
     }
     const birthDateEmpty = await page
       .getByRole('group', { name: 'Data de nascimento' })
-      .locator('[aria-label="Day"]')
+      .locator('[aria-label="Dia"]')
       .textContent();
     if (!birthDateEmpty || birthDateEmpty === 'DD') {
       await fillBirthDate(page, '28', '08', '2000');

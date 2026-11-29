@@ -1,0 +1,4556 @@
+{
+  "aliases": {
+    "login.titulo": {
+      "role": "heading",
+      "name": "Entrar no Kokyu"
+    },
+    "login.email": {
+      "role": "textbox",
+      "name": "E-mail"
+    },
+    "login.senha": {
+      "role": "textbox",
+      "name": "Senha"
+    },
+    "login.mostrar_senha": {
+      "role": "button",
+      "name": "Mostrar senha"
+    },
+    "login.entrar": {
+      "role": "button",
+      "name": "Entrar"
+    },
+    "login.google": {
+      "role": "button",
+      "name": "Continuar com Google"
+    },
+    "login.esqueci": {
+      "role": "link",
+      "name": "Esqueci minha senha"
+    },
+    "login.criar_conta": {
+      "role": "link",
+      "name": "Criar conta"
+    },
+    "login.lembrar": {
+      "role": "checkbox",
+      "name": "Lembrar de mim"
+    },
+    "cadastro.titulo": {
+      "role": "heading",
+      "name": "Crie sua conta"
+    },
+    "cadastro.email": {
+      "role": "textbox",
+      "name": "E-mail"
+    },
+    "cadastro.nome": {
+      "role": "textbox",
+      "name": "Nome"
+    },
+    "cadastro.sobrenome": {
+      "role": "textbox",
+      "name": "Sobrenome"
+    },
+    "cadastro.username": {
+      "role": "textbox",
+      "name": "Username"
+    },
+    "cadastro.dia": {
+      "role": "spinbutton",
+      "name": "Dia"
+    },
+    "cadastro.senha": {
+      "role": "textbox",
+      "name": "Senha"
+    },
+    "cadastro.confirmar": {
+      "role": "textbox",
+      "name": "Confirmar senha"
+    },
+    "cadastro.criar": {
+      "role": "button",
+      "name": "Criar conta"
+    },
+    "cadastro.entrar": {
+      "role": "link",
+      "name": "Entrar"
+    },
+    "cadastro.requisitos": {
+      "role": "list",
+      "name": "Requisitos de senha"
+    },
+    "cadastro.sucesso": {
+      "text": "Verifique seu e-mail",
+      "exact": true
+    },
+    "cadastro.username_disponivel": {
+      "text": "Username disponível",
+      "exact": true
+    },
+    "cadastro.username_em_uso": {
+      "text": "Este username já está em uso",
+      "exact": true
+    },
+    "cadastro.menor_de_idade": {
+      "text": "Você precisa ter pelo menos 18 anos para criar uma conta",
+      "exact": true
+    },
+    "cadastro.senha_fraca": {
+      "text": "A senha não atende aos requisitos mínimos",
+      "exact": true
+    },
+    "esqueci.titulo": {
+      "role": "heading",
+      "name": "Recupere sua senha"
+    },
+    "esqueci.email": {
+      "role": "textbox",
+      "name": "E-mail"
+    },
+    "esqueci.enviar": {
+      "role": "button",
+      "name": "Enviar instruções"
+    },
+    "esqueci.voltar": {
+      "role": "link",
+      "name": "Voltar para entrar"
+    },
+    "esqueci.confirmacao": {
+      "role": "heading",
+      "name": "Verifique seu e-mail"
+    },
+    "esqueci.reenviar": {
+      "role": "button",
+      "name": "^Enviar novamente",
+      "regex": true
+    },
+    "reset.titulo": {
+      "role": "heading",
+      "name": "Defina uma nova senha"
+    },
+    "reset.senha": {
+      "role": "textbox",
+      "name": "Nova senha"
+    },
+    "reset.confirmar": {
+      "role": "textbox",
+      "name": "Confirmar nova senha"
+    },
+    "reset.salvar": {
+      "role": "button",
+      "name": "Salvar nova senha"
+    },
+    "reset.nao_coincidem": {
+      "text": "As senhas não coincidem",
+      "exact": true
+    },
+    "reset.sucesso": {
+      "text": "Senha redefinida",
+      "exact": true
+    },
+    "reset.ir_login": {
+      "role": "link",
+      "name": "Ir para o login"
+    },
+    "reset.link_invalido": {
+      "text": "Link inválido ou expirado",
+      "exact": true
+    },
+    "reset.solicitar": {
+      "role": "link",
+      "name": "Solicitar novo link"
+    },
+    "val.informe_email": {
+      "text": "Informe seu e-mail",
+      "exact": true
+    },
+    "val.email_invalido": {
+      "text": "Informe um e-mail válido",
+      "exact": true
+    },
+    "val.informe_senha": {
+      "text": "Informe sua senha",
+      "exact": true
+    },
+    "login.credenciais_invalidas": {
+      "text": "E-mail ou senha inválidos.",
+      "exact": true
+    },
+    "onb.titulo": {
+      "role": "heading",
+      "name": "Complete seu perfil"
+    },
+    "onb.nome": {
+      "role": "textbox",
+      "name": "Nome"
+    },
+    "onb.sobrenome": {
+      "role": "textbox",
+      "name": "Sobrenome"
+    },
+    "onb.username": {
+      "role": "textbox",
+      "name": "Username"
+    },
+    "onb.dia": {
+      "role": "spinbutton",
+      "name": "Dia"
+    },
+    "onb.continuar": {
+      "role": "button",
+      "name": "Continuar"
+    },
+    "shell.sair": {
+      "role": "button",
+      "name": "Sair"
+    },
+    "shell.recolher": {
+      "role": "button",
+      "name": "Recolher menu"
+    },
+    "shell.expandir": {
+      "role": "button",
+      "name": "Expandir menu"
+    },
+    "shell.nav": {
+      "role": "navigation",
+      "name": "Navegação principal"
+    },
+    "shell.link_respiracao": {
+      "role": "link",
+      "name": "Respiração"
+    },
+    "shell.link_tempo_livre": {
+      "role": "link",
+      "name": "Tempo Livre"
+    },
+    "shell.link_perfil": {
+      "role": "link",
+      "name": "Perfil"
+    },
+    "shell.abrir_menu": {
+      "role": "button",
+      "name": "Abrir menu"
+    },
+    "shell.missoes_bloqueado": {
+      "role": "button",
+      "name": "Missões Em breve"
+    },
+    "shell.configuracoes_bloqueado": {
+      "role": "button",
+      "name": "Configurações Em breve"
+    },
+    "home.titulo": {
+      "role": "heading",
+      "name": "Respiração",
+      "level": 1
+    },
+    "home.personalizar": {
+      "role": "button",
+      "name": "Personalizar Respiração"
+    },
+    "home.dialog_personalizar": {
+      "role": "dialog",
+      "name": "^Personalizar Respiração",
+      "regex": true
+    },
+    "home.switch_em_foco": {
+      "role": "switch",
+      "name": "Mostrar seção Em foco"
+    },
+    "home.secao_em_foco": {
+      "role": "heading",
+      "name": "Em foco"
+    },
+    "home.fechar_dialog": {
+      "role": "button",
+      "name": "Fechar"
+    },
+    "home.abrir_missoes": {
+      "role": "button",
+      "name": "Abrir Missões"
+    },
+    "home.abrir_metas": {
+      "role": "button",
+      "name": "Abrir Metas"
+    },
+    "home.ver_dia": {
+      "role": "button",
+      "name": "Ver dia completo"
+    },
+    "home.abrir_tempo_livre": {
+      "role": "button",
+      "name": "Abrir Tempo Livre"
+    },
+    "perfil.titulo": {
+      "role": "heading",
+      "name": "Perfil"
+    },
+    "perfil.nome": {
+      "role": "textbox",
+      "name": "Nome"
+    },
+    "perfil.sobrenome": {
+      "role": "textbox",
+      "name": "Sobrenome"
+    },
+    "perfil.email": {
+      "role": "textbox",
+      "name": "E-mail"
+    },
+    "perfil.username": {
+      "role": "textbox",
+      "name": "Username"
+    },
+    "perfil.ano": {
+      "role": "spinbutton",
+      "name": "Ano"
+    },
+    "perfil.salvar": {
+      "role": "button",
+      "name": "Salvar alterações"
+    },
+    "perfil.descartar": {
+      "role": "button",
+      "name": "Descartar alterações"
+    },
+    "perfil.sucesso": {
+      "text": "Perfil atualizado com sucesso.",
+      "exact": true
+    },
+    "tl.titulo": {
+      "role": "heading",
+      "name": "Tempo Livre",
+      "level": 1
+    },
+    "tl.tabs": {
+      "role": "tablist",
+      "name": "Seções de Tempo Livre"
+    },
+    "tl.tab_para_depois": {
+      "role": "tab",
+      "name": "Para depois"
+    },
+    "tl.tab_biblioteca": {
+      "role": "tab",
+      "name": "Biblioteca"
+    },
+    "tl.tab_notas": {
+      "role": "tab",
+      "name": "Notas"
+    },
+    "tl.tab_historico": {
+      "role": "tab",
+      "name": "Histórico"
+    },
+    "tl.tab_lugares": {
+      "role": "tab",
+      "name": "Lugares & Passeios"
+    },
+    "tl.tab_hobbies": {
+      "role": "tab",
+      "name": "Hobbies"
+    },
+    "tl.tab_planejamento": {
+      "role": "tab",
+      "name": "Planejamento"
+    },
+    "pd.titulo": {
+      "role": "heading",
+      "name": "Para depois"
+    },
+    "pd.guardar": {
+      "role": "button",
+      "name": "Guardar para depois",
+      "nth": 0
+    },
+    "pd.dialog": {
+      "role": "dialog",
+      "name": "Guardar para depois"
+    },
+    "pd.vazio": {
+      "text": "Sua lista está vazia.",
+      "exact": true
+    },
+    "pd.toast": {
+      "text": "Adicionado para depois.",
+      "exact": true
+    },
+    "pd.organizar": {
+      "role": "button",
+      "name": "Organizar"
+    },
+    "pd.mais_acoes": {
+      "role": "button",
+      "name": "Mais ações"
+    },
+    "menu.arquivar": {
+      "role": "menuitem",
+      "name": "Arquivar"
+    },
+    "menu.excluir": {
+      "role": "menuitem",
+      "name": "Excluir"
+    },
+    "dlg.titulo": {
+      "role": "textbox",
+      "name": "Título"
+    },
+    "dlg.tipo_opcional": {
+      "role": "combobox",
+      "name": "Tipo (opcional)"
+    },
+    "dlg.tipo": {
+      "role": "combobox",
+      "name": "Tipo"
+    },
+    "dlg.salvar": {
+      "role": "button",
+      "name": "Salvar"
+    },
+    "dlg.cancelar": {
+      "role": "button",
+      "name": "Cancelar"
+    },
+    "dlg.informe_titulo": {
+      "text": "Informe um título",
+      "exact": true
+    },
+    "item.dialog_editar": {
+      "role": "dialog",
+      "name": "Editar item"
+    },
+    "item.dialog_novo": {
+      "role": "dialog",
+      "name": "Novo item"
+    },
+    "item.erro_carregar": {
+      "text": "Não foi possível carregar este item agora. Tente novamente.",
+      "exact": true
+    },
+    "bib.titulo": {
+      "role": "heading",
+      "name": "Biblioteca"
+    },
+    "bib.busca": {
+      "role": "textbox",
+      "name": "Buscar na biblioteca"
+    },
+    "notas.titulo": {
+      "role": "heading",
+      "name": "Notas"
+    },
+    "notas.nova": {
+      "role": "button",
+      "name": "Nova nota",
+      "nth": 0
+    },
+    "notas.form_nova": {
+      "role": "heading",
+      "name": "Nova nota"
+    },
+    "notas.form_editar": {
+      "role": "heading",
+      "name": "Editar nota"
+    },
+    "notas.titulo_input": {
+      "role": "textbox",
+      "name": "Título (opcional)"
+    },
+    "notas.conteudo": {
+      "role": "textbox",
+      "name": "Conteúdo (opcional)"
+    },
+    "notas.salvar": {
+      "role": "button",
+      "name": "Salvar"
+    },
+    "notas.arquivar": {
+      "role": "button",
+      "name": "Arquivar"
+    },
+    "notas.toast": {
+      "text": "Nota salva.",
+      "exact": true
+    },
+    "notas.ativas": {
+      "role": "button",
+      "name": "Ativas"
+    },
+    "notas.arquivadas": {
+      "role": "button",
+      "name": "Arquivadas"
+    },
+    "notas.editar": {
+      "role": "link",
+      "name": "Editar"
+    },
+    "notas.fechar": {
+      "role": "button",
+      "name": "Fechar"
+    },
+    "hobbies.titulo": {
+      "role": "heading",
+      "name": "Hobbies"
+    },
+    "hobbies.adicionar": {
+      "role": "button",
+      "name": "Adicionar",
+      "nth": 0
+    },
+    "hobby.form": {
+      "role": "heading",
+      "name": "Novo hobby"
+    },
+    "lugares.titulo": {
+      "role": "heading",
+      "name": "Lugares & Passeios"
+    },
+    "lugares.adicionar": {
+      "role": "button",
+      "name": "Adicionar",
+      "nth": 0
+    },
+    "plan.titulo": {
+      "role": "heading",
+      "name": "Planejamento"
+    },
+    "plan.planejar": {
+      "role": "link",
+      "name": "Planejar atividade"
+    },
+    "plan.form": {
+      "role": "heading",
+      "name": "Planejar atividade"
+    },
+    "plan.inicio": {
+      "role": "textbox",
+      "name": "Início"
+    },
+    "plan.fim": {
+      "role": "textbox",
+      "name": "Fim"
+    },
+    "hist.titulo": {
+      "role": "heading",
+      "name": "Histórico"
+    },
+    "nf.titulo": {
+      "role": "heading",
+      "name": "Você saiu da rota de respiração"
+    },
+    "nf.voltar": {
+      "role": "link",
+      "name": "Voltar ao início"
+    },
+    "notas.confirmar_arquivar": {
+      "role": "dialog",
+      "name": "Arquivar nota?"
+    },
+    "plan.duracao": {
+      "role": "spinbutton",
+      "name": "Duração em minutos"
+    },
+    "pd.toast_biblioteca": {
+      "text": "Adicionado à Biblioteca.",
+      "exact": true
+    },
+    "dlg.categoria": {
+      "role": "combobox",
+      "name": "Categoria"
+    },
+    "home.switch_saudacao": {
+      "role": "switch",
+      "name": "Mostrar saudação"
+    },
+    "home.saudacao": {
+      "text": "^(Bom dia|Boa tarde|Boa noite)",
+      "regex": true
+    },
+    "home.vazio_guardar": {
+      "role": "button",
+      "name": "Guardar algo para depois"
+    },
+    "home.vazio_criar_missao": {
+      "role": "button",
+      "name": "Criar primeira Missão"
+    },
+    "menu.iniciar": {
+      "role": "menuitem",
+      "name": "Iniciar"
+    }
+  },
+  "rotas": {
+    "deslogado": {
+      "/": {
+        "networkidle": "não estabilizou; pendentes: blob:https://challenges.cloudflare.com/4a64f99c-5f4c-4814-a770-f1c303afbd75",
+        "status_http": 200,
+        "url_final": "/login",
+        "titulo": "Entrar · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Entrar no Kokyu",
+              "id": "auth-heading",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Mostrar senha",
+              "visivel": true
+            },
+            {
+              "name": "Entrar",
+              "visivel": true
+            },
+            {
+              "name": "Continuar com Google",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Esqueci minha senha",
+              "visivel": true
+            },
+            {
+              "name": "Criar conta",
+              "visivel": true
+            }
+          ],
+          "textbox": [
+            {
+              "name": "E-mail",
+              "id": "_R_1halainpfniv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Senha",
+              "id": "_R_2halainpfniv7llb_",
+              "visivel": true
+            }
+          ],
+          "checkbox": [
+            {
+              "name": "Lembrar de mim",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/login": {
+        "networkidle": "não estabilizou; pendentes: blob:https://challenges.cloudflare.com/55c92123-eff6-4901-a0f1-8a1214d80b65",
+        "status_http": 200,
+        "url_final": "/login",
+        "titulo": "Entrar · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Entrar no Kokyu",
+              "id": "auth-heading",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Mostrar senha",
+              "visivel": true
+            },
+            {
+              "name": "Entrar",
+              "visivel": true
+            },
+            {
+              "name": "Continuar com Google",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Esqueci minha senha",
+              "visivel": true
+            },
+            {
+              "name": "Criar conta",
+              "visivel": true
+            }
+          ],
+          "textbox": [
+            {
+              "name": "E-mail",
+              "id": "_R_1halainpfniv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Senha",
+              "id": "_R_2halainpfniv7llb_",
+              "visivel": true
+            }
+          ],
+          "checkbox": [
+            {
+              "name": "Lembrar de mim",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/create-account": {
+        "networkidle": "não estabilizou; pendentes: blob:https://challenges.cloudflare.com/39e19d42-ea59-4523-966e-5832f3fc68bb",
+        "status_http": 200,
+        "url_final": "/create-account",
+        "titulo": "Criar conta · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Crie sua conta",
+              "id": "auth-heading",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Choose date",
+              "visivel": true
+            },
+            {
+              "name": "Mostrar senha",
+              "visivel": true
+            },
+            {
+              "name": "Mostrar senha",
+              "visivel": true
+            },
+            {
+              "name": "Criar conta",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Entrar",
+              "visivel": true
+            }
+          ],
+          "textbox": [
+            {
+              "name": "E-mail",
+              "id": "_R_oqlainpfniv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Nome",
+              "id": "_R_p8qlainpfniv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Sobrenome",
+              "id": "_R_198qlainpfniv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Username",
+              "id": "_R_poqlainpfniv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Senha",
+              "id": "_R_q8qlainpfniv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Confirmar senha",
+              "id": "_R_2oqlainpfniv7llb_",
+              "visivel": true
+            }
+          ],
+          "spinbutton": [
+            {
+              "name": "Day",
+              "visivel": true
+            },
+            {
+              "name": "Month",
+              "visivel": true
+            },
+            {
+              "name": "Year",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/forgot-password": {
+        "networkidle": "não estabilizou; pendentes: blob:https://challenges.cloudflare.com/341ab8a6-132d-485f-93b8-450605c1116f",
+        "status_http": 200,
+        "url_final": "/forgot-password",
+        "titulo": "Recuperar senha · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Recupere sua senha",
+              "id": "auth-heading",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Enviar instruções",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Voltar para entrar",
+              "visivel": true
+            }
+          ],
+          "textbox": [
+            {
+              "name": "E-mail",
+              "id": "_R_qlainpfniv7llb_",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/reset-password": {
+        "status_http": 200,
+        "url_final": "/reset-password",
+        "titulo": "Redefinir senha · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Defina uma nova senha",
+              "id": "auth-heading",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Solicitar novo link",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/auth/callback": {
+        "networkidle": "não estabilizou; pendentes: blob:https://challenges.cloudflare.com/f6feb498-38cc-4d34-bea6-d1f4999b8e40",
+        "status_http": 200,
+        "url_final": "/login?error=auth_callback_failed",
+        "titulo": "Entrar · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Entrar no Kokyu",
+              "id": "auth-heading",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Mostrar senha",
+              "visivel": true
+            },
+            {
+              "name": "Entrar",
+              "visivel": true
+            },
+            {
+              "name": "Continuar com Google",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Esqueci minha senha",
+              "visivel": true
+            },
+            {
+              "name": "Criar conta",
+              "visivel": true
+            }
+          ],
+          "textbox": [
+            {
+              "name": "E-mail",
+              "id": "_R_1halainpfniv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Senha",
+              "id": "_R_2halainpfniv7llb_",
+              "visivel": true
+            }
+          ],
+          "checkbox": [
+            {
+              "name": "Lembrar de mim",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/perfil/completar": {
+        "networkidle": "não estabilizou; pendentes: blob:https://challenges.cloudflare.com/4ddf6f46-98d8-41ac-86a5-25cb9ab2fa27",
+        "status_http": 200,
+        "url_final": "/login",
+        "titulo": "Entrar · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Entrar no Kokyu",
+              "id": "auth-heading",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Mostrar senha",
+              "visivel": true
+            },
+            {
+              "name": "Entrar",
+              "visivel": true
+            },
+            {
+              "name": "Continuar com Google",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Esqueci minha senha",
+              "visivel": true
+            },
+            {
+              "name": "Criar conta",
+              "visivel": true
+            }
+          ],
+          "textbox": [
+            {
+              "name": "E-mail",
+              "id": "_R_1halainpfniv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Senha",
+              "id": "_R_2halainpfniv7llb_",
+              "visivel": true
+            }
+          ],
+          "checkbox": [
+            {
+              "name": "Lembrar de mim",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app": {
+        "networkidle": "não estabilizou; pendentes: blob:https://challenges.cloudflare.com/e9b8a1b9-7fbb-42cc-86c8-c3952b557d20",
+        "status_http": 200,
+        "url_final": "/login",
+        "titulo": "Entrar · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Entrar no Kokyu",
+              "id": "auth-heading",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Mostrar senha",
+              "visivel": true
+            },
+            {
+              "name": "Entrar",
+              "visivel": true
+            },
+            {
+              "name": "Continuar com Google",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Esqueci minha senha",
+              "visivel": true
+            },
+            {
+              "name": "Criar conta",
+              "visivel": true
+            }
+          ],
+          "textbox": [
+            {
+              "name": "E-mail",
+              "id": "_R_1halainpfniv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Senha",
+              "id": "_R_2halainpfniv7llb_",
+              "visivel": true
+            }
+          ],
+          "checkbox": [
+            {
+              "name": "Lembrar de mim",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/rota-que-nao-existe": {
+        "status_http": 404,
+        "url_final": "/rota-que-nao-existe",
+        "titulo": "Página não encontrada · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "404",
+              "visivel": true
+            },
+            {
+              "name": "Você saiu da rota de respiração",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Voltar ao início",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [
+          {
+            "tipo": "rede",
+            "texto": "GET http://localhost:3001/rota-que-nao-existe -> 404",
+            "reprova": true
+          },
+          {
+            "tipo": "console-error",
+            "texto": "Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:3001/rota-que-nao-existe:0)",
+            "reprova": false
+          }
+        ],
+        "avisos_console": 0,
+        "status_passo": "FALHA",
+        "erro": "rede: GET http://localhost:3001/rota-que-nao-existe -> 404"
+      }
+    },
+    "logado": {
+      "/app": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Agora",
+              "visivel": true
+            },
+            {
+              "name": "Próximo",
+              "visivel": true
+            },
+            {
+              "name": "Almoço: Frango grelhado com arroz e feijão",
+              "visivel": true
+            },
+            {
+              "name": "Reunião de Alinhamento Semanal",
+              "visivel": true
+            },
+            {
+              "name": "Reunião de Diretoria",
+              "visivel": true
+            },
+            {
+              "name": "Lanche da tarde",
+              "visivel": true
+            },
+            {
+              "name": "Em foco",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo do dia",
+              "visivel": true
+            },
+            {
+              "name": "Carga do dia",
+              "visivel": true
+            },
+            {
+              "name": "Áreas de hoje",
+              "id": "_r_7_",
+              "visivel": true
+            },
+            {
+              "name": "Missões",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição",
+              "visivel": true
+            },
+            {
+              "name": "Metas",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Precisa de atenção",
+              "visivel": true
+            },
+            {
+              "name": "Tempo livre",
+              "visivel": true
+            },
+            {
+              "name": "Adicionar",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            },
+            {
+              "name": "Personalizar Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Ver o que cabe aqui",
+              "visivel": true
+            },
+            {
+              "name": "Ações para Almoço: Frango grelhado com arroz e feijão",
+              "visivel": true
+            },
+            {
+              "name": "Ações para Reunião de Alinhamento Semanal",
+              "visivel": true
+            },
+            {
+              "name": "Ações para Reunião de Diretoria",
+              "visivel": true
+            },
+            {
+              "name": "Ações para Lanche da tarde",
+              "visivel": true
+            },
+            {
+              "name": "Ver dia completo",
+              "visivel": true
+            },
+            {
+              "name": "Concluir missão Enviar relatório mensal",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Missões",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Hábitos",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Treinamento",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Nutrição",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Metas",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Ver agenda",
+              "visivel": true
+            },
+            {
+              "name": "Ver agenda",
+              "visivel": true
+            },
+            {
+              "name": "Ver missões",
+              "visivel": true
+            },
+            {
+              "name": "Ver meta",
+              "visivel": true
+            },
+            {
+              "name": "Ver meta",
+              "visivel": true
+            },
+            {
+              "name": "Beber 2.5L de água",
+              "visivel": true
+            },
+            {
+              "name": "Ler 20 páginas",
+              "visivel": true
+            },
+            {
+              "name": "Treino de Força",
+              "visivel": true
+            },
+            {
+              "name": "Ver o que cabe aqui",
+              "visivel": true
+            },
+            {
+              "name": "Nova missão",
+              "visivel": true
+            },
+            {
+              "name": "Registrar hábito",
+              "visivel": true
+            },
+            {
+              "name": "Planejar treino",
+              "visivel": true
+            },
+            {
+              "name": "Adicionar refeição",
+              "visivel": true
+            },
+            {
+              "name": "Guardar para depois",
+              "visivel": true
+            },
+            {
+              "name": "Nova meta",
+              "visivel": true
+            },
+            {
+              "name": "Novo compromisso",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/perfil": {
+        "status_http": 200,
+        "url_final": "/app/perfil",
+        "titulo": "Perfil · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Perfil",
+              "visivel": true
+            },
+            {
+              "name": "Identidade",
+              "visivel": true
+            },
+            {
+              "name": "Informações pessoais",
+              "visivel": true
+            },
+            {
+              "name": "Conta",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            },
+            {
+              "name": "Alterar foto",
+              "visivel": true
+            },
+            {
+              "name": "Foto de perfil",
+              "visivel": true
+            },
+            {
+              "name": "Choose date, selected date is 1 jan 1990",
+              "visivel": true
+            },
+            {
+              "name": "Descartar alterações",
+              "visivel": true
+            },
+            {
+              "name": "Salvar alterações",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "textbox": [
+            {
+              "name": "Nome",
+              "id": "_R_ckdaiav5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Sobrenome",
+              "id": "_R_kkdaiav5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Username",
+              "id": "_R_sdaiav5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Sobre você",
+              "id": "_R_d4daiav5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Idade",
+              "id": "_R_kktaiav5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Estado/Região",
+              "id": "_R_d4taiav5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Cidade",
+              "id": "_R_l4taiav5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "E-mail",
+              "id": "_R_ldaiav5uiiv7llb_",
+              "visivel": true
+            }
+          ],
+          "combobox": [
+            {
+              "name": "País",
+              "id": "_R_staiav5uiiv7llb_",
+              "visivel": true
+            }
+          ],
+          "spinbutton": [
+            {
+              "name": "Day",
+              "visivel": true
+            },
+            {
+              "name": "Month",
+              "visivel": true
+            },
+            {
+              "name": "Year",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/perfil/completar": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Agora",
+              "visivel": true
+            },
+            {
+              "name": "Próximo",
+              "visivel": true
+            },
+            {
+              "name": "Almoço: Frango grelhado com arroz e feijão",
+              "visivel": true
+            },
+            {
+              "name": "Reunião de Alinhamento Semanal",
+              "visivel": true
+            },
+            {
+              "name": "Reunião de Diretoria",
+              "visivel": true
+            },
+            {
+              "name": "Lanche da tarde",
+              "visivel": true
+            },
+            {
+              "name": "Em foco",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo do dia",
+              "visivel": true
+            },
+            {
+              "name": "Carga do dia",
+              "visivel": true
+            },
+            {
+              "name": "Áreas de hoje",
+              "id": "_r_7_",
+              "visivel": true
+            },
+            {
+              "name": "Missões",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição",
+              "visivel": true
+            },
+            {
+              "name": "Metas",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Precisa de atenção",
+              "visivel": true
+            },
+            {
+              "name": "Tempo livre",
+              "visivel": true
+            },
+            {
+              "name": "Adicionar",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            },
+            {
+              "name": "Personalizar Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Ver o que cabe aqui",
+              "visivel": true
+            },
+            {
+              "name": "Ações para Almoço: Frango grelhado com arroz e feijão",
+              "visivel": true
+            },
+            {
+              "name": "Ações para Reunião de Alinhamento Semanal",
+              "visivel": true
+            },
+            {
+              "name": "Ações para Reunião de Diretoria",
+              "visivel": true
+            },
+            {
+              "name": "Ações para Lanche da tarde",
+              "visivel": true
+            },
+            {
+              "name": "Ver dia completo",
+              "visivel": true
+            },
+            {
+              "name": "Concluir missão Enviar relatório mensal",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Missões",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Hábitos",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Treinamento",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Nutrição",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Metas",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Ver agenda",
+              "visivel": true
+            },
+            {
+              "name": "Ver agenda",
+              "visivel": true
+            },
+            {
+              "name": "Ver missões",
+              "visivel": true
+            },
+            {
+              "name": "Ver meta",
+              "visivel": true
+            },
+            {
+              "name": "Ver meta",
+              "visivel": true
+            },
+            {
+              "name": "Beber 2.5L de água",
+              "visivel": true
+            },
+            {
+              "name": "Ler 20 páginas",
+              "visivel": true
+            },
+            {
+              "name": "Treino de Força",
+              "visivel": true
+            },
+            {
+              "name": "Ver o que cabe aqui",
+              "visivel": true
+            },
+            {
+              "name": "Nova missão",
+              "visivel": true
+            },
+            {
+              "name": "Registrar hábito",
+              "visivel": true
+            },
+            {
+              "name": "Planejar treino",
+              "visivel": true
+            },
+            {
+              "name": "Adicionar refeição",
+              "visivel": true
+            },
+            {
+              "name": "Guardar para depois",
+              "visivel": true
+            },
+            {
+              "name": "Nova meta",
+              "visivel": true
+            },
+            {
+              "name": "Novo compromisso",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/login": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Agora",
+              "visivel": true
+            },
+            {
+              "name": "Próximo",
+              "visivel": true
+            },
+            {
+              "name": "Almoço: Frango grelhado com arroz e feijão",
+              "visivel": true
+            },
+            {
+              "name": "Reunião de Alinhamento Semanal",
+              "visivel": true
+            },
+            {
+              "name": "Reunião de Diretoria",
+              "visivel": true
+            },
+            {
+              "name": "Lanche da tarde",
+              "visivel": true
+            },
+            {
+              "name": "Em foco",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo do dia",
+              "visivel": true
+            },
+            {
+              "name": "Carga do dia",
+              "visivel": true
+            },
+            {
+              "name": "Áreas de hoje",
+              "id": "_r_7_",
+              "visivel": true
+            },
+            {
+              "name": "Missões",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição",
+              "visivel": true
+            },
+            {
+              "name": "Metas",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Precisa de atenção",
+              "visivel": true
+            },
+            {
+              "name": "Tempo livre",
+              "visivel": true
+            },
+            {
+              "name": "Adicionar",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            },
+            {
+              "name": "Personalizar Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Ver o que cabe aqui",
+              "visivel": true
+            },
+            {
+              "name": "Ações para Almoço: Frango grelhado com arroz e feijão",
+              "visivel": true
+            },
+            {
+              "name": "Ações para Reunião de Alinhamento Semanal",
+              "visivel": true
+            },
+            {
+              "name": "Ações para Reunião de Diretoria",
+              "visivel": true
+            },
+            {
+              "name": "Ações para Lanche da tarde",
+              "visivel": true
+            },
+            {
+              "name": "Ver dia completo",
+              "visivel": true
+            },
+            {
+              "name": "Concluir missão Enviar relatório mensal",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Missões",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Hábitos",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Treinamento",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Nutrição",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Metas",
+              "visivel": true
+            },
+            {
+              "name": "Abrir Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Ver agenda",
+              "visivel": true
+            },
+            {
+              "name": "Ver agenda",
+              "visivel": true
+            },
+            {
+              "name": "Ver missões",
+              "visivel": true
+            },
+            {
+              "name": "Ver meta",
+              "visivel": true
+            },
+            {
+              "name": "Ver meta",
+              "visivel": true
+            },
+            {
+              "name": "Beber 2.5L de água",
+              "visivel": true
+            },
+            {
+              "name": "Ler 20 páginas",
+              "visivel": true
+            },
+            {
+              "name": "Treino de Força",
+              "visivel": true
+            },
+            {
+              "name": "Ver o que cabe aqui",
+              "visivel": true
+            },
+            {
+              "name": "Nova missão",
+              "visivel": true
+            },
+            {
+              "name": "Registrar hábito",
+              "visivel": true
+            },
+            {
+              "name": "Planejar treino",
+              "visivel": true
+            },
+            {
+              "name": "Adicionar refeição",
+              "visivel": true
+            },
+            {
+              "name": "Guardar para depois",
+              "visivel": true
+            },
+            {
+              "name": "Nova meta",
+              "visivel": true
+            },
+            {
+              "name": "Novo compromisso",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/tempo-livre": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre",
+        "titulo": "Tempo Livre · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            },
+            {
+              "name": "Adicionar",
+              "visivel": true
+            },
+            {
+              "name": "15 min",
+              "visivel": true
+            },
+            {
+              "name": "30 min",
+              "visivel": true
+            },
+            {
+              "name": "45 min",
+              "visivel": true
+            },
+            {
+              "name": "1 hora",
+              "visivel": true
+            },
+            {
+              "name": "2 horas",
+              "visivel": true
+            },
+            {
+              "name": "Noite livre",
+              "visivel": true
+            },
+            {
+              "name": "Personalizado",
+              "visivel": true
+            },
+            {
+              "name": "Relaxar",
+              "visivel": true
+            },
+            {
+              "name": "Me divertir",
+              "visivel": true
+            },
+            {
+              "name": "Aprender algo",
+              "visivel": true
+            },
+            {
+              "name": "Sair de casa",
+              "visivel": true
+            },
+            {
+              "name": "Ficar em casa",
+              "visivel": true
+            },
+            {
+              "name": "Algo rápido",
+              "visivel": true
+            },
+            {
+              "name": "Algo mais longo",
+              "visivel": true
+            },
+            {
+              "name": "Em casa",
+              "visivel": true
+            },
+            {
+              "name": "Fora de casa",
+              "visivel": true
+            },
+            {
+              "name": "Sozinho",
+              "visivel": true
+            },
+            {
+              "name": "Com outras pessoas",
+              "visivel": true
+            },
+            {
+              "name": "Encontrar algo para fazer",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/tempo-livre/para-depois": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre/para-depois",
+        "titulo": "Para depois · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Para depois",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            },
+            {
+              "name": "Guardar para depois",
+              "visivel": true
+            },
+            {
+              "name": "Guardar alguma coisa",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/tempo-livre/biblioteca": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre/biblioteca",
+        "titulo": "Biblioteca · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            },
+            {
+              "name": "Adicionar",
+              "visivel": true
+            },
+            {
+              "name": "Grade",
+              "visivel": true
+            },
+            {
+              "name": "Lista",
+              "visivel": true
+            },
+            {
+              "name": "Todos",
+              "visivel": true
+            },
+            {
+              "name": "Filmes",
+              "visivel": true
+            },
+            {
+              "name": "Séries",
+              "visivel": true
+            },
+            {
+              "name": "Livros",
+              "visivel": true
+            },
+            {
+              "name": "Audiobooks",
+              "visivel": true
+            },
+            {
+              "name": "Jogos",
+              "visivel": true
+            },
+            {
+              "name": "Podcasts",
+              "visivel": true
+            },
+            {
+              "name": "Música",
+              "visivel": true
+            },
+            {
+              "name": "Vídeos",
+              "visivel": true
+            },
+            {
+              "name": "Artigos",
+              "visivel": true
+            },
+            {
+              "name": "Favoritas",
+              "visivel": true
+            },
+            {
+              "name": "Criar lista",
+              "visivel": true
+            },
+            {
+              "name": "Adicionar",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "textbox": [
+            {
+              "name": "Buscar na biblioteca",
+              "id": "_R_1j2inpfl5uiiv7llb_",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/tempo-livre/planejamento": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre/planejamento",
+        "titulo": "Planejamento · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Planejamento",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            },
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Semana",
+              "visivel": true
+            },
+            {
+              "name": "Arquivados",
+              "visivel": true
+            },
+            {
+              "name": "Semana anterior",
+              "visivel": true
+            },
+            {
+              "name": "Próxima semana",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            },
+            {
+              "name": "Planejar atividade",
+              "visivel": true
+            },
+            {
+              "name": "Planejar primeira atividade",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/tempo-livre/planejamento/nova": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre/planejamento/nova",
+        "titulo": "Planejar atividade · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Planejar atividade",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            },
+            {
+              "name": "Choose date, selected date is 29 nov 2026",
+              "visivel": true
+            },
+            {
+              "name": "Cancelar",
+              "visivel": true
+            },
+            {
+              "name": "Salvar",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "textbox": [
+            {
+              "name": "Título",
+              "id": "_R_ad9bsnpfl5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Início",
+              "id": "_R_cmd9bsnpfl5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Fim",
+              "id": "_R_kmd9bsnpfl5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Notas (opcional)",
+              "id": "_R_ud9bsnpfl5uiiv7llb_",
+              "visivel": true
+            }
+          ],
+          "combobox": [
+            {
+              "name": "Recorrência",
+              "id": "_R_6d9bsnpfl5uiiv7llb_",
+              "visivel": true
+            }
+          ],
+          "switch": [
+            {
+              "name": "Lembrete",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ],
+          "spinbutton": [
+            {
+              "name": "Day",
+              "visivel": true
+            },
+            {
+              "name": "Month",
+              "visivel": true
+            },
+            {
+              "name": "Year",
+              "visivel": true
+            },
+            {
+              "name": "Duração em minutos",
+              "id": "_R_qd9bsnpfl5uiiv7llb_",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/tempo-livre/planejamento/id-inexistente/editar": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre/planejamento/id-inexistente/editar",
+        "titulo": "Editar planejamento · Kokyu",
+        "elementos": {
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [
+          {
+            "tipo": "rede",
+            "texto": "GET http://localhost:3000/api/v1/leisure/plan/id-inexistente -> 400",
+            "reprova": true
+          },
+          {
+            "tipo": "console-error",
+            "texto": "Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:3000/api/v1/leisure/plan/id-inexistente:0)",
+            "reprova": false
+          }
+        ],
+        "avisos_console": 0,
+        "status_passo": "FALHA",
+        "erro": "rede: GET http://localhost:3000/api/v1/leisure/plan/id-inexistente -> 400"
+      },
+      "/app/tempo-livre/historico": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre/historico",
+        "titulo": "Histórico · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/tempo-livre/hobbies": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre/hobbies",
+        "titulo": "Hobbies · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Hobbies",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            },
+            {
+              "name": "Adicionar",
+              "visivel": true
+            },
+            {
+              "name": "Adicionar",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/tempo-livre/hobbies/novo": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre/hobbies/novo",
+        "titulo": "Novo hobby · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Novo hobby",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            },
+            {
+              "name": "Enviar do computador",
+              "visivel": true
+            },
+            {
+              "name": "Cancelar",
+              "visivel": true
+            },
+            {
+              "name": "Salvar",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "textbox": [
+            {
+              "name": "Título",
+              "id": "_R_6d9bsnpfl5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Link da imagem (opcional)",
+              "id": "_R_6kad9bsnpfl5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Descrição (opcional)",
+              "id": "_R_1ad9bsnpfl5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Link (opcional)",
+              "id": "_R_ded9bsnpfl5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Recomendado por (opcional)",
+              "id": "_R_led9bsnpfl5uiiv7llb_",
+              "visivel": true
+            }
+          ],
+          "combobox": [
+            {
+              "name": "Tipo",
+              "id": "_R_ced9bsnpfl5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Status",
+              "id": "_R_ked9bsnpfl5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Duração",
+              "id": "_R_cud9bsnpfl5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Prioridade (opcional)",
+              "id": "_R_12d9bsnpfl5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Tags (opcional)",
+              "id": "_R_16d9bsnpfl5uiiv7llb_",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/tempo-livre/lugares": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre/lugares",
+        "titulo": "Lugares & Passeios · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            },
+            {
+              "name": "Adicionar",
+              "visivel": true
+            },
+            {
+              "name": "Todos",
+              "visivel": true
+            },
+            {
+              "name": "Quero conhecer",
+              "visivel": true
+            },
+            {
+              "name": "Planejado",
+              "visivel": true
+            },
+            {
+              "name": "Visitado",
+              "visivel": true
+            },
+            {
+              "name": "Adicionar",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/tempo-livre/notas": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre/notas",
+        "titulo": "Notas · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Notas",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            },
+            {
+              "name": "Nova nota",
+              "visivel": true
+            },
+            {
+              "name": "Ativas",
+              "visivel": true
+            },
+            {
+              "name": "Arquivadas",
+              "visivel": true
+            },
+            {
+              "name": "Nova nota",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/tempo-livre/notas/nova": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre/notas/nova",
+        "titulo": "Nova nota · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "Nova nota",
+              "visivel": true
+            }
+          ],
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            },
+            {
+              "name": "Cancelar",
+              "visivel": true
+            },
+            {
+              "name": "Salvar",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "textbox": [
+            {
+              "name": "Título (opcional)",
+              "id": "_R_ad9bsnpfl5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Conteúdo",
+              "id": "_R_id9bsnpfl5uiiv7llb_",
+              "visivel": true
+            }
+          ],
+          "combobox": [
+            {
+              "name": "Tipo",
+              "id": "_R_6d9bsnpfl5uiiv7llb_",
+              "visivel": true
+            },
+            {
+              "name": "Tags (opcional)",
+              "id": "_R_md9bsnpfl5uiiv7llb_",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/tempo-livre/notas/id-inexistente/editar": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre/notas/id-inexistente/editar",
+        "titulo": "Editar nota · Kokyu",
+        "elementos": {
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [
+          {
+            "tipo": "rede",
+            "texto": "GET http://localhost:3000/api/v1/leisure/notes/id-inexistente -> 400",
+            "reprova": true
+          },
+          {
+            "tipo": "console-error",
+            "texto": "Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:3000/api/v1/leisure/notes/id-inexistente:0)",
+            "reprova": false
+          }
+        ],
+        "avisos_console": 0,
+        "status_passo": "FALHA",
+        "erro": "rede: GET http://localhost:3000/api/v1/leisure/notes/id-inexistente -> 400"
+      },
+      "/app/tempo-livre/item/id-inexistente": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre/item/id-inexistente",
+        "titulo": "Item · Kokyu",
+        "elementos": {
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [
+          {
+            "tipo": "rede",
+            "texto": "GET http://localhost:3000/api/v1/leisure/items/id-inexistente -> 400",
+            "reprova": true
+          },
+          {
+            "tipo": "console-error",
+            "texto": "Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:3000/api/v1/leisure/items/id-inexistente:0)",
+            "reprova": false
+          }
+        ],
+        "avisos_console": 0,
+        "status_passo": "FALHA",
+        "erro": "rede: GET http://localhost:3000/api/v1/leisure/items/id-inexistente -> 400"
+      },
+      "/app/tempo-livre/item/id-inexistente/editar": {
+        "status_http": 200,
+        "url_final": "/app/tempo-livre/item/id-inexistente/editar",
+        "titulo": "Editar item · Kokyu",
+        "elementos": {
+          "button": [
+            {
+              "name": "Recolher menu",
+              "visivel": true
+            },
+            {
+              "name": "Missões Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Ritmo Diário Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Treinamento Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Nutrição Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Hábitos Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Metas Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Configurações Em breve",
+              "visivel": true
+            },
+            {
+              "name": "Sair",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Respiração",
+              "visivel": true
+            },
+            {
+              "name": "Tempo Livre",
+              "visivel": true
+            },
+            {
+              "name": "Perfil",
+              "visivel": true
+            }
+          ],
+          "tab": [
+            {
+              "name": "Hoje",
+              "visivel": true
+            },
+            {
+              "name": "Planejamento",
+              "visivel": true
+            },
+            {
+              "name": "Para depois",
+              "visivel": true
+            },
+            {
+              "name": "Biblioteca",
+              "visivel": true
+            },
+            {
+              "name": "Lugares & Passeios",
+              "visivel": true
+            },
+            {
+              "name": "Hobbies",
+              "visivel": true
+            },
+            {
+              "name": "Notas",
+              "visivel": true
+            },
+            {
+              "name": "Histórico",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [
+          {
+            "tipo": "rede",
+            "texto": "GET http://localhost:3000/api/v1/leisure/items/id-inexistente -> 400",
+            "reprova": true
+          },
+          {
+            "tipo": "console-error",
+            "texto": "Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:3000/api/v1/leisure/items/id-inexistente:0)",
+            "reprova": false
+          }
+        ],
+        "avisos_console": 0,
+        "status_passo": "FALHA",
+        "erro": "rede: GET http://localhost:3000/api/v1/leisure/items/id-inexistente -> 400"
+      },
+      "/app/rota-que-nao-existe": {
+        "status_http": 404,
+        "url_final": "/app/rota-que-nao-existe",
+        "titulo": "Página não encontrada · Kokyu",
+        "elementos": {
+          "heading": [
+            {
+              "name": "404",
+              "visivel": true
+            },
+            {
+              "name": "Você saiu da rota de respiração",
+              "visivel": true
+            }
+          ],
+          "link": [
+            {
+              "name": "Voltar ao início",
+              "visivel": true
+            }
+          ]
+        },
+        "erros_ao_carregar": [
+          {
+            "tipo": "rede",
+            "texto": "GET http://localhost:3001/app/rota-que-nao-existe -> 404",
+            "reprova": true
+          },
+          {
+            "tipo": "console-error",
+            "texto": "Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:3001/app/rota-que-nao-existe:0)",
+            "reprova": false
+          }
+        ],
+        "avisos_console": 0,
+        "status_passo": "FALHA",
+        "erro": "rede: GET http://localhost:3001/app/rota-que-nao-existe -> 404"
+      }
+    },
+    "bloqueadas_por_flag": {
+      "/app/missoes": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/missoes/inbox": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/missoes/proximas": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/missoes/aguardando": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/missoes/backlog": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/missoes/concluidas": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/missoes/revisao": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/missoes/projetos": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/missoes/projetos/x": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/missoes/nova": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/missoes/x": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/ritmo-diario": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/ritmo-diario/calendario": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/ritmo-diario/foco": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/ritmo-diario/inbox": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/ritmo-diario/revisao": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/ritmo-diario/rotinas": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/ritmo-diario/semana": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/calendario": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/exercicios": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/exercicios/x": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/historico": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/programas": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/programas/novo": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/programas/x": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/programas/x/editar": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/progresso": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/recuperacao": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/sessao/x": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/treinos": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/treinos/novo": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/treinos/x": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/treinamento/treinos/x/editar": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/nutricao": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/nutricao/compras": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/nutricao/despensa": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/nutricao/planejamento": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/nutricao/receitas": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/nutricao/receitas/nova": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/nutricao/receitas/x": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/nutricao/receitas/x/editar": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/habitos": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/habitos/novo": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/habitos/x": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/habitos/x/editar": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/habitos/arquivados": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/habitos/calendario": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/habitos/progresso": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/habitos/revisoes": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/habitos/todos": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/habitos/rotinas": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/habitos/rotinas/nova": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/habitos/rotinas/x": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/habitos/rotinas/x/editar": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/habitos/rotinas/x/executar": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/metas": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/metas/nova": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/metas/x": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/metas/x/editar": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/metas/check-ins": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/metas/concluidas": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/metas/em-andamento": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/metas/historico": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/metas/planejamento": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      },
+      "/app/configuracoes": {
+        "status_http": 200,
+        "url_final": "/app",
+        "titulo": "Respiração — Kokyu · Kokyu",
+        "erros_ao_carregar": [],
+        "avisos_console": 0,
+        "status_passo": "PASSOU"
+      }
+    }
+  },
+  "_leia_me": "Gerado por e2e/reconhecimento.py (rotas) + curadoria manual (aliases). Todo alias usa role/name, texto ou label encontrados no DOM renderizado; nenhum veio do código-fonte. IDs _R_... são gerados por useId e NÃO são estáveis."
+}

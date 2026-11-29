@@ -90,6 +90,7 @@ describe('createAccountService (Supabase provider)', () => {
       password: 'Abcdefgh123!',
       options: {
         captchaToken: undefined,
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
         data: {
           first_name: 'Dario',
           last_name: 'Reis',

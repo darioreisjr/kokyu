@@ -7,6 +7,7 @@ import type {
   HomeQuickAction,
   HomeSectionProvider,
   HomeSnapshot,
+  HomeSourceType,
   MissionHomeProjection,
 } from '@/shared/home/types';
 import {
@@ -28,6 +29,12 @@ export interface GetHomeSnapshotOptions {
   dayStartsAt: string;
   dayEndsAt: string;
   weekStartsOn: 0 | 1;
+  /**
+   * Sources whose section is locked by a feature flag. Their providers don't
+   * run: those modules aren't released yet and only have demo data, which
+   * must not show up on a real user's home as if it were theirs.
+   */
+  lockedSources?: readonly HomeSourceType[];
 }
 
 const QUICK_ACTIONS: HomeQuickAction[] = [
@@ -62,7 +69,11 @@ const QUICK_ACTIONS: HomeQuickAction[] = [
 async function runProvider<T>(
   provider: HomeSectionProvider<T>,
   context: HomeProviderContext,
+  lockedSources: readonly HomeSourceType[] = [],
 ): Promise<HomeProviderResult<T>> {
+  if (lockedSources.includes(provider.sourceType)) {
+    return { sourceType: provider.sourceType, status: 'success', data: null };
+  }
   try {
     const data = await provider.getHomeProjection(context);
     return { sourceType: provider.sourceType, status: 'success', data };
@@ -120,13 +131,13 @@ export const homeSnapshotService = {
     };
 
     const [missions, habits, training, nutrition, goals, leisure, schedule] = await Promise.all([
-      runProvider(missionHomeProvider, context),
-      runProvider(habitHomeProvider, context),
-      runProvider(trainingHomeProvider, context),
-      runProvider(nutritionHomeProvider, context),
-      runProvider(goalHomeProvider, context),
-      runProvider(leisureHomeProvider, context),
-      runProvider(dailyRhythmHomeProvider, context),
+      runProvider(missionHomeProvider, context, options.lockedSources),
+      runProvider(habitHomeProvider, context, options.lockedSources),
+      runProvider(trainingHomeProvider, context, options.lockedSources),
+      runProvider(nutritionHomeProvider, context, options.lockedSources),
+      runProvider(goalHomeProvider, context, options.lockedSources),
+      runProvider(leisureHomeProvider, context, options.lockedSources),
+      runProvider(dailyRhythmHomeProvider, context, options.lockedSources),
     ]);
 
     const dayProgress = computeDayProgress(now, options.dayStartsAt, options.dayEndsAt);

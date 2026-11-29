@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { render, screen, waitFor } from '../../../../../test/test-utils';
 import { passwordRecoveryService } from '../../services/passwordRecoveryService';
+import { ForgotPasswordFooter } from '../ForgotPasswordFooter/ForgotPasswordFooter';
+import { ForgotPasswordProgressProvider } from '../ForgotPasswordProgress/ForgotPasswordProgress';
 import { ForgotPasswordForm } from './ForgotPasswordForm';
 
 vi.mock('../../services/passwordRecoveryService', () => ({
@@ -76,6 +78,24 @@ describe('ForgotPasswordForm', () => {
     expect(screen.getByText('usuario@example.com')).toBeInTheDocument();
     // The form fields are gone — replaced by the confirmation, not shown alongside it.
     expect(screen.queryByLabelText('E-mail')).not.toBeInTheDocument();
+  });
+
+  it('shows a single "Voltar para entrar" once sent, hiding the footer link', async () => {
+    const user = userEvent.setup();
+    render(
+      <ForgotPasswordProgressProvider>
+        <ForgotPasswordForm />
+        <ForgotPasswordFooter />
+      </ForgotPasswordProgressProvider>,
+    );
+    expect(screen.getAllByRole('link', { name: 'Voltar para entrar' })).toHaveLength(1);
+
+    await user.type(screen.getByLabelText('E-mail'), 'usuario@example.com');
+    await user.click(screen.getByRole('button', { name: 'Enviar instruções' }));
+
+    await screen.findByRole('heading', { name: 'Verifique seu e-mail' });
+    // Regression: the success button and the footer link were both shown.
+    expect(screen.getAllByRole('link', { name: 'Voltar para entrar' })).toHaveLength(1);
   });
 
   it('never reveals whether the email belongs to a registered account', async () => {

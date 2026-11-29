@@ -31,6 +31,7 @@ import { leisurePlanService } from '../../services/leisurePlanService';
 import type { LeisureItem } from '../../types/leisureItem.types';
 import { toDateKey } from '../../utils/dateHelpers';
 import { mapFormValuesToLeisureItemInput } from '../../utils/leisureItemFormMapper';
+import { quickCaptureSuccessMessage } from '../../utils/quickCaptureMessage';
 import { ConfirmActionDialog } from '../ConfirmActionDialog/ConfirmActionDialog';
 import { LeisureItemDialog } from '../LeisureItemDialog/LeisureItemDialog';
 import { PlanEntryDialog } from '../PlanEntryDialog/PlanEntryDialog';
@@ -151,7 +152,9 @@ export function LaterPage() {
   const [planTarget, setPlanTarget] = useState<LeisureItem | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const laterItems = items.filter((item) => item.type === 'unsorted');
+  // Archiving keeps the item's type, so 'unsorted' alone isn't enough: an archived
+  // item would stay here forever.
+  const laterItems = items.filter((item) => item.type === 'unsorted' && item.status !== 'archived');
 
   async function handleQuickCapture(values: QuickCaptureFormValues) {
     setIsSubmitting(true);
@@ -168,7 +171,7 @@ export function LaterPage() {
         description: values.notes || undefined,
         [type]: {},
       } as unknown as Parameters<typeof leisureItemService.createLeisureItem>[0]);
-      showSuccess('Adicionado para depois.');
+      showSuccess(quickCaptureSuccessMessage(type));
       setQuickCaptureOpen(false);
       reload();
     } catch (error) {

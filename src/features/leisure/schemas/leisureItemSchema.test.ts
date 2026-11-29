@@ -31,4 +31,34 @@ describe('leisureItemSchema', () => {
     });
     expect(result.success).toBe(false);
   });
+
+  it('requires a category for places and events, like the API', () => {
+    for (const type of ['place', 'event'] as const) {
+      const result = leisureItemSchema.safeParse({
+        ...leisureItemFormDefaultValues,
+        title: 'Parque',
+        type,
+      });
+      expect(result.success).toBe(false);
+      expect(result.error?.issues[0]).toMatchObject({
+        path: ['category'],
+        message: 'Escolha uma categoria',
+      });
+    }
+    expect(
+      leisureItemSchema.safeParse({
+        ...leisureItemFormDefaultValues,
+        title: 'Parque',
+        type: 'place',
+        category: 'park',
+      }).success,
+    ).toBe(true);
+  });
+
+  it('does not ask other types for a category', () => {
+    expect(
+      leisureItemSchema.safeParse({ ...leisureItemFormDefaultValues, title: 'Duna', type: 'movie' })
+        .success,
+    ).toBe(true);
+  });
 });

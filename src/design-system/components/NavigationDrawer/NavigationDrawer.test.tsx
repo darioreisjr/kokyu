@@ -88,6 +88,20 @@ describe('NavigationDrawer', () => {
     expect(onLogout).toHaveBeenCalledTimes(1);
   });
 
+  it('gives the drawer dialog an accessible name', () => {
+    render(
+      <NavigationDrawer
+        items={items}
+        bottomItems={bottomItems}
+        pathname="/app/missoes"
+        open
+        onClose={vi.fn()}
+        onLogout={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole('dialog', { name: 'Menu' })).toBeInTheDocument();
+  });
+
   it('closes on Escape', async () => {
     const onClose = vi.fn();
     const user = userEvent.setup();

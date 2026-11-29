@@ -43,7 +43,7 @@ describe('KokyuDateField', () => {
     render(<KokyuDateField label="Data de nascimento" value={null} onChange={onChange} />);
 
     const group = screen.getByRole('group', { name: 'Data de nascimento' });
-    await user.click(group.querySelector('[aria-label="Day"]') as HTMLElement);
+    await user.click(group.querySelector('[aria-label="Dia"]') as HTMLElement);
     await user.paste('28/08/2008');
 
     const lastCall = onChange.mock.calls.at(-1)?.[0] as Date;

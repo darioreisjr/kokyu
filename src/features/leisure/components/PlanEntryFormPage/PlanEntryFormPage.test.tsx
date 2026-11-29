@@ -37,7 +37,8 @@ async function fillRequiredFields(user: ReturnType<typeof userEvent.setup>) {
   await user.type(screen.getByLabelText('Título'), 'Ler O Hobbit');
   fireEvent.change(screen.getByLabelText('Início'), { target: { value: '19:00' } });
   fireEvent.change(screen.getByLabelText('Fim'), { target: { value: '20:00' } });
-  await user.type(screen.getByLabelText('Duração em minutos'), '60');
+  // Duration follows from Início/Fim on its own.
+  await waitFor(() => expect(screen.getByLabelText('Duração em minutos')).toHaveValue(60));
 }
 
 describe('PlanEntryFormPage', () => {
@@ -70,6 +71,29 @@ describe('PlanEntryFormPage', () => {
     await fillRequiredFields(user);
 
     await waitFor(() => expect(screen.getByRole('button', { name: 'Salvar' })).toBeEnabled());
+  });
+
+  it('fills the duration from Início and Fim, enabling Salvar without typing it', async () => {
+    const user = userEvent.setup();
+    render(<PlanEntryFormPage mode="create" defaultDate="2030-06-10" />);
+
+    await user.type(screen.getByLabelText('Título'), 'Ler O Hobbit');
+    fireEvent.change(screen.getByLabelText('Início'), { target: { value: '19:00' } });
+    fireEvent.change(screen.getByLabelText('Fim'), { target: { value: '19:45' } });
+
+    await waitFor(() => expect(screen.getByLabelText('Duração em minutos')).toHaveValue(45));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Salvar' })).toBeEnabled());
+  });
+
+  it('keeps a duration the user typed when the times change afterwards', async () => {
+    const user = userEvent.setup();
+    render(<PlanEntryFormPage mode="create" defaultDate="2030-06-10" />);
+
+    await user.type(screen.getByLabelText('Duração em minutos'), '30');
+    fireEvent.change(screen.getByLabelText('Início'), { target: { value: '19:00' } });
+    fireEvent.change(screen.getByLabelText('Fim'), { target: { value: '21:00' } });
+
+    expect(screen.getByLabelText('Duração em minutos')).toHaveValue(30);
   });
 
   it('rejects saving with no title or date', async () => {

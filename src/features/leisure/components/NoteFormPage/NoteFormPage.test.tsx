@@ -47,7 +47,7 @@ describe('NoteFormPage', () => {
     const createSpy = vi.spyOn(noteService, 'createNote');
     render(<NoteFormPage mode="create" />);
 
-    await user.type(screen.getByLabelText('Conteúdo'), 'Comprar cordas novas.');
+    await user.type(screen.getByLabelText('Conteúdo (opcional)'), 'Comprar cordas novas.');
     await user.click(screen.getByRole('button', { name: 'Salvar' }));
 
     await waitFor(() => expect(mockPush).toHaveBeenCalledWith(leisureRoutes.notes));
@@ -97,7 +97,7 @@ describe('NoteFormPage', () => {
     const createSpy = vi.spyOn(noteService, 'createNote').mockRejectedValueOnce(new Error('boom'));
     render(<NoteFormPage mode="create" />);
 
-    await user.type(screen.getByLabelText('Conteúdo'), 'Algo.');
+    await user.type(screen.getByLabelText('Conteúdo (opcional)'), 'Algo.');
     await user.click(screen.getByRole('button', { name: 'Salvar' }));
 
     await waitFor(() =>
@@ -163,7 +163,7 @@ describe('NoteFormPage', () => {
     const createSpy = vi.spyOn(noteService, 'createNote');
     render(<NoteFormPage mode="create" />);
 
-    await user.type(screen.getByLabelText('Conteúdo'), 'Comprar cordas novas.');
+    await user.type(screen.getByLabelText('Conteúdo (opcional)'), 'Comprar cordas novas.');
     await user.type(screen.getByLabelText('Tags (opcional)'), 'Música, Violão');
     await user.click(screen.getByRole('button', { name: 'Salvar' }));
 

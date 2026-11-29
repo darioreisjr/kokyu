@@ -31,7 +31,7 @@ const priorityValues = ['low', 'medium', 'high'] as const;
  * `LeisureItem` stays a proper discriminated union (built by the page
  * component, not by this schema).
  */
-export const leisureItemSchema = z.object({
+const leisureItemFieldsSchema = z.object({
   title: z.string().check(z.minLength(1, 'Informe um título')),
   type: z.enum(leisureItemTypeValues, { message: 'Selecione um tipo' }),
   description: z.optional(z.string()),
@@ -52,6 +52,19 @@ export const leisureItemSchema = z.object({
   address: z.optional(z.string()),
   city: z.optional(z.string()),
 });
+
+/**
+ * Places and events need a category: the API rejects them without one
+ * (`place.category` / `event.category`, min length 1). Checked here so the
+ * field shows the error instead of the dialog silently staying open on a 400.
+ */
+export const leisureItemSchema = leisureItemFieldsSchema.check(
+  z.superRefine((values, ctx) => {
+    if ((values.type === 'place' || values.type === 'event') && !values.category) {
+      ctx.addIssue({ code: 'custom', path: ['category'], message: 'Escolha uma categoria' });
+    }
+  }),
+);
 
 export type LeisureItemFormValues = z.infer<typeof leisureItemSchema>;
 

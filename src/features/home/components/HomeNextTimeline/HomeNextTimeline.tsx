@@ -10,7 +10,8 @@ import { HomeSectionCard } from '../HomeSectionCard/HomeSectionCard';
 export interface HomeNextTimelineProps {
   entries: ScheduleEntry[];
   isLoading?: boolean;
-  onNavigateToRhythm: () => void;
+  /** Omitted while Ritmo Diário is locked: there's no full day to open yet. */
+  onNavigateToRhythm?: () => void;
 }
 
 const MAX_VISIBLE = 4;
@@ -51,9 +52,11 @@ export function HomeNextTimeline({
         </Stack>
       )}
 
-      <KokyuButton size="small" variant="text" sx={{ mt: 1.5 }} onClick={onNavigateToRhythm}>
-        Ver dia completo
-      </KokyuButton>
+      {onNavigateToRhythm ? (
+        <KokyuButton size="small" variant="text" sx={{ mt: 1.5 }} onClick={onNavigateToRhythm}>
+          Ver dia completo
+        </KokyuButton>
+      ) : null}
     </HomeSectionCard>
   );
 }

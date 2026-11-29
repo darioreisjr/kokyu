@@ -76,6 +76,31 @@ describe('LeisureItemDialog', () => {
     expect(screen.getByLabelText('Endereço (opcional)')).toBeInTheDocument();
   });
 
+  it('shows "Editar item" when given default values, unless isEditing is false', () => {
+    const { unmount } = render(
+      <LeisureItemDialog
+        open
+        defaultValues={{ title: 'Duna' }}
+        onClose={vi.fn()}
+        onSave={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole('heading', { name: 'Editar item' })).toBeInTheDocument();
+    unmount();
+
+    render(
+      <LeisureItemDialog
+        open
+        defaultValues={{ type: 'place' }}
+        isEditing={false}
+        onClose={vi.fn()}
+        onSave={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole('heading', { name: 'Novo item' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Tipo')).toHaveTextContent('Lugar');
+  });
+
   it('locks the type when lockedType is given', () => {
     render(<LeisureItemDialog open lockedType="hobby" onClose={vi.fn()} onSave={vi.fn()} />);
     expect(screen.getByLabelText('Tipo')).toHaveAttribute('aria-disabled', 'true');
