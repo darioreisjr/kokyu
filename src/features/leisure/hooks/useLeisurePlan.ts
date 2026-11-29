@@ -1,14 +1,19 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-
 import { leisureItemService } from '../services/leisureItemService';
 import { leisurePlanService } from '../services/leisurePlanService';
 import type { LeisureItem } from '../types/leisureItem.types';
 import type { LeisurePlanEntry } from '../types/leisurePlan.types';
 import { toDateKey } from '../utils/dateHelpers';
+import {
+  combineLoadStatus,
+  leisureKeys,
+  reloadLeisureData,
+  useLeisureSWR,
+  type LoadStatus,
+} from './leisureSwr';
 
-export type LoadStatus = 'loading' | 'ready' | 'error';
+export type { LoadStatus } from './leisureSwr';
 
 export interface UseLeisurePlanResult {
   status: LoadStatus;
@@ -17,41 +22,27 @@ export interface UseLeisurePlanResult {
   reload: () => void;
 }
 
+const NO_PLAN_ENTRIES: LeisurePlanEntry[] = [];
+const NO_ITEMS: LeisureItem[] = [];
+
 /** Loads every plan entry across `weekDays` (Monday–Sunday, or whatever it covers) plus every item, so a week view can resolve each entry's item without a second round trip. */
 export function useLeisurePlan(weekDays: Date[]): UseLeisurePlanResult {
   const startKey = weekDays[0] ? toDateKey(weekDays[0]) : '';
   const endKey = weekDays[weekDays.length - 1] ? toDateKey(weekDays[weekDays.length - 1]!) : '';
+  // No range yet → nothing is fetched and the hook stays `loading`, as before.
+  const hasRange = Boolean(startKey && endKey);
 
-  const [status, setStatus] = useState<LoadStatus>('loading');
-  const [planEntries, setPlanEntries] = useState<LeisurePlanEntry[]>([]);
-  const [items, setItems] = useState<LeisureItem[]>([]);
-  const [reloadToken, setReloadToken] = useState(0);
+  const plan = useLeisureSWR(hasRange ? leisureKeys.plan(startKey, endKey) : null, () =>
+    leisurePlanService.getLeisurePlan(startKey, endKey),
+  );
+  const items = useLeisureSWR(hasRange ? leisureKeys.items : null, () =>
+    leisureItemService.getLeisureItems(),
+  );
 
-  useEffect(() => {
-    if (!startKey || !endKey) return;
-    let cancelled = false;
-    queueMicrotask(() => {
-      if (!cancelled) setStatus('loading');
-    });
-    Promise.all([
-      leisurePlanService.getLeisurePlan(startKey, endKey),
-      leisureItemService.getLeisureItems(),
-    ])
-      .then(([loadedEntries, loadedItems]) => {
-        if (cancelled) return;
-        setPlanEntries(loadedEntries);
-        setItems(loadedItems);
-        setStatus('ready');
-      })
-      .catch(() => {
-        if (!cancelled) setStatus('error');
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [startKey, endKey, reloadToken]);
-
-  const reload = useCallback(() => setReloadToken((token) => token + 1), []);
-
-  return { status, planEntries, items, reload };
+  return {
+    status: combineLoadStatus(plan, items),
+    planEntries: plan.data ?? NO_PLAN_ENTRIES,
+    items: items.data ?? NO_ITEMS,
+    reload: reloadLeisureData,
+  };
 }

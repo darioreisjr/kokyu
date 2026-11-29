@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from '@/lib/validation/zod';
 
 const goalAreaValues = [
   'work',
@@ -45,41 +45,48 @@ const numericLikeTypes = ['numeric', 'consistency', 'average'];
  */
 export const goalSchema = z
   .object({
-    title: z.string().min(1, 'Informe um título'),
-    description: z.string().optional(),
+    title: z.string().check(z.minLength(1, 'Informe um título')),
+    description: z.optional(z.string()),
     area: z.enum(goalAreaValues, { message: 'Selecione uma área' }),
     type: z.enum(goalTypeValues, { message: 'Selecione como medir' }),
     priority: z.enum(goalPriorityValues),
     // Measurement — only some are read back, depending on `type`.
-    direction: z.enum(goalDirectionValues).optional(),
-    unit: z.enum(goalUnitValues).optional(),
-    baseline: z.number().optional(),
-    currentValue: z.number().optional(),
-    targetValue: z.number().optional(),
-    periodDays: z.number().min(1).optional(),
-    allowOverachievement: z.boolean().optional(),
-    startDate: z.string().min(1, 'Informe a data inicial'),
-    targetDate: z.string().optional(),
+    direction: z.optional(z.enum(goalDirectionValues)),
+    unit: z.optional(z.enum(goalUnitValues)),
+    baseline: z.optional(z.number()),
+    currentValue: z.optional(z.number()),
+    targetValue: z.optional(z.number()),
+    periodDays: z.optional(z.number().check(z.gte(1))),
+    allowOverachievement: z.optional(z.boolean()),
+    startDate: z.string().check(z.minLength(1, 'Informe a data inicial')),
+    targetDate: z.optional(z.string()),
     progressMode: z.enum(progressModeValues),
-    sourceModule: z.string().optional(),
-    sourceMetricId: z.string().optional(),
+    sourceModule: z.optional(z.string()),
+    sourceMetricId: z.optional(z.string()),
     tags: z.array(z.string()),
-    motivation: z.string().optional(),
-    successCriteria: z.string().optional(),
+    motivation: z.optional(z.string()),
+    successCriteria: z.optional(z.string()),
     checkInFrequency: z.enum(checkInFrequencyValues),
   })
-  .refine(
-    (data) =>
-      data.progressMode !== 'automatic' || Boolean(data.sourceModule && data.sourceMetricId),
-    {
-      message: 'Selecione uma fonte automática',
-      path: ['sourceMetricId'],
-    },
+  .check(
+    z.refine(
+      (data) =>
+        data.progressMode !== 'automatic' || Boolean(data.sourceModule && data.sourceMetricId),
+      {
+        message: 'Selecione uma fonte automática',
+        path: ['sourceMetricId'],
+      },
+    ),
   )
-  .refine((data) => !numericLikeTypes.includes(data.type) || typeof data.targetValue === 'number', {
-    message: 'Informe um alvo',
-    path: ['targetValue'],
-  });
+  .check(
+    z.refine(
+      (data) => !numericLikeTypes.includes(data.type) || typeof data.targetValue === 'number',
+      {
+        message: 'Informe um alvo',
+        path: ['targetValue'],
+      },
+    ),
+  );
 
 export type GoalFormValues = z.infer<typeof goalSchema>;
 

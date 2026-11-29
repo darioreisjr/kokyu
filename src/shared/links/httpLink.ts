@@ -1,11 +1,11 @@
-import { z } from 'zod';
+import * as z from '@/lib/validation/zod';
 
 /** Same limit the API enforces (kokyu-sam `http-url.schema.ts`). */
 export const LINK_MAX_LENGTH = 2048;
 
 export const INVALID_LINK_MESSAGE = 'Informe um link válido, começando com https://';
 
-const httpUrl = z.url({ protocol: /^https?$/ }).max(LINK_MAX_LENGTH);
+const httpUrl = z.url({ protocol: /^https?$/ }).check(z.maxLength(LINK_MAX_LENGTH));
 
 /** True for an http(s) URL within the API's length limit — the exact rule kokyu-sam applies. */
 export function isHttpUrl(value: string): boolean {
@@ -36,6 +36,5 @@ export function extractPastedUrl(raw: string): string {
  * cleaned URL, so what gets submitted is always what the API accepts.
  */
 export const optionalHttpLinkSchema = z
-  .string()
-  .transform(extractPastedUrl)
-  .refine((value) => value === '' || isHttpUrl(value), INVALID_LINK_MESSAGE);
+  .pipe(z.string(), z.transform(extractPastedUrl))
+  .check(z.refine((value) => value === '' || isHttpUrl(value), INVALID_LINK_MESSAGE));

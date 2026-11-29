@@ -1,4 +1,4 @@
-import { apiFetchClient } from '@/lib/api/client';
+import { leisureApiFetch } from './leisureCache';
 import { ApiError } from '@/lib/api/errors';
 
 import type { LeisurePlanEntry } from '../types/leisurePlan.types';
@@ -12,7 +12,7 @@ export type PlanEntryInput = Omit<
 
 export const leisurePlanService = {
   async getLeisurePlan(startDate: string, endDate: string): Promise<LeisurePlanEntry[]> {
-    return apiFetchClient<LeisurePlanEntry[]>(
+    return leisureApiFetch<LeisurePlanEntry[]>(
       `/leisure/plan?startDate=${startDate}&endDate=${endDate}`,
     );
   },
@@ -23,11 +23,11 @@ export const leisurePlanService = {
 
   /** A single entry by id — the edit page's own fetch, independent of whatever range the planner list happened to have loaded. */
   async getPlanEntry(id: string): Promise<LeisurePlanEntry> {
-    return apiFetchClient<LeisurePlanEntry>(`/leisure/plan/${id}`);
+    return leisureApiFetch<LeisurePlanEntry>(`/leisure/plan/${id}`);
   },
 
   async createPlanEntry(input: PlanEntryInput): Promise<LeisurePlanEntry> {
-    return apiFetchClient<LeisurePlanEntry>('/leisure/plan', { method: 'POST', body: input });
+    return leisureApiFetch<LeisurePlanEntry>('/leisure/plan', { method: 'POST', body: input });
   },
 
   async updatePlanEntry(
@@ -35,7 +35,7 @@ export const leisurePlanService = {
     patch: Partial<PlanEntryInput>,
   ): Promise<LeisurePlanEntry | null> {
     try {
-      return await apiFetchClient<LeisurePlanEntry>(`/leisure/plan/${id}`, {
+      return await leisureApiFetch<LeisurePlanEntry>(`/leisure/plan/${id}`, {
         method: 'PATCH',
         body: patch,
       });
@@ -48,7 +48,7 @@ export const leisurePlanService = {
   /** Plan entries are never hard-deleted — archive (reversible) is the only removal path; the backend has no `DELETE` route left to call. */
   async archivePlanEntry(id: string): Promise<LeisurePlanEntry | null> {
     try {
-      return await apiFetchClient<LeisurePlanEntry>(`/leisure/plan/${id}/archive`, {
+      return await leisureApiFetch<LeisurePlanEntry>(`/leisure/plan/${id}/archive`, {
         method: 'POST',
       });
     } catch (error) {
@@ -59,7 +59,7 @@ export const leisurePlanService = {
 
   async unarchivePlanEntry(id: string): Promise<LeisurePlanEntry | null> {
     try {
-      return await apiFetchClient<LeisurePlanEntry>(`/leisure/plan/${id}/unarchive`, {
+      return await leisureApiFetch<LeisurePlanEntry>(`/leisure/plan/${id}/unarchive`, {
         method: 'POST',
       });
     } catch (error) {
@@ -70,13 +70,13 @@ export const leisurePlanService = {
 
   /** Every archived entry for the current user, flat (no recurrence expansion — an archived series is just shown once, by its own anchor date). */
   async getArchivedPlanEntries(): Promise<LeisurePlanEntry[]> {
-    return apiFetchClient<LeisurePlanEntry[]>('/leisure/plan/archived');
+    return leisureApiFetch<LeisurePlanEntry[]>('/leisure/plan/archived');
   },
 
   /** `occurrenceDate` picks which day of a daily/weekly/custom series is being completed — irrelevant (and omittable) only for a `'none'` entry, which has only ever had one. */
   async completePlanEntry(id: string, occurrenceDate?: string): Promise<LeisurePlanEntry | null> {
     try {
-      return await apiFetchClient<LeisurePlanEntry>(`/leisure/plan/${id}/complete`, {
+      return await leisureApiFetch<LeisurePlanEntry>(`/leisure/plan/${id}/complete`, {
         method: 'POST',
         body: occurrenceDate ? { date: occurrenceDate } : undefined,
       });

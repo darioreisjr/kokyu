@@ -56,12 +56,25 @@ const eslintConfig = defineConfig([
               regex: '^motion(/|$)',
               message: "Import from 'framer-motion' (same library) and use `m` + `LazyMotion`.",
             },
+            {
+              // Classic zod is ~3x heavier in every bundle with a form, and
+              // a direct 'zod/mini' import would skip the default-message
+              // locale set up in src/lib/validation/zod.ts.
+              regex: '^zod(/|$)',
+              message:
+                "Import `z` from '@/lib/validation/zod' (zod/mini with the default messages).",
+            },
           ],
         },
       ],
       'react-hooks/exhaustive-deps': 'error',
       'react/no-unstable-nested-components': 'error',
     },
+  },
+  {
+    // The one module allowed to import zod itself.
+    files: ['src/lib/validation/zod.ts'],
+    rules: { 'no-restricted-imports': 'off' },
   },
   prettierConfig, // Override default ignores of eslint-config-next.
   globalIgnores([

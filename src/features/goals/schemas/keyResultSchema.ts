@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from '@/lib/validation/zod';
 
 const goalUnitValues = [
   'times',
@@ -16,13 +16,13 @@ const goalUnitValues = [
 ] as const;
 
 export const keyResultSchema = z.object({
-  title: z.string().min(1, 'Informe um título'),
+  title: z.string().check(z.minLength(1, 'Informe um título')),
   type: z.enum(['numeric', 'binary']),
   baseline: z.number(),
   current: z.number(),
   target: z.number(),
   unit: z.enum(goalUnitValues),
-  weight: z.number().min(0).max(100).optional(),
+  weight: z.optional(z.number().check(z.gte(0)).check(z.lte(100))),
 });
 
 export type KeyResultFormValues = z.infer<typeof keyResultSchema>;

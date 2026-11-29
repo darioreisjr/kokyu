@@ -1,14 +1,19 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-
 import { leisureItemService } from '../services/leisureItemService';
 import { leisurePlanService } from '../services/leisurePlanService';
 import type { LeisureItem } from '../types/leisureItem.types';
 import type { LeisurePlanEntry } from '../types/leisurePlan.types';
 import { toDateKey } from '../utils/dateHelpers';
+import {
+  combineLoadStatus,
+  leisureKeys,
+  reloadLeisureData,
+  useLeisureSWR,
+  type LoadStatus,
+} from './leisureSwr';
 
-export type LoadStatus = 'loading' | 'ready' | 'error';
+export type { LoadStatus } from './leisureSwr';
 
 export interface UseLeisureTodayResult {
   status: LoadStatus;
@@ -19,41 +24,27 @@ export interface UseLeisureTodayResult {
   reload: () => void;
 }
 
+const NO_PLAN_ENTRIES: LeisurePlanEntry[] = [];
+const NO_ITEMS: LeisureItem[] = [];
+
 /** Everything "Hoje" needs — today's plan, what's in progress, and a small "Para depois" preview — loaded together so the page never assembles it from three separate hooks. */
 export function useLeisureToday(date: Date): UseLeisureTodayResult {
   const dateKey = toDateKey(date);
-  const [status, setStatus] = useState<LoadStatus>('loading');
-  const [planEntries, setPlanEntries] = useState<LeisurePlanEntry[]>([]);
-  const [allItems, setAllItems] = useState<LeisureItem[]>([]);
-  const [reloadToken, setReloadToken] = useState(0);
+  const plan = useLeisureSWR(leisureKeys.planForDate(dateKey), () =>
+    leisurePlanService.getPlanEntriesForDate(dateKey),
+  );
+  const items = useLeisureSWR(leisureKeys.items, () => leisureItemService.getLeisureItems());
 
-  useEffect(() => {
-    let cancelled = false;
-    queueMicrotask(() => {
-      if (!cancelled) setStatus('loading');
-    });
-    Promise.all([
-      leisurePlanService.getPlanEntriesForDate(dateKey),
-      leisureItemService.getLeisureItems(),
-    ])
-      .then(([loadedEntries, loadedItems]) => {
-        if (cancelled) return;
-        setPlanEntries(loadedEntries);
-        setAllItems(loadedItems);
-        setStatus('ready');
-      })
-      .catch(() => {
-        if (!cancelled) setStatus('error');
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [dateKey, reloadToken]);
-
-  const reload = useCallback(() => setReloadToken((token) => token + 1), []);
-
+  const allItems = items.data ?? NO_ITEMS;
   const inProgressItems = allItems.filter((item) => item.status === 'inProgress');
   const laterItems = allItems.filter((item) => item.type === 'unsorted');
 
-  return { status, planEntries, inProgressItems, laterItems, allItems, reload };
+  return {
+    status: combineLoadStatus(plan, items),
+    planEntries: plan.data ?? NO_PLAN_ENTRIES,
+    inProgressItems,
+    laterItems,
+    allItems,
+    reload: reloadLeisureData,
+  };
 }

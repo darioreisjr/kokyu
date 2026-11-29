@@ -1,8 +1,11 @@
-import { z } from 'zod';
+import * as z from '@/lib/validation/zod';
 
 export const habitSchema = z.object({
-  name: z.string().min(1, 'O nome do hábito é obrigatório').max(100, 'Máximo de 100 caracteres'),
-  description: z.string().max(300, 'Máximo de 300 caracteres').optional(),
+  name: z
+    .string()
+    .check(z.minLength(1, 'O nome do hábito é obrigatório'))
+    .check(z.maxLength(100, 'Máximo de 100 caracteres')),
+  description: z.optional(z.string().check(z.maxLength(300, 'Máximo de 300 caracteres'))),
   area: z.enum([
     'routine',
     'work',
@@ -17,12 +20,12 @@ export const habitSchema = z.object({
   trackingType: z.enum(['binary', 'count', 'quantity', 'duration', 'limit', 'automatic']),
 
   // Target values
-  targetValue: z.number().min(0).optional(),
-  targetMinutes: z.number().min(1).optional(),
-  minimumMinutes: z.number().min(1).optional(),
-  maxLimit: z.number().min(0).optional(),
-  unit: z
-    .enum([
+  targetValue: z.optional(z.number().check(z.gte(0))),
+  targetMinutes: z.optional(z.number().check(z.gte(1))),
+  minimumMinutes: z.optional(z.number().check(z.gte(1))),
+  maxLimit: z.optional(z.number().check(z.gte(0))),
+  unit: z.optional(
+    z.enum([
       'pages',
       'times',
       'cups',
@@ -33,11 +36,11 @@ export const habitSchema = z.object({
       'words',
       'lessons',
       'custom',
-    ])
-    .optional(),
-  customUnitLabel: z.string().max(30).optional(),
-  allowOverachievement: z.boolean().optional(),
-  limitPeriod: z.enum(['day', 'week', 'month']).optional(),
+    ]),
+  ),
+  customUnitLabel: z.optional(z.string().check(z.maxLength(30))),
+  allowOverachievement: z.optional(z.boolean()),
+  limitPeriod: z.optional(z.enum(['day', 'week', 'month'])),
 
   // Schedule
   frequencyType: z.enum([
@@ -50,25 +53,25 @@ export const habitSchema = z.object({
     'weekends',
     'custom',
   ]),
-  weekdays: z.array(z.number().min(0).max(6)).optional(),
-  timesPerPeriod: z.number().min(1).optional(),
-  intervalDays: z.number().min(1).optional(),
-  startDate: z.string().min(1, 'Data de início é obrigatória'),
-  endDate: z.string().optional(),
-  effectiveFrom: z.string().optional(),
+  weekdays: z.optional(z.array(z.number().check(z.gte(0)).check(z.lte(6)))),
+  timesPerPeriod: z.optional(z.number().check(z.gte(1))),
+  intervalDays: z.optional(z.number().check(z.gte(1))),
+  startDate: z.string().check(z.minLength(1, 'Data de início é obrigatória')),
+  endDate: z.optional(z.string()),
+  effectiveFrom: z.optional(z.string()),
 
   // Time & Details
   timeOfDay: z.enum(['morning', 'afternoon', 'evening', 'anytime', 'specific']),
-  preferredTime: z.string().optional(),
-  priority: z.enum(['low', 'medium', 'high', 'focus']).optional(),
-  icon: z.string().optional(),
-  tags: z.array(z.string()).optional(),
+  preferredTime: z.optional(z.string()),
+  priority: z.optional(z.enum(['low', 'medium', 'high', 'focus'])),
+  icon: z.optional(z.string()),
+  tags: z.optional(z.array(z.string())),
 
   // Motivations and Stacking
-  motivation: z.string().max(500).optional(),
-  cue: z.string().max(200).optional(),
-  triggerHabitId: z.string().optional(),
-  reward: z.string().max(200).optional(),
+  motivation: z.optional(z.string().check(z.maxLength(500))),
+  cue: z.optional(z.string().check(z.maxLength(200))),
+  triggerHabitId: z.optional(z.string()),
+  reward: z.optional(z.string().check(z.maxLength(200))),
 
   // Integrations
   source: z.enum([
@@ -80,13 +83,13 @@ export const habitSchema = z.object({
     'schedule',
     'external',
   ]),
-  sourceMetricId: z.string().optional(),
-  goalIds: z.array(z.string()).optional(),
-  routineIds: z.array(z.string()).optional(),
+  sourceMetricId: z.optional(z.string()),
+  goalIds: z.optional(z.array(z.string())),
+  routineIds: z.optional(z.array(z.string())),
 
   // Reminders
-  reminderEnabled: z.boolean().optional(),
-  reminderTime: z.string().optional(),
+  reminderEnabled: z.optional(z.boolean()),
+  reminderTime: z.optional(z.string()),
 });
 
 export type HabitFormValues = z.infer<typeof habitSchema>;
