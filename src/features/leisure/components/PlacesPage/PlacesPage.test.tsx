@@ -78,14 +78,29 @@ describe('PlacesPage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Adicionar' }));
     const dialog = await screen.findByRole('dialog', { name: 'Novo item' });
-    await user.click(within(dialog).getByLabelText('Tipo'));
-    await user.click(screen.getByRole('option', { name: 'Lugar' }));
+    // Regression: the dialog used to open as Filme, and the saved item never showed here.
+    expect(within(dialog).getByLabelText('Tipo')).toHaveTextContent('Lugar');
     await user.type(within(dialog).getByLabelText('Título'), 'Parque Ibirapuera');
     await user.click(within(dialog).getByLabelText('Categoria'));
     await user.click(screen.getByRole('option', { name: 'Parque' }));
     await user.click(within(dialog).getByRole('button', { name: 'Salvar' }));
 
     await waitFor(() => expect(screen.getByText('Item salvo.')).toBeInTheDocument());
+    expect(await screen.findByText('Parque Ibirapuera')).toBeInTheDocument();
+  });
+
+  it('asks for a category before saving a place, instead of failing on the API', async () => {
+    const user = userEvent.setup();
+    render(<PlacesPage />);
+    await waitFor(() => expect(screen.getByText('MASP')).toBeInTheDocument());
+
+    await user.click(screen.getByRole('button', { name: 'Adicionar' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Novo item' });
+    await user.type(within(dialog).getByLabelText('Título'), 'Sem categoria');
+    await user.click(within(dialog).getByRole('button', { name: 'Salvar' }));
+
+    expect(await within(dialog).findByText('Escolha uma categoria')).toBeInTheDocument();
+    expect(screen.queryByText('Item salvo.')).not.toBeInTheDocument();
   });
 
   it('shows a pt-BR error and keeps the dialog open when the API rejects the place', async () => {

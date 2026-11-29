@@ -186,8 +186,14 @@ export function LeisureItemForm({
           <Controller
             control={control}
             name="category"
-            render={({ field }) => (
-              <KokyuTextField select label="Categoria" {...field}>
+            render={({ field, fieldState }) => (
+              <KokyuTextField
+                select
+                label="Categoria"
+                error={Boolean(fieldState.error)}
+                helperText={fieldState.error?.message}
+                {...field}
+              >
                 {placeCategoryDefinitions.map((category) => (
                   <MenuItem key={category.id} value={category.id}>
                     {category.label}

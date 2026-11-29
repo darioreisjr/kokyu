@@ -17,6 +17,12 @@ export interface LeisureItemDialogProps {
   defaultValues?: Partial<LeisureItemFormValues>;
   /** Locks the type selector — see `LeisureItemForm`. */
   lockedType?: Exclude<LeisureItemType, 'unsorted'>;
+  /**
+   * Title "Editar item" vs "Novo item". Defaults to whether `defaultValues`
+   * was given, which is wrong for a new item with preset fields (Lugares opens
+   * one with `type: 'place'`): pass `false` there.
+   */
+  isEditing?: boolean;
   onClose: () => void;
   onSave: (values: LeisureItemFormValues) => void;
   isSubmitting?: boolean;
@@ -33,6 +39,7 @@ export function LeisureItemDialog({
   open,
   defaultValues,
   lockedType,
+  isEditing = Boolean(defaultValues),
   onClose,
   onSave,
   isSubmitting,
@@ -46,7 +53,7 @@ export function LeisureItemDialog({
       aria-labelledby="leisure-item-dialog-title"
     >
       <DialogTitle id="leisure-item-dialog-title">
-        {defaultValues ? 'Editar item' : 'Novo item'}
+        {isEditing ? 'Editar item' : 'Novo item'}
       </DialogTitle>
       <DialogContent>
         <Stack sx={{ marginTop: 1 }}>
