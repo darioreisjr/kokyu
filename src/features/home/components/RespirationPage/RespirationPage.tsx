@@ -216,6 +216,13 @@ export function RespirationPage() {
   }
 
   const showEmptyOnboarding = !isLoading && snapshot !== null && !snapshot.hasAnyPlannedActivity;
+  // The section skeletons can't know how tall each section will be (it
+  // depends on the data), so when the first snapshot arrives the whole list
+  // is mounted fresh instead of each card swapping its skeleton in place:
+  // the content replaces the placeholders rather than pushing the cards
+  // below it around (that push was the page's layout shift). Later
+  // refreshes keep the same key, so nothing remounts.
+  const sectionsKey = snapshot ? 'sections' : 'sections-loading';
 
   return (
     <Box sx={{ width: '100%', maxWidth: 1200, mx: 'auto' }}>
@@ -276,7 +283,9 @@ export function RespirationPage() {
       {showEmptyOnboarding ? (
         <RespirationEmptyState onNavigate={handleNavigate} />
       ) : (
-        <Stack spacing={4}>{visibleSections.map((id) => renderSection(id))}</Stack>
+        <Stack key={sectionsKey} spacing={4}>
+          {visibleSections.map((id) => renderSection(id))}
+        </Stack>
       )}
 
       <SlotSuggestionDialog

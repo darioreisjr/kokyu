@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from '@/lib/validation/zod';
 
 import { optionalHttpLinkSchema } from '@/shared/links/httpLink';
 
@@ -32,25 +32,25 @@ const priorityValues = ['low', 'medium', 'high'] as const;
  * component, not by this schema).
  */
 export const leisureItemSchema = z.object({
-  title: z.string().min(1, 'Informe um título'),
+  title: z.string().check(z.minLength(1, 'Informe um título')),
   type: z.enum(leisureItemTypeValues, { message: 'Selecione um tipo' }),
-  description: z.string().optional(),
-  status: z.string().min(1, 'Selecione um status'),
+  description: z.optional(z.string()),
+  status: z.string().check(z.minLength(1, 'Selecione um status')),
   tags: z.array(z.string()),
-  priority: z.enum(priorityValues).optional(),
+  priority: z.optional(z.enum(priorityValues)),
   durationType: z.enum(durationTypeValues),
-  estimatedDuration: z.number().min(0).optional(),
-  minimumUsefulDuration: z.number().min(0).optional(),
-  coverImage: optionalHttpLinkSchema.optional(),
-  sourceUrl: optionalHttpLinkSchema.optional(),
-  recommendedBy: z.string().optional(),
+  estimatedDuration: z.optional(z.number().check(z.gte(0))),
+  minimumUsefulDuration: z.optional(z.number().check(z.gte(0))),
+  coverImage: z.optional(optionalHttpLinkSchema),
+  sourceUrl: z.optional(optionalHttpLinkSchema),
+  recommendedBy: z.optional(z.string()),
   // Type-specific, all optional — only the ones for the chosen `type` are shown/used.
-  author: z.string().optional(),
-  pages: z.number().min(0).optional(),
-  platform: z.string().optional(),
-  category: z.string().optional(),
-  address: z.string().optional(),
-  city: z.string().optional(),
+  author: z.optional(z.string()),
+  pages: z.optional(z.number().check(z.gte(0))),
+  platform: z.optional(z.string()),
+  category: z.optional(z.string()),
+  address: z.optional(z.string()),
+  city: z.optional(z.string()),
 });
 
 export type LeisureItemFormValues = z.infer<typeof leisureItemSchema>;

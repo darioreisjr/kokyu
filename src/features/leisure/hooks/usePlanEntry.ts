@@ -1,11 +1,16 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-
 import { leisurePlanService } from '../services/leisurePlanService';
 import type { LeisurePlanEntry } from '../types/leisurePlan.types';
+import {
+  combineLoadStatus,
+  leisureKeys,
+  reloadLeisureData,
+  useLeisureSWR,
+  type LoadStatus,
+} from './leisureSwr';
 
-export type LoadStatus = 'loading' | 'ready' | 'error';
+export type { LoadStatus } from './leisureSwr';
 
 export interface UsePlanEntryResult {
   status: LoadStatus;
@@ -15,31 +20,6 @@ export interface UsePlanEntryResult {
 
 /** A single plan entry by id — the edit page's own fetch, independent of whatever range the planner list happened to have loaded. */
 export function usePlanEntry(id: string): UsePlanEntryResult {
-  const [status, setStatus] = useState<LoadStatus>('loading');
-  const [entry, setEntry] = useState<LeisurePlanEntry | null>(null);
-  const [reloadToken, setReloadToken] = useState(0);
-
-  useEffect(() => {
-    let cancelled = false;
-    queueMicrotask(() => {
-      if (!cancelled) setStatus('loading');
-    });
-    leisurePlanService
-      .getPlanEntry(id)
-      .then((loadedEntry) => {
-        if (cancelled) return;
-        setEntry(loadedEntry);
-        setStatus('ready');
-      })
-      .catch(() => {
-        if (!cancelled) setStatus('error');
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [id, reloadToken]);
-
-  const reload = useCallback(() => setReloadToken((token) => token + 1), []);
-
-  return { status, entry, reload };
+  const entry = useLeisureSWR(leisureKeys.planEntry(id), () => leisurePlanService.getPlanEntry(id));
+  return { status: combineLoadStatus(entry), entry: entry.data ?? null, reload: reloadLeisureData };
 }

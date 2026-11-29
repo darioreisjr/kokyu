@@ -1,13 +1,18 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-
 import { leisureItemService } from '../services/leisureItemService';
 import { noteService } from '../services/noteService';
 import type { LeisureItem } from '../types/leisureItem.types';
 import type { Note } from '../types/note.types';
+import {
+  combineLoadStatus,
+  leisureKeys,
+  reloadLeisureData,
+  useLeisureSWR,
+  type LoadStatus,
+} from './leisureSwr';
 
-export type LoadStatus = 'loading' | 'ready' | 'error';
+export type { LoadStatus } from './leisureSwr';
 
 export interface UseNotesResult {
   status: LoadStatus;
@@ -16,34 +21,17 @@ export interface UseNotesResult {
   reload: () => void;
 }
 
+const NO_NOTES: Note[] = [];
+const NO_ITEMS: LeisureItem[] = [];
+
 /** Notes alongside every item — a note related to a `LeisureItem` needs that item's title/type to render its reference without a second fetch. */
 export function useNotes(): UseNotesResult {
-  const [status, setStatus] = useState<LoadStatus>('loading');
-  const [notes, setNotes] = useState<Note[]>([]);
-  const [items, setItems] = useState<LeisureItem[]>([]);
-  const [reloadToken, setReloadToken] = useState(0);
-
-  useEffect(() => {
-    let cancelled = false;
-    queueMicrotask(() => {
-      if (!cancelled) setStatus('loading');
-    });
-    Promise.all([noteService.getNotes(), leisureItemService.getLeisureItems()])
-      .then(([loadedNotes, loadedItems]) => {
-        if (cancelled) return;
-        setNotes(loadedNotes);
-        setItems(loadedItems);
-        setStatus('ready');
-      })
-      .catch(() => {
-        if (!cancelled) setStatus('error');
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [reloadToken]);
-
-  const reload = useCallback(() => setReloadToken((token) => token + 1), []);
-
-  return { status, notes, items, reload };
+  const notes = useLeisureSWR(leisureKeys.notes, () => noteService.getNotes());
+  const items = useLeisureSWR(leisureKeys.items, () => leisureItemService.getLeisureItems());
+  return {
+    status: combineLoadStatus(notes, items),
+    notes: notes.data ?? NO_NOTES,
+    items: items.data ?? NO_ITEMS,
+    reload: reloadLeisureData,
+  };
 }

@@ -37,8 +37,14 @@ describe('RespirationPage', () => {
 
     // Scoped to the areas grid: "Agora"/"Próximo" can also show an area's
     // name (e.g. a meal labelled "Nutrição") depending on the time of day.
-    const areas = await screen.findByRole('region', { name: 'Áreas de hoje' });
-    await waitFor(() => expect(within(areas).getByText('Missões')).toBeInTheDocument());
+    // Re-queried inside waitFor: the section list is mounted fresh once the
+    // first snapshot arrives, so the loading-state region is replaced.
+    await waitFor(() =>
+      expect(
+        within(screen.getByRole('region', { name: 'Áreas de hoje' })).getByText('Missões'),
+      ).toBeInTheDocument(),
+    );
+    const areas = screen.getByRole('region', { name: 'Áreas de hoje' });
     expect(within(areas).getByText('Hábitos')).toBeInTheDocument();
     expect(within(areas).getByText('Treinamento')).toBeInTheDocument();
     expect(within(areas).getByText('Nutrição')).toBeInTheDocument();

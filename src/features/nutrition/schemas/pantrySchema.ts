@@ -1,14 +1,14 @@
-import { z } from 'zod';
+import * as z from '@/lib/validation/zod';
 
 export const pantryItemSchema = z.object({
-  ingredientId: z.string().min(1, 'Selecione um ingrediente'),
-  quantity: z.coerce.number().min(0, 'Informe uma quantidade válida'),
-  unit: z.string().min(1, 'Selecione uma unidade'),
-  storageLocationId: z.string().min(1, 'Selecione um local'),
-  purchaseDate: z.string().optional(),
-  expirationDate: z.string().optional(),
-  minimumStock: z.coerce.number().min(0).optional(),
-  notes: z.string().optional(),
+  ingredientId: z.string().check(z.minLength(1, 'Selecione um ingrediente')),
+  quantity: z.coerce.number().check(z.gte(0, 'Informe uma quantidade válida')),
+  unit: z.string().check(z.minLength(1, 'Selecione uma unidade')),
+  storageLocationId: z.string().check(z.minLength(1, 'Selecione um local')),
+  purchaseDate: z.optional(z.string()),
+  expirationDate: z.optional(z.string()),
+  minimumStock: z.optional(z.coerce.number().check(z.gte(0))),
+  notes: z.optional(z.string()),
 });
 
 export type PantryItemFormValues = z.infer<typeof pantryItemSchema>;

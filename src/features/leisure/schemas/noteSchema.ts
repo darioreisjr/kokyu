@@ -1,12 +1,12 @@
-import { z } from 'zod';
+import * as z from '@/lib/validation/zod';
 
 const noteTypeValues = ['text', 'checklist', 'link', 'idea'] as const;
 
 export const noteSchema = z.object({
-  title: z.string().optional(),
-  content: z.string().optional(),
+  title: z.optional(z.string()),
+  content: z.optional(z.string()),
   type: z.enum(noteTypeValues),
-  linkUrl: z.string().optional(),
+  linkUrl: z.optional(z.string()),
   tags: z.array(z.string()),
 });
 

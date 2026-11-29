@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from '@/lib/validation/zod';
 
 /**
  * The one place the "what counts as a valid e-mail" rule lives —
@@ -9,7 +9,7 @@ import { z } from 'zod';
  */
 export const emailSchema = z
   .string()
-  .trim()
-  .toLowerCase()
-  .min(1, 'Informe seu e-mail')
-  .email('Informe um e-mail válido');
+  .check(z.trim())
+  .check(z.toLowerCase())
+  .check(z.minLength(1, 'Informe seu e-mail'))
+  .check(z.email('Informe um e-mail válido'));
