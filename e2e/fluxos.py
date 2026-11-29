@@ -546,13 +546,12 @@ def f10_notas(f: Fluxo, ctx: dict) -> None:
         expect(f.page).to_have_url(f.url("/app/tempo-livre/notas/nova"))
         expect(f.el("notas.salvar")).to_be_disabled()
 
-    with f.passo("nota só com título (sem conteúdo) não é salva", continuar=True):
-        f.el("notas.titulo_input").fill("só título")
-        if f.el("notas.salvar").is_enabled():
-            f.el("notas.salvar").click()
-            # Conteúdo é obrigatório (sem "(opcional)" no rótulo): deve ficar no form com erro.
-            expect(f.page).to_have_url(f.url("/app/tempo-livre/notas/nova"), timeout=3_000)
-            expect(f.el("notas.conteudo")).to_have_attribute("aria-invalid", "true", timeout=3_000)
+    with f.passo("nota só com título é salva; o rótulo marca o conteúdo como opcional"):
+        expect(f.el("notas.conteudo")).to_be_visible()
+        f.el("notas.titulo_input").fill(f"Só título {s}")
+        f.el("notas.salvar").click()
+        expect(f.el("notas.toast")).to_be_visible()
+        expect(f.page.get_by_text(f"Só título {s}", exact=True)).to_be_visible()
 
     with f.passo("cria nota com título e conteúdo"):
         f.page.goto(f.url("/app/tempo-livre/notas/nova"))
