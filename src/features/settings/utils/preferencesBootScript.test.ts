@@ -7,6 +7,7 @@ import { getPreferencesBootScript } from './preferencesBootScript';
 const ATTRIBUTES = [
   'data-kokyu-text-size',
   'data-kokyu-contrast',
+  'data-kokyu-accent',
   'data-kokyu-density',
   'data-kokyu-underline-links',
   'data-kokyu-enhanced-focus',
@@ -25,6 +26,7 @@ function attributes() {
 const defaultAttributes = {
   'data-kokyu-text-size': defaultPreferences.appearance.textSize,
   'data-kokyu-contrast': defaultPreferences.appearance.contrast,
+  'data-kokyu-accent': defaultPreferences.appearance.accent,
   'data-kokyu-density': defaultPreferences.appearance.density,
   'data-kokyu-underline-links': String(defaultPreferences.accessibility.underlineLinks),
   'data-kokyu-enhanced-focus': String(defaultPreferences.accessibility.enhancedFocus),
@@ -39,7 +41,12 @@ describe('getPreferencesBootScript', () => {
   it('applies saved preferences to <html> before the app hydrates', () => {
     preferencesStorage.save({
       ...defaultPreferences,
-      appearance: { ...defaultPreferences.appearance, textSize: 'large', density: 'compact' },
+      appearance: {
+        ...defaultPreferences.appearance,
+        textSize: 'large',
+        density: 'compact',
+        accent: 'fuji',
+      },
       accessibility: { ...defaultPreferences.accessibility, underlineLinks: true },
     });
 
@@ -49,6 +56,7 @@ describe('getPreferencesBootScript', () => {
       ...defaultAttributes,
       'data-kokyu-text-size': 'large',
       'data-kokyu-density': 'compact',
+      'data-kokyu-accent': 'fuji',
       'data-kokyu-underline-links': 'true',
     });
   });
@@ -84,6 +92,7 @@ describe('getPreferencesBootScript', () => {
     expect(attributes()).toEqual({
       'data-kokyu-text-size': loaded.appearance.textSize,
       'data-kokyu-contrast': loaded.appearance.contrast,
+      'data-kokyu-accent': loaded.appearance.accent,
       'data-kokyu-density': loaded.appearance.density,
       'data-kokyu-underline-links': String(loaded.accessibility.underlineLinks),
       'data-kokyu-enhanced-focus': String(loaded.accessibility.enhancedFocus),

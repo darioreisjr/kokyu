@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { preload } from 'react-dom';
 
 import { fontVariables, preloadedFontFiles } from '@/design-system/theme/fonts';
+import { getPreferenceColorOverridesCss } from '@/design-system/theme/preferenceColorOverrides';
 import { getPreferencesBootScript } from '@/features/settings/utils/preferencesBootScript';
 
 import { Providers } from './providers';
@@ -26,6 +27,7 @@ export const viewport: Viewport = {
 
 // Built once per server process: it only depends on constants.
 const preferencesBootScript = getPreferencesBootScript();
+const preferenceColorOverridesCss = getPreferenceColorOverridesCss();
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   // Same <link rel="preload" as="font" crossorigin> tags next/font emitted.
@@ -44,6 +46,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
          * already covers these attributes.
          */}
         <script dangerouslySetInnerHTML={{ __html: preferencesBootScript }} />
+        {/* Accent/contrast colors for the attributes the script above sets. */}
+        <style dangerouslySetInnerHTML={{ __html: preferenceColorOverridesCss }} />
       </head>
       <body>
         <Providers>{children}</Providers>
