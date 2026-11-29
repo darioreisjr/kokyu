@@ -116,21 +116,20 @@ test.describe('Tempo Livre', () => {
     await expect(tempoLivre.item(titulo)).toBeVisible();
   });
 
-  test('item com tipo guardado em Para depois aparece em Para depois', async ({
+  test('item com tipo guardado em Para depois avisa que foi para a Biblioteca', async ({
     page,
     tempoLivre,
   }) => {
-    test
-      .info()
-      .annotations.push(
-        DEFEITO('F09', 'o item vai para a Biblioteca, mas o toast diz "Adicionado para depois."'),
-      );
-    test.fail();
+    // Regressão do A6: com tipo, o item vai direto para a seção dele, e o aviso
+    // diz isso (antes dizia "Adicionado para depois." e a lista não o mostrava).
     const titulo = `Filme PW ${sufixo()}`;
     await page.goto('/app/tempo-livre/para-depois');
     await tempoLivre.guardarParaDepois(titulo, 'Filme');
-    await expect(tempoLivre.toastGuardado()).toBeVisible();
-    await expect(tempoLivre.item(titulo)).toBeVisible({ timeout: 5_000 });
+    await expect(tempoLivre.toastBiblioteca()).toBeVisible();
+    await expect(tempoLivre.toastGuardado()).toBeHidden();
+    await tempoLivre.abaBiblioteca().click();
+    await tempoLivre.busca().fill(titulo);
+    await expect(page.getByRole('link', { name: new RegExp(titulo) })).toBeVisible();
   });
 
   test('biblioteca: busca, detalhe, deep link e voltar', async ({ page, tempoLivre }) => {
@@ -155,17 +154,15 @@ test.describe('Tempo Livre', () => {
   });
 
   test('arquivar tira o item de Para depois', async ({ page, tempoLivre }) => {
-    test
-      .info()
-      .annotations.push(
-        DEFEITO('F09', 'LaterPage filtra só type === "unsorted" e não exclui status "archived"'),
-      );
-    test.fail();
+    // Regressão do A4: o item arquivado continuava na lista, até depois do reload.
     const titulo = `Arquivar PW ${sufixo()}`;
     await page.goto('/app/tempo-livre/para-depois');
     await tempoLivre.guardarParaDepois(titulo);
     await expect(tempoLivre.item(titulo)).toBeVisible();
     await tempoLivre.arquivar(titulo);
+    await expect(tempoLivre.item(titulo)).toBeHidden();
+    await page.reload();
+    await expect(tempoLivre.paraDepoisTitulo()).toBeVisible();
     await expect(tempoLivre.item(titulo)).toBeHidden();
   });
 
@@ -184,17 +181,17 @@ test.describe('Tempo Livre', () => {
     page,
     tempoLivre,
   }) => {
-    test
-      .info()
-      .annotations.push(
-        DEFEITO('F11', 'PlacesPage abre o diálogo sem tipo padrão "place" (vem "Filme")'),
-      );
-    test.fail();
+    // Regressão do A5: o diálogo abria como Filme e o item ia para a Biblioteca.
     const titulo = `Lugar PW ${sufixo()}`;
     await page.goto('/app/tempo-livre/lugares');
     await tempoLivre.adicionarLugar().click();
     const dialogo = tempoLivre.dialogoNovoItem();
     await tempoLivre.campoTitulo(dialogo).fill(titulo);
+    // Sem categoria o form avisa (a API exige uma para lugares).
+    await tempoLivre.salvar(dialogo).click();
+    await expect(dialogo.getByText('Escolha uma categoria', { exact: true })).toBeVisible();
+    await tempoLivre.categoria(dialogo).click();
+    await page.getByRole('option', { name: 'Parque', exact: true }).click();
     await tempoLivre.salvar(dialogo).click();
     await expect(dialogo).toBeHidden();
     await expect(tempoLivre.item(titulo)).toBeVisible({ timeout: 5_000 });

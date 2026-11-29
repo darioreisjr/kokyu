@@ -131,6 +131,9 @@ describe('LaterPage', () => {
     await user.click(await screen.findByRole('menuitem', { name: /Arquivar/ }));
 
     await waitFor(() => expect(screen.getByText('Item arquivado.')).toBeInTheDocument());
+    // Regression: the archived item kept its 'unsorted' type and stayed listed.
+    await waitFor(() => expect(screen.queryByText('Vídeo interessante')).not.toBeInTheDocument());
+    expect(screen.getByText('Sua lista está vazia.')).toBeInTheDocument();
   });
 
   it('deletes an item after confirming', async () => {
@@ -168,6 +171,24 @@ describe('LaterPage', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Salvar' }));
 
     await waitFor(() => expect(screen.getByText('Adicionado para depois.')).toBeInTheDocument());
+    expect(await screen.findByText('Algo novo')).toBeInTheDocument();
+  });
+
+  it('says where a quick capture with a type went, since it leaves Para depois', async () => {
+    const user = userEvent.setup();
+    render(<LaterPage />);
+    await waitFor(() => expect(screen.getByText('Sua lista está vazia.')).toBeInTheDocument());
+
+    await user.click(screen.getByRole('button', { name: 'Guardar para depois' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Guardar para depois' });
+    await user.type(within(dialog).getByLabelText('Título'), 'Duna');
+    await user.click(within(dialog).getByLabelText('Tipo (opcional)'));
+    await user.click(screen.getByRole('option', { name: 'Filme' }));
+    await user.click(within(dialog).getByRole('button', { name: 'Salvar' }));
+
+    await waitFor(() => expect(screen.getByText('Adicionado à Biblioteca.')).toBeInTheDocument());
+    expect(screen.queryByText('Adicionado para depois.')).not.toBeInTheDocument();
+    expect(screen.queryByText('Duna')).not.toBeInTheDocument();
   });
 
   it('shows a pt-BR error and keeps the dialog open when a quick capture fails', async () => {

@@ -25,6 +25,7 @@ import type { LeisureItem } from '../../types/leisureItem.types';
 import type { LeisurePlanEntry } from '../../types/leisurePlan.types';
 import { formatDuration, formatTime } from '../../utils/durationFormat';
 import { mapFormValuesToLeisureItemInput } from '../../utils/leisureItemFormMapper';
+import { quickCaptureSuccessMessage } from '../../utils/quickCaptureMessage';
 import { AddMenu, type AddMenuAction } from '../AddMenu/AddMenu';
 import { LeisureItemCard } from '../LeisureItemCard/LeisureItemCard';
 import { LeisureItemDialog } from '../LeisureItemDialog/LeisureItemDialog';
@@ -61,7 +62,7 @@ export function TodayPage() {
         description: values.notes || undefined,
         [type]: {},
       } as unknown as Parameters<typeof leisureItemService.createLeisureItem>[0]);
-      showSuccess('Adicionado para depois.');
+      showSuccess(quickCaptureSuccessMessage(type));
       setAddAction(null);
       reload();
     } catch (error) {

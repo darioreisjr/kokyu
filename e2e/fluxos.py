@@ -489,16 +489,17 @@ def f09_tempo_livre_captura(f: Fluxo, ctx: dict) -> None:
         f.page.reload()
         expect(f.page.get_by_text(sem_tipo, exact=True)).to_be_visible()
 
-    with f.passo("item salvo com tipo em 'Guardar para depois' aparece em Para depois", continuar=True):
+    with f.passo("item salvo com tipo em 'Guardar para depois' avisa que foi para a Biblioteca",
+                 continuar=True):
         f.el("pd.guardar").click()
         dialogo = f.el("pd.dialog")
         f.el("dlg.titulo", dialogo).fill(com_tipo)
         f.el("dlg.tipo_opcional", dialogo).click()
         f.page.get_by_role("option", name="Filme", exact=True).click()
         f.el("dlg.salvar", dialogo).click()
-        expect(f.el("pd.toast")).to_be_visible()
-        # O toast diz "Adicionado para depois."; o item deveria estar nesta lista.
-        expect(f.page.get_by_text(com_tipo, exact=True)).to_be_visible(timeout=5_000)
+        # Com tipo, o item vai direto para a seção dele; o aviso tem de dizer qual.
+        expect(f.el("pd.toast_biblioteca")).to_be_visible()
+        expect(f.el("pd.toast")).to_be_hidden()
 
     with f.passo("Biblioteca: busca encontra o filme"):
         f.el("tl.tab_biblioteca").click()
@@ -620,6 +621,8 @@ def f11_tempo_livre_secoes(f: Fluxo, ctx: dict) -> None:
         expect(dialogo).to_be_visible()
         tipo = f.el("dlg.tipo", dialogo).inner_text().strip()
         f.el("dlg.titulo", dialogo).fill(f"Lugar E2E {s}")
+        f.el("dlg.categoria", dialogo).click()
+        f.page.get_by_role("option", name="Parque", exact=True).click()
         f.el("dlg.salvar", dialogo).click()
         expect(dialogo).to_be_hidden()
         try:

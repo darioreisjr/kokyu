@@ -77,6 +77,7 @@ export class TempoLivrePage {
   readonly guardar = () => el(this.page, 'pd.guardar');
   readonly dialogoGuardar = () => el(this.page, 'pd.dialog');
   readonly toastGuardado = () => el(this.page, 'pd.toast');
+  readonly toastBiblioteca = () => el(this.page, 'pd.toast_biblioteca');
   readonly informeTitulo = () => el(this.page, 'dlg.informe_titulo');
 
   // Biblioteca
@@ -97,6 +98,7 @@ export class TempoLivrePage {
   readonly campoTipoOpcional = (escopo: Page | Locator = this.page) =>
     el(escopo, 'dlg.tipo_opcional');
   readonly salvar = (escopo: Page | Locator = this.page) => el(escopo, 'dlg.salvar');
+  readonly categoria = (escopo: Page | Locator = this.page) => el(escopo, 'dlg.categoria');
 
   readonly item = (titulo: string) => this.page.getByText(titulo, { exact: true });
 
