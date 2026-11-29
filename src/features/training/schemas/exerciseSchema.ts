@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from '@/lib/validation/zod';
 
 import { exerciseTypeOptions, trackingTypeOptions } from '../constants/exerciseCategories';
 import type { ExerciseType, TrackingType } from '../types';
@@ -13,9 +13,11 @@ const trackingTypeValues = trackingTypeOptions.map((option) => option.value) as 
 ];
 
 export const exerciseFormSchema = z.object({
-  name: z.string().min(1, 'Informe um nome'),
+  name: z.string().check(z.minLength(1, 'Informe um nome')),
   exerciseType: z.enum(exerciseTypeValues),
-  primaryMuscles: z.array(z.string()).min(1, 'Selecione ao menos um músculo principal'),
+  primaryMuscles: z
+    .array(z.string())
+    .check(z.minLength(1, 'Selecione ao menos um músculo principal')),
   secondaryMuscles: z.array(z.string()),
   equipmentIds: z.array(z.string()),
   trackingType: z.enum(trackingTypeValues),

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from '@/lib/validation/zod';
 
 import { authConfig } from '../constants/authConfig';
 import { calculateAge } from '../utils/calculateAge';
@@ -13,6 +13,6 @@ import { calculateAge } from '../utils/calculateAge';
 export function birthDateSchema(underageMessage: string) {
   return z
     .date({ error: 'Informe sua data de nascimento' })
-    .refine((date) => date <= new Date(), 'Informe uma data de nascimento válida')
-    .refine((date) => calculateAge(date) >= authConfig.minAccountAge, underageMessage);
+    .check(z.refine((date) => date <= new Date(), 'Informe uma data de nascimento válida'))
+    .check(z.refine((date) => calculateAge(date) >= authConfig.minAccountAge, underageMessage));
 }

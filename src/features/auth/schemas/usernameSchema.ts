@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from '@/lib/validation/zod';
 
 import { authConfig } from '../constants/authConfig';
 import { USERNAME_PATTERN } from '../utils/username';
@@ -11,8 +11,13 @@ import { USERNAME_PATTERN } from '../utils/username';
  */
 export const usernameSchema = z
   .string()
-  .trim()
-  .toLowerCase()
-  .min(authConfig.username.minLength, 'O username deve ter entre 3 e 30 caracteres')
-  .max(authConfig.username.maxLength, 'O username deve ter entre 3 e 30 caracteres')
-  .regex(USERNAME_PATTERN, 'Use letras minúsculas, números, "_" ou "." — começando com uma letra');
+  .check(z.trim())
+  .check(z.toLowerCase())
+  .check(z.minLength(authConfig.username.minLength, 'O username deve ter entre 3 e 30 caracteres'))
+  .check(z.maxLength(authConfig.username.maxLength, 'O username deve ter entre 3 e 30 caracteres'))
+  .check(
+    z.regex(
+      USERNAME_PATTERN,
+      'Use letras minúsculas, números, "_" ou "." — começando com uma letra',
+    ),
+  );

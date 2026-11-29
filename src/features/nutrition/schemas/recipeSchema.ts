@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from '@/lib/validation/zod';
 
 const unitValues = [
   'g',
@@ -33,29 +33,31 @@ const unitValues = [
  * can't reconcile with `useForm<RecipeFormValues>`).
  */
 const recipeIngredientFormSchema = z.object({
-  ingredientName: z.string().min(1, 'Selecione um ingrediente'),
-  quantity: z.number().positive('Informe uma quantidade válida'),
+  ingredientName: z.string().check(z.minLength(1, 'Selecione um ingrediente')),
+  quantity: z.number().check(z.positive('Informe uma quantidade válida')),
   unit: z.enum(unitValues, { message: 'Selecione uma unidade' }),
-  preparationNote: z.string().optional(),
+  preparationNote: z.optional(z.string()),
 });
 
 const recipeStepFormSchema = z.object({
-  text: z.string().min(1, 'A etapa não pode ficar em branco'),
+  text: z.string().check(z.minLength(1, 'A etapa não pode ficar em branco')),
 });
 
 const recipeCategoryValues = ['cafe-da-manha', 'almoco', 'jantar', 'lanche', 'sobremesa'] as const;
 
 export const recipeSchema = z.object({
-  name: z.string().min(1, 'Informe o nome da receita'),
-  description: z.string().optional(),
+  name: z.string().check(z.minLength(1, 'Informe o nome da receita')),
+  description: z.optional(z.string()),
   category: z.enum(recipeCategoryValues, { message: 'Selecione uma categoria' }),
   tags: z.array(z.string()),
-  preparationTime: z.number().min(0, 'Informe um tempo válido'),
-  cookingTime: z.number().min(0, 'Informe um tempo válido'),
-  servings: z.number().positive('Informe o número de porções'),
-  ingredients: z.array(recipeIngredientFormSchema).min(1, 'Adicione pelo menos um ingrediente'),
-  steps: z.array(recipeStepFormSchema).min(1, 'Adicione pelo menos uma etapa'),
-  notes: z.string().optional(),
+  preparationTime: z.number().check(z.gte(0, 'Informe um tempo válido')),
+  cookingTime: z.number().check(z.gte(0, 'Informe um tempo válido')),
+  servings: z.number().check(z.positive('Informe o número de porções')),
+  ingredients: z
+    .array(recipeIngredientFormSchema)
+    .check(z.minLength(1, 'Adicione pelo menos um ingrediente')),
+  steps: z.array(recipeStepFormSchema).check(z.minLength(1, 'Adicione pelo menos uma etapa')),
+  notes: z.optional(z.string()),
 });
 
 export type RecipeFormValues = z.infer<typeof recipeSchema>;

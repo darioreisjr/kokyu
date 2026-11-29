@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from '@/lib/validation/zod';
 
 import { birthDateSchema, nameSchema, usernameSchema } from '@/features/auth';
 import { profileConfig } from '@/features/profile';
@@ -24,14 +24,16 @@ export const onboardingSchema = z.object({
   birthDate: birthDateSchema('Você precisa ter pelo menos 18 anos.'),
   bio: z
     .string()
-    .trim()
-    .max(
-      profileConfig.bio.maxLength,
-      `A bio deve ter no máximo ${profileConfig.bio.maxLength} caracteres`,
+    .check(z.trim())
+    .check(
+      z.maxLength(
+        profileConfig.bio.maxLength,
+        `A bio deve ter no máximo ${profileConfig.bio.maxLength} caracteres`,
+      ),
     ),
-  country: z.string().trim(),
-  region: z.string().trim(),
-  city: z.string().trim(),
+  country: z.string().check(z.trim()),
+  region: z.string().check(z.trim()),
+  city: z.string().check(z.trim()),
 });
 
 export type OnboardingFormValues = z.infer<typeof onboardingSchema>;

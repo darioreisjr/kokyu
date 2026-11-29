@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from '@/lib/validation/zod';
 
 /**
  * The one rule for "a person's name" — first name, last name, and
@@ -8,5 +8,5 @@ import { z } from 'zod';
  * scripts, and a restrictive pattern would reject real ones.
  */
 export function nameSchema(message: string) {
-  return z.string().trim().min(2, message);
+  return z.string().check(z.trim()).check(z.minLength(2, message));
 }
