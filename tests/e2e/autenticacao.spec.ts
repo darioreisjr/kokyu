@@ -1,5 +1,5 @@
 import { unico } from './pages/auth';
-import { DEFEITO, DESLOGADO, expect, test } from './fixtures';
+import { DESLOGADO, expect, test } from './fixtures';
 import { idsMailpit, linkMailpit, novaSenha, sufixo } from './support/contas';
 
 test.use(DESLOGADO);
@@ -74,20 +74,14 @@ test.describe('Login', () => {
     home,
     contaNova,
   }) => {
-    test
-      .info()
-      .annotations.push(
-        DEFEITO('F02', 'login faz router.push; o Voltar reabre /login do cache do router'),
-      );
-    test.fail();
+    // Regressão do A11: o login substitui /login no histórico (router.replace),
+    // então o Voltar sai do app em vez de mostrar o formulário a quem está logado.
     const conta = await contaNova({ completo: true });
     await login.abrir();
     await login.entrarCom(conta.email, conta.senha);
     await expect(home.titulo()).toBeVisible({ timeout: 20_000 });
     await page.goBack();
-    // Com sessão, /login deveria terminar em /app (como faz o proxy num reload).
-    await expect(page).toHaveURL(/\/app$/);
-    await expect(home.titulo()).toBeVisible();
+    await expect(page).not.toHaveURL(/\/login/);
     await expect(login.email()).toBeHidden();
   });
 });
@@ -123,7 +117,6 @@ test.describe('Cadastro', () => {
 
   test('cria a conta, confirma pelo e-mail e conclui o onboarding', async ({
     page,
-    login,
     cadastro,
     onboarding,
     home,
@@ -145,12 +138,11 @@ test.describe('Cadastro', () => {
 
     const link = await linkMailpit(dados.email, '/auth/v1/verify', antes);
     expect(link, 'e-mail de confirmação no Mailpit').toBeTruthy();
+    expect(decodeURIComponent(link!), 'o link volta por /auth/callback').toContain(
+      '/auth/callback',
+    );
+    // O link passa por /auth/callback, que abre a sessão e segue para o onboarding.
     await page.goto(link!);
-
-    // Defeito F03: o link volta para a raiz (sem /auth/callback), então não há
-    // sessão nem aviso de conta confirmada; o usuário precisa entrar manualmente.
-    await login.abrir();
-    await login.entrarCom(dados.email, dados.senha);
     await expect(page).toHaveURL(/\/perfil\/completar$/, { timeout: 20_000 });
     await expect(onboarding.nome()).toHaveValue('Nova');
     await expect(onboarding.username()).toHaveValue(dados.username);
@@ -159,34 +151,6 @@ test.describe('Cadastro', () => {
     await expect(home.titulo()).toBeVisible();
     await page.goto('/perfil/completar');
     await expect(page).toHaveURL(/\/app$/);
-  });
-
-  test('o link de confirmação abre a sessão via /auth/callback', async ({
-    page,
-    cadastro,
-    onboarding,
-  }) => {
-    test
-      .info()
-      .annotations.push(DEFEITO('F03', 'signUp sem emailRedirectTo; o link cai em /?code='));
-    test.fail();
-    const s = sufixo();
-    const dados = {
-      email: `pw-cb-${s}@example.com`,
-      nome: 'Call',
-      sobrenome: 'Back',
-      username: `pw_cb_${s}`,
-      nascimento: '15031992',
-      senha: novaSenha(),
-    };
-    await page.goto('/create-account');
-    await cadastro.preencher(dados);
-    const antes = await idsMailpit(dados.email);
-    await cadastro.criar().click();
-    await expect(cadastro.sucesso()).toBeVisible({ timeout: 15_000 });
-    const link = await linkMailpit(dados.email, '/auth/v1/verify', antes);
-    await page.goto(link!);
-    await expect(onboarding.titulo()).toBeVisible();
   });
 });
 
@@ -238,20 +202,24 @@ test.describe('Logout', () => {
     login,
     shell,
     home,
+    perfil,
     contaNova,
   }) => {
-    test
-      .info()
-      .annotations.push(DEFEITO('F05', 'logout faz router.push sem limpar o cache do router'));
-    test.fail();
+    // Regressão do A2: depois de visitar várias páginas de /app, sair e voltar
+    // não pode reabrir nenhuma delas a partir do cache do router.
     const conta = await contaNova({ completo: true });
     await login.abrir();
     await login.entrarCom(conta.email, conta.senha);
     await expect(home.titulo()).toBeVisible({ timeout: 20_000 });
+    await page.goto('/app/perfil');
+    await expect(perfil.titulo()).toBeVisible();
     await shell.logout();
     await expect(page).toHaveURL(/\/login$/, { timeout: 15_000 });
-    await page.goBack();
-    await expect(home.titulo()).toBeHidden({ timeout: 5_000 });
+    for (let i = 0; i < 2; i++) {
+      await page.goBack();
+      await expect(home.titulo()).toBeHidden();
+      await expect(perfil.titulo()).toBeHidden();
+    }
   });
 });
 

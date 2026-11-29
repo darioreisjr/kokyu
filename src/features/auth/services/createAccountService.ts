@@ -65,6 +65,12 @@ const supabaseCreateAccountService: CreateAccountService = {
       password: payload.password,
       options: {
         captchaToken,
+        // The confirmation link must come back through /auth/callback, which
+        // exchanges the code for a session and sends the visitor on to
+        // onboarding. Without it Supabase falls back to the site URL root, the
+        // code is never exchanged and the visitor lands on /login signed out.
+        // Must be in the Supabase redirect allowlist of every environment.
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
         // Copied verbatim into auth.users.raw_user_meta_data, which
         // handle_new_user() reads to seed public.profiles — snake_case
         // keys to match exactly what that trigger expects.
