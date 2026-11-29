@@ -254,12 +254,34 @@ interativa (TTI) caiu em todas as rotas. O TBT varia bastante entre execuções 
 Mediana de 3 execuções; dados em `lighthouse-prod-domain.json`. Os valores batem com os do deploy do release na tabela
 anterior (LCP e CLS iguais; TBT dentro da variação entre execuções).
 
-### Rotas `/app` em produção
+### Rotas `/app` em produção (`kokyu.darioreis.dev`, depois do release)
 
-**Ainda não medido.** Exige login com uma conta de teste no domínio real: o Turnstile de produção mostra o desafio
-interativo para navegador automatizado, e os deploys `*.vercel.app` não servem para `/app` (o login e o backend só
-funcionam em `kokyu.darioreis.dev`). O script `perf-audit/run-lighthouse-auth.mjs` com `LH_MANUAL_LOGIN=1` abre o
-Chrome com o formulário preenchido, espera uma pessoa resolver o captcha e entrar, e depois mede sozinho; credenciais
-em `.env.lighthouse.local` (ignorado pelo git). Não existe mais um "antes" medível no domínio real (ele já aponta
-para o release); a comparação dessas rotas é a do bundle: First Load JS de `/app`, `/app/habitos` e `/app/treinamento`
-−31 % em relação ao baseline.
+Medido com uma sessão real: o login foi feito à mão num Chrome comum (o Turnstile de produção mostra o desafio
+interativo para navegador automatizado), e o Lighthouse se conectou a esse Chrome pela porta de depuração
+(`LH_PORT` em `run-lighthouse.mjs`). O reset de storage do Lighthouse preserva os cookies da sessão, então cada
+execução é a frio, mas autenticada; o script aborta se a rota terminar redirecionada.
+
+| Rota                | Nota | LCP    | TBT    | CLS   | TTI    |
+| ------------------- | ---- | ------ | ------ | ----- | ------ |
+| `/app` (Respiração) | 68   | 5,26 s | 475 ms | 0,023 | 5,26 s |
+| `/app/tempo-livre`  | 89   | 2,86 s | 263 ms | 0,000 | 4,65 s |
+| `/app/perfil`       | 82   | 3,46 s | 304 ms | 0,000 | 5,27 s |
+
+Mediana de 3 execuções; dados em `lighthouse-prod-app.json`. Foram medidas as seções liberadas em produção:
+`/app/habitos` e `/app/treinamento` estão bloqueadas pelas feature flags e redirecionam para `/app`.
+
+Não há "antes" para essas rotas no domínio real (ele já aponta para o release, e os deploys `*.vercel.app` não
+servem para `/app`: o login e o backend só funcionam em `kokyu.darioreis.dev`). A comparação delas é a do bundle:
+First Load JS de `/app` 624,6 → 431,7 KB gzip (−31 %).
+
+**Achado novo:** `/app` tem um layout shift estável de 0,023 num bloco do conteúdo da Respiração
+(`main > div > div.MuiStack-root > div.MuiBox-root`), provavelmente o conteúdo entrando no lugar do estado de
+carregamento com outra altura. Não corrigido nesta rodada; entra no roadmap abaixo.
+
+### Roadmap atualizado
+
+1. **CLS da Respiração (`/app`):** reservar a altura do bloco que entra depois do carregamento (mesmo padrão do Turnstile).
+2. **`zod` → `zod/mini`** (B6).
+3. **SWR ou React Query** (C4), quando os mocks virarem API real.
+4. **Streaming do shell de `/app`** (A6).
+5. **Accent e contraste antes do primeiro paint** (resto do RD1).
