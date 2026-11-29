@@ -43,6 +43,10 @@ export class HomePage {
   readonly personalizar = () => el(this.page, 'home.personalizar');
   readonly dialogoPersonalizar = () => el(this.page, 'home.dialog_personalizar');
   readonly switchEmFoco = () => el(this.page, 'home.switch_em_foco');
+  readonly switchSaudacao = () => el(this.page, 'home.switch_saudacao');
+  readonly saudacao = () => el(this.page, 'home.saudacao');
+  readonly vazioGuardar = () => el(this.page, 'home.vazio_guardar');
+  readonly vazioCriarMissao = () => el(this.page, 'home.vazio_criar_missao');
   readonly secaoEmFoco = () => el(this.page, 'home.secao_em_foco');
   readonly fecharDialogo = () => el(this.page, 'home.fechar_dialog');
   readonly abrirTempoLivre = () => el(this.page, 'home.abrir_tempo_livre');
@@ -120,6 +124,11 @@ export class TempoLivrePage {
       await this.page.getByRole('option', { name: tipo, exact: true }).click();
     }
     await this.salvar(dialogo).click();
+  }
+
+  async iniciar(titulo: string): Promise<void> {
+    await el(this.linha(titulo), 'pd.mais_acoes').click();
+    await el(this.page, 'menu.iniciar').click();
   }
 
   async arquivar(titulo: string): Promise<void> {

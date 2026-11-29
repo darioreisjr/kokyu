@@ -70,14 +70,12 @@ test.describe('Respiração (Home)', () => {
 test.describe('Respiração — mobile', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('renders Agora/Próximo/Em foco/Áreas/Adicionar without horizontal overflow', async ({
-    page,
-  }) => {
+  test('renders Agora/Próximo/Áreas/Adicionar without horizontal overflow', async ({ page }) => {
     await page.goto('/app');
 
     await expect(page.getByRole('heading', { name: 'Agora' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Próximo' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Em foco' })).toBeVisible();
+    // "Em foco" only shows while Missões or Metas is unlocked (it has no other source).
     await expect(page.getByRole('heading', { name: 'Áreas de hoje' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Adicionar', level: 2 })).toBeVisible();
 

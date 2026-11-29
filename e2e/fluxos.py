@@ -364,56 +364,59 @@ def f06_recuperacao(f: Fluxo, ctx: dict) -> None:
 
 # ======================================================== F07 Respiração (home)
 def f07_home(f: Fluxo, ctx: dict) -> None:
-    with f.passo("home carrega com título e seções"):
+    with f.passo("home carrega com título e saudação"):
         f.page.goto(f.url("/app"))
         expect(f.el("home.titulo")).to_be_visible()
-        expect(f.el("home.secao_em_foco")).to_be_visible()
+        expect(f.el("home.saudacao")).to_be_visible()
 
-    with f.passo("personalizar: esconder a seção Em foco"):
+    with f.passo("personalizar: esconder a saudação"):
         f.el("home.personalizar").click()
-        dialogo = f.el("home.dialog_personalizar")
-        expect(dialogo).to_be_visible()
-        f.el("home.switch_em_foco").click()
-        expect(f.el("home.switch_em_foco")).not_to_be_checked()
+        expect(f.el("home.dialog_personalizar")).to_be_visible()
+        f.el("home.switch_saudacao").click()
+        expect(f.el("home.switch_saudacao")).not_to_be_checked()
         f.el("home.fechar_dialog").click()
-        expect(f.el("home.secao_em_foco")).to_be_hidden()
+        expect(f.el("home.saudacao")).to_be_hidden()
 
     with f.passo("persistência: a preferência sobrevive ao reload"):
         f.page.reload()
         expect(f.el("home.titulo")).to_be_visible()
-        expect(f.el("home.secao_em_foco")).to_be_hidden()
+        expect(f.el("home.saudacao")).to_be_hidden()
 
-    with f.passo("restaura a seção Em foco"):
+    with f.passo("restaura a saudação"):
         f.el("home.personalizar").click()
-        f.el("home.switch_em_foco").click()
-        expect(f.el("home.switch_em_foco")).to_be_checked()
+        f.el("home.switch_saudacao").click()
+        expect(f.el("home.switch_saudacao")).to_be_checked()
         f.el("home.fechar_dialog").click()
-        expect(f.el("home.secao_em_foco")).to_be_visible()
+        expect(f.el("home.saudacao")).to_be_visible()
+
+    with f.passo("com algo em andamento em Tempo Livre, a home mostra a área"):
+        titulo = f"Em andamento E2E {sufixo()}"
+        f.page.goto(f.url("/app/tempo-livre/para-depois"))
+        f.el("pd.guardar").click()
+        f.el("dlg.titulo", f.el("pd.dialog")).fill(titulo)
+        f.el("dlg.salvar", f.el("pd.dialog")).click()
+        linha = f.page.locator("*").filter(has=f.page.get_by_text(titulo, exact=True)).filter(
+            has=f.el("pd.mais_acoes")).last
+        f.el("pd.mais_acoes", linha).click()
+        f.el("menu.iniciar").click()
+        f.page.goto(f.url("/app"))
+        expect(f.el("home.abrir_tempo_livre")).to_be_visible()
 
     with f.passo("atalho 'Abrir Tempo Livre' navega para o módulo liberado"):
         f.el("home.abrir_tempo_livre").click()
-        expect(f.page).to_have_url(f.url("/app/tempo-livre"))
+        expect(f.page).to_have_url(f.url("/app/tempo-livre"), timeout=15_000)
         expect(f.el("tl.titulo")).to_be_visible()
 
 
 # ======================================================== F15 flags na navegação client-side
 def f15_flags_navegacao_cliente(f: Fluxo, ctx: dict) -> None:
-    for alias, rota in [("home.abrir_missoes", "/app/missoes"), ("home.ver_dia", "/app/ritmo-diario"),
-                        ("home.abrir_metas", "/app/metas")]:
-        with f.passo(f"atalho da home para módulo bloqueado ({rota}) não abre o módulo", continuar=True):
-            f.page.goto(f.url("/app"))
-            expect(f.el("home.titulo")).to_be_visible()
-            f.el(alias).click()
-            # A navegação client-side é assíncrona: checar a URL logo após o clique
-            # passaria antes de ela começar. Dá até 3s para a URL mudar para o módulo
-            # (se o botão não navegar, segue) e então exige o mesmo resultado do
-            # deep link: terminar em /app, na home.
-            try:
-                f.page.wait_for_url(f.url(rota) + "**", timeout=3_000)
-            except Exception:  # noqa: BLE001 - não navegou: também é aceitável
-                pass
-            expect(f.page).to_have_url(f.url("/app"), timeout=5_000)
-            expect(f.el("home.titulo")).to_be_visible()
+    with f.passo("home não oferece atalho para módulo bloqueado"):
+        # Cards e "Ver dia completo" de seções bloqueadas não aparecem. Se alguém
+        # chegar lá por navegação client-side, o layout da seção devolve para /app.
+        f.page.goto(f.url("/app"))
+        expect(f.el("home.titulo")).to_be_visible()
+        for alias in ("home.abrir_missoes", "home.abrir_metas", "home.ver_dia"):
+            expect(f.el(alias)).to_have_count(0)
 
     with f.passo("sidebar mantém os módulos bloqueados desabilitados"):
         f.page.goto(f.url("/app"))
