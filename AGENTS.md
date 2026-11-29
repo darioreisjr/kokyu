@@ -23,9 +23,14 @@ Rules from Vercel's `react-best-practices` that apply to this codebase (Next.js 
 - `package.json` declares `"sideEffects": ["*.css"]`. That is what lets Turbopack drop unused re-exports from our barrels (`@/design-system/components`, `@/features/*`). Never import a module only for its side effects (other than CSS); if one ever has to, add it to that list.
 - MUI is imported by path (`@mui/material/Button`), never from a package root. ESLint enforces it (`no-restricted-imports`).
 - `date-fns` from the root is fine (Next optimizes it automatically).
+- Validation schemas use zod/mini through `import * as z from '@/lib/validation/zod'` (functional API: `z.optional(x)`, `x.check(z.minLength(1, msg))`, `z.catch(x, v)`). That module sets the default English messages; never import `zod` directly (ESLint enforces it), and never re-export a whole `* as` namespace object from a module — bundlers then keep all of it (that is how every zod locale ended up in each form route).
 - Animations import from `framer-motion` (not `motion/react`, which keeps the full `motion` component in the bundle no matter what you import) and use `m.*` inside `<LazyMotion features={domAnimation}>`, wrapping the outermost animated element in the component (see `Sidebar`). The app uses no `layout`/`drag`, so `domAnimation` is enough. ESLint blocks `motion/*` and the full `motion` component.
 - Heavy UI that only appears after a user action (dialogs with heavy deps, editors) loads with `next/dynamic` + `ssr: false` and a preload (idle or on intent). Pattern: `src/features/profile/components/AvatarCropDialog/LazyAvatarCropDialog.tsx`.
 - CI fails if client JS grows more than 5% over `perf-audit/bundle-budget.json` (`node perf-audit/measure-bundle.mjs --budget perf-audit/bundle-budget.json`). If growth is intended, update the budget in the same PR and say why.
+
+**Data fetching**
+
+- Tempo Livre reads go through SWR via `useLeisureSWR` (`src/features/leisure/hooks/leisureSwr.ts`): shared cache keys, no focus/reconnect revalidation. Writes go through `leisureApiFetch`, which invalidates every cached Tempo Livre read (a version that is part of each key), so nothing from before a write is shown again. A new Tempo Livre read uses `useLeisureSWR` with a `leisureKeys` entry; a new write uses `leisureApiFetch`.
 
 **Re-renders and effects**
 
