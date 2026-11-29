@@ -71,10 +71,14 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.setAttribute('data-kokyu-text-size', preferences.appearance.textSize);
     root.setAttribute('data-kokyu-contrast', preferences.appearance.contrast);
+    // Keeps the pre-paint accent/contrast color overrides (root layout)
+    // matching the theme ThemeRegistry builds from these same values.
+    root.setAttribute('data-kokyu-accent', preferences.appearance.accent);
     root.setAttribute('data-kokyu-density', preferences.appearance.density);
   }, [
     preferences.appearance.textSize,
     preferences.appearance.contrast,
+    preferences.appearance.accent,
     preferences.appearance.density,
   ]);
 

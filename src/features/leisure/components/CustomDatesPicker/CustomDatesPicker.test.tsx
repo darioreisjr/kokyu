@@ -1,10 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { fireEvent, render, screen } from '../../../../../test/test-utils';
+import { toDateKey } from '../../utils/dateHelpers';
 import { CustomDatesPicker } from './CustomDatesPicker';
 
 const today = new Date();
-const todayKey = today.toISOString().slice(0, 10);
+// Local calendar day, same as the picker (not `toISOString`, which is UTC
+// and pointed at tomorrow from 21:00 on in Brazil, failing the test daily).
+const todayKey = toDateKey(today);
 const todayLabel = String(today.getDate());
 
 describe('CustomDatesPicker', () => {
