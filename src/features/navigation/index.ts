@@ -4,3 +4,7 @@ export { AuthenticatedShell } from './components/AuthenticatedShell/Authenticate
 export { SessionCheckError } from './components/SessionCheckError/SessionCheckError';
 export { applyNavigationFlags } from './utils/applyNavigationFlags';
 export { findNavigationItemForPath } from './utils/findNavigationItemForPath';
+export {
+  NavigationFlagsProvider,
+  useIsPathUnlocked,
+} from './components/NavigationFlagsProvider/NavigationFlagsProvider';
