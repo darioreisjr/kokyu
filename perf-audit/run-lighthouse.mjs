@@ -30,12 +30,19 @@ for (const route of routes) {
         '--only-categories=performance',
         '--output=json',
         `--output-path=${out}`,
-        '--chrome-flags=--headless=new',
+        // LH_PORT: attach to an already-running Chrome (e.g. one a person signed in
+        // to by hand, for authenticated routes) instead of launching a fresh one.
+        process.env.LH_PORT ? `--port=${process.env.LH_PORT}` : '--chrome-flags=--headless=new',
         '--quiet',
       ],
       { stdio: 'inherit', shell: process.platform === 'win32' },
     );
     const report = JSON.parse(readFileSync(out, 'utf8'));
+    const finalPath = new URL(report.finalDisplayedUrl ?? report.finalUrl).pathname;
+    if (finalPath !== route) {
+      console.error(`${route} ended on ${finalPath} (redirected, e.g. signed out). Aborting.`);
+      process.exit(1);
+    }
     const a = report.audits;
     samples.push({
       score: Math.round(report.categories.performance.score * 100),
