@@ -1,8 +1,8 @@
 /**
  * Kokyu Design System — typography tokens.
  * Font families are referenced by CSS variable name here; the actual
- * `next/font` loaders that populate those variables live in
- * `design-system/theme/fonts.ts` so this file stays framework-agnostic.
+ * self-hosted `@font-face` rules that populate those variables live in
+ * `design-system/theme/fonts.css` so this file stays framework-agnostic.
  */
 export const fontFamily = {
   /** Body copy, form fields, UI chrome. */
