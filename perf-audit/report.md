@@ -285,3 +285,54 @@ carregamento com outra altura. Não corrigido nesta rodada; entra no roadmap aba
 3. **SWR ou React Query** (C4), quando os mocks virarem API real.
 4. **Streaming do shell de `/app`** (A6).
 5. **Accent e contraste antes do primeiro paint** (resto do RD1).
+
+## 8. Roadmap concluído (blocos 1 e 2)
+
+Itens do roadmap da seção 7, decididos em 2026-11-28 e publicados em dois releases: bloco 1 (PR #24, release #25)
+e bloco 2 (PR #26, release #27). Medições em produção (`kokyu.darioreis.dev`), Lighthouse mobile, mediana de 3
+execuções; rotas `/app` com sessão real (login manual + `LH_PORT`).
+
+### Status de cada item
+
+| Item                              | Resultado                                                                                                                                                                                                                                                                           |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fontes no build                   | **Feito.** `next/font/google` substituído pelas mesmas 48 regras `@font-face` e 25 arquivos servidos de `public/fonts` (cache imutável, mesmo preload). Screenshots idênticos pixel a pixel; o build não depende mais do Google Fonts (que derrubou 2 deploys)                      |
+| CLS da Respiração                 | **Feito.** Skeleton do card Agora com a altura do conteúdo, e a lista de seções montada de novo quando os dados chegam. Corrigir só o card fez o CLS subir de 0,023 para 0,036 no release 1 (dois saltos opostos deixaram de se compensar); com a remontagem, **0,000** em produção |
+| Accent e contraste antes do paint | **Feito.** Variáveis CSS de cada combinação accent × contraste × esquema geradas do próprio `createKokyuTheme` (1,1 KB gzip). Com os scripts do app bloqueados, a produção anterior pintava a cor padrão nas 5 combinações não padrão; agora as 6 testadas saem certas              |
+| `zod` → `zod/mini`                | **Feito.** 33 schemas convertidos por codemod; mensagens de validação idênticas às do zod clássico (conferidas em login e cadastro). Rotas com formulário −67 KB gzip                                                                                                               |
+| Cache de requisições              | **Feito com SWR** nos 11 hooks de Tempo Livre. Aba já visitada abre sem skeleton; escrita invalida tudo e não gera busca duplicada. Custo: +5,8 a 6,3 KB em Notas, Planejamento e Histórico (a biblioteca)                                                                          |
+| Streaming do shell de `/app`      | **Encerrado com dados.** O gate (`/me` + flags, em paralelo) custa ~133–164 ms no servidor, renderização incluída; frontend e backend na mesma região (`iad1`). Ganho máximo de ~150 ms no primeiro byte, contra o risco de mostrar o shell a quem vai ser redirecionado            |
+| Teste do `CustomDatesPicker`      | **Corrigido** (achado no caminho): falhava todo dia entre 21h e meia-noite no fuso do Brasil                                                                                                                                                                                        |
+
+### Bundle (First Load JS, gzip)
+
+|                      | Baseline (`d6b5358`) | Após #19/#20 |                Final |
+| -------------------- | -------------------: | -----------: | -------------------: |
+| Mediana das 96 rotas |             580,8 KB |     451,1 KB | **417,9 KB (−28 %)** |
+| Rota mais pesada     |             637,1 KB |     560,0 KB | **503,1 KB (−21 %)** |
+| `/login`             |             559,0 KB |     459,2 KB | **390,8 KB (−30 %)** |
+| `/app`               |             624,6 KB |     431,7 KB | **432,0 KB (−31 %)** |
+| `/app/perfil`        |             582,5 KB |     530,2 KB | **463,5 KB (−20 %)** |
+
+Orçamento do CI recalibrado para a medição final + 5 % (`bundle-budget.json`).
+
+### Lighthouse em produção
+
+| Rota                | Antes do roadmap                 | Final                                |
+| ------------------- | -------------------------------- | ------------------------------------ |
+| `/app` (Respiração) | nota 68 · LCP 5,26 s · CLS 0,023 | **nota 85 · LCP 3,16 s · CLS 0,000** |
+| `/app/tempo-livre`  | nota 89 · LCP 2,86 s · CLS 0     | nota 90 · LCP 2,86 s · CLS 0         |
+| `/app/perfil`       | nota 82 · LCP 3,46 s · CLS 0     | nota 83 · LCP 3,76 s · CLS 0         |
+| `/login`            | nota 71 · LCP 4,66 s · CLS 0,005 | **nota 79 · LCP 4,21 s** · CLS 0,005 |
+| `/create-account`   | nota 71 · LCP 4,89 s             | **nota 74 · LCP 4,67 s**             |
+| `/forgot-password`  | nota 75 · LCP 4,51 s             | **nota 79 · LCP 4,21 s**             |
+
+"Antes do roadmap" é a produção depois do PR #21 (seção 7). O LCP de `/app/perfil` oscilou entre 3,46 e 3,91 s
+nas duas rodadas; a diferença está dentro da variação entre execuções. Dados em `lighthouse-prod-app-b1.json`
+(após o bloco 1), `lighthouse-prod-app-b2.json` e `lighthouse-prod-domain-b2.json` (finais).
+
+### Roadmap
+
+Nenhum item pendente. Fica como observação para o futuro: o LCP das rotas `/app` continua dominado pelo JS do
+cliente e pelos dados buscados no navegador; o próximo passo natural, quando os mocks virarem API real, é levar a
+busca inicial de dados para o servidor.
