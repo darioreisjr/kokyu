@@ -41,7 +41,7 @@ async function fillDateField(
   year: string,
 ) {
   const group = page.getByRole('group', { name: groupName });
-  await group.locator('[aria-label="Day"]').click();
+  await group.locator('[aria-label="Dia"]').click();
   await page.keyboard.type(day + month + year);
 }
 

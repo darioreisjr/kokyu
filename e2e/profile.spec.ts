@@ -10,7 +10,7 @@ const testImage = path.resolve(__dirname, 'fixtures/test-avatar.png');
 
 async function fillBirthDate(page: Page, day: string, month: string, year: string) {
   const group = page.getByRole('group', { name: 'Data de nascimento' });
-  await group.locator('[aria-label="Day"]').click();
+  await group.locator('[aria-label="Dia"]').click();
   await page.keyboard.type(day + month + year);
 }
 
@@ -136,7 +136,7 @@ test.describe('Profile page', () => {
     const year = seventeenYearsAgo.getFullYear();
 
     const group = page.getByRole('group', { name: 'Data de nascimento' });
-    await group.locator('[aria-label="Day"]').click();
+    await group.locator('[aria-label="Dia"]').click();
     await page.keyboard.type(`${day}${month}${year}`);
     await page.keyboard.press('Tab');
 
