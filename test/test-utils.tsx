@@ -12,6 +12,7 @@ import { SnackbarProvider } from '@/design-system/providers/SnackbarProvider';
 import { kokyuTheme } from '@/design-system/theme';
 import { CurrentUserProvider } from '@/features/current-user';
 import { PreferencesProvider } from '@/features/settings';
+import { PICKERS_LOCALE_TEXT } from '@/lib/dates/pickersLocaleText';
 
 /**
  * A fresh SWR cache (and dedup state) for every render, so data a hook
@@ -28,7 +29,11 @@ function AllProviders({ children }: { children: ReactNode }) {
       <ThemeProvider theme={kokyuTheme}>
         <CssBaseline />
         <PreferencesProvider>
-          <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ptBR}>
+          <LocalizationProvider
+            dateAdapter={AdapterDateFns}
+            adapterLocale={ptBR}
+            localeText={PICKERS_LOCALE_TEXT}
+          >
             <MotionPreferenceProvider>
               <SnackbarProvider>
                 {/* `null` by default — matches an unauthenticated/not-yet-

@@ -36,7 +36,7 @@ const mockedCreateAccount = vi.mocked(createAccountService.createAccount);
 
 async function fillBirthDate(user: ReturnType<typeof userEvent.setup>, value: string) {
   const group = screen.getByRole('group', { name: 'Data de nascimento' });
-  await user.click(group.querySelector('[aria-label="Day"]') as HTMLElement);
+  await user.click(group.querySelector('[aria-label="Dia"]') as HTMLElement);
   await user.paste(value);
 }
 
