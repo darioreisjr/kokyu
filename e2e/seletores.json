@@ -551,6 +551,14 @@
     "plan.duracao": {
       "role": "spinbutton",
       "name": "Duração em minutos"
+    },
+    "pd.toast_biblioteca": {
+      "text": "Adicionado à Biblioteca.",
+      "exact": true
+    },
+    "dlg.categoria": {
+      "role": "combobox",
+      "name": "Categoria"
     }
   },
   "rotas": {
