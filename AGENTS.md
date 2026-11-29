@@ -38,7 +38,9 @@ Rules from Vercel's `react-best-practices` that apply to this codebase (Next.js 
 
 **First paint**
 
-- Anything that depends on client-only state and changes layout must be right on the first paint: reserve space for late widgets (see `Turnstile`), and apply saved preferences from the inline boot script in `src/app/layout.tsx` (`getPreferencesBootScript`). A new CSS-driven preference attribute goes into that script too.
+- Anything that depends on client-only state and changes layout must be right on the first paint: reserve space for late widgets (see `Turnstile`), and apply saved preferences from the inline boot script in `src/app/layout.tsx` (`getPreferencesBootScript`). A new CSS-driven preference attribute goes into that script too. Accent/contrast colors reach the first paint through `getPreferenceColorOverridesCss` (generated from `createKokyuTheme`, keyed on `data-kokyu-accent`/`-contrast`); a new accent or contrast mode is picked up automatically, but keep `createKokyuTheme` on `cssVariables`.
+- Skeletons have the same height as the content they stand in for (size them from an invisible copy of the real content, see `HomeNowCard`), so sections below don't jump when data arrives.
+- Fonts are self-hosted (`src/design-system/theme/fonts.css` + `public/fonts`), not `next/font/google`: the build must not depend on downloading from Google Fonts. To change families or weights, regenerate both files from a `next/font/google` build instead of editing them by hand.
 
 **Browser storage**
 
