@@ -75,11 +75,31 @@ export function HomeNowCard({
   onOpenFreeTime,
 }: HomeNowCardProps) {
   if (isLoading) {
+    // Same shape as the "free time" state below (the most common one
+    // while nothing is scheduled): each Skeleton sizes itself from an
+    // invisible copy of the real content, so the text wraps exactly like
+    // the loaded card at any width and the sections below don't jump
+    // when the data arrives.
     return (
       <HomeSectionCard>
-        <Skeleton variant="text" width={80} height={28} />
-        <Skeleton variant="text" width="60%" height={40} sx={{ mt: 1 }} />
-        <Skeleton variant="rounded" width={140} height={36} sx={{ mt: 2 }} />
+        <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', mb: 3 }}>
+          <Skeleton variant="circular" width={8} height={8} />
+          <Typography variant="h6" component="span" aria-hidden="true">
+            <Skeleton>
+              <span>Agora</span>
+            </Skeleton>
+          </Typography>
+        </Stack>
+        <Typography variant="body1" component="div" aria-hidden="true">
+          <Skeleton variant="rounded" sx={{ maxWidth: 'none' }}>
+            <span>Nenhuma atividade planejada agora. Você tem 1h 25min livres.</span>
+          </Skeleton>
+        </Typography>
+        <Skeleton variant="rounded" sx={{ mt: 2 }} aria-hidden="true">
+          <KokyuButton size="medium" variant="outlined" tabIndex={-1}>
+            Ver o que cabe aqui
+          </KokyuButton>
+        </Skeleton>
       </HomeSectionCard>
     );
   }
