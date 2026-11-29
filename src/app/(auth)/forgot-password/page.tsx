@@ -8,6 +8,7 @@ import {
   AuthVisualPanel,
   ForgotPasswordFooter,
   ForgotPasswordForm,
+  ForgotPasswordProgressProvider,
 } from '@/features/auth';
 
 export const metadata: Metadata = {
@@ -41,13 +42,15 @@ export default function ForgotPasswordPage({ reducedMotion }: ForgotPasswordPage
       }
       form={
         <AuthFormPanel>
-          <KokyuAuthCard
-            title={text.title}
-            description={text.description}
-            footer={<ForgotPasswordFooter />}
-          >
-            <ForgotPasswordForm />
-          </KokyuAuthCard>
+          <ForgotPasswordProgressProvider>
+            <KokyuAuthCard
+              title={text.title}
+              description={text.description}
+              footer={<ForgotPasswordFooter />}
+            >
+              <ForgotPasswordForm />
+            </KokyuAuthCard>
+          </ForgotPasswordProgressProvider>
         </AuthFormPanel>
       }
     />

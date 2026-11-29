@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
+import { useForgotPasswordProgress } from '../components/ForgotPasswordProgress/ForgotPasswordProgress';
 import { authConfig } from '../constants/authConfig';
 import {
   forgotPasswordDefaultValues,
@@ -50,6 +51,7 @@ export function useForgotPasswordForm(): UseForgotPasswordFormResult {
     mode: 'onBlur',
   });
 
+  const { markSent } = useForgotPasswordProgress();
   const [status, setStatus] = useState<ForgotPasswordStatus>('idle');
   const [submittedEmail, setSubmittedEmail] = useState('');
   const [isResending, setIsResending] = useState(false);
@@ -76,6 +78,7 @@ export function useForgotPasswordForm(): UseForgotPasswordFormResult {
     if (result.success) {
       setSubmittedEmail(email);
       setStatus('success');
+      markSent();
       setResendCooldownSeconds(authConfig.passwordRecoveryResendCooldownSeconds);
     } else {
       setStatus('error');
