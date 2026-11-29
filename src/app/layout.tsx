@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from 'next';
+import { preload } from 'react-dom';
 
-import { fontVariables } from '@/design-system/theme/fonts';
+import { fontVariables, preloadedFontFiles } from '@/design-system/theme/fonts';
 import { getPreferencesBootScript } from '@/features/settings/utils/preferencesBootScript';
 
 import { Providers } from './providers';
 
+import '@/design-system/theme/fonts.css';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -26,6 +28,11 @@ export const viewport: Viewport = {
 const preferencesBootScript = getPreferencesBootScript();
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
+  // Same <link rel="preload" as="font" crossorigin> tags next/font emitted.
+  for (const href of preloadedFontFiles) {
+    preload(href, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
+  }
+
   return (
     <html lang="pt-BR" className={fontVariables} suppressHydrationWarning>
       <head>
