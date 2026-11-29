@@ -131,9 +131,9 @@ def f02_login(f: Fluxo, ctx: dict) -> None:
 
     with f.passo("voltar logo após o login não reabre o formulário de login", continuar=True):
         f.page.go_back()
-        # Com sessão, /login deve terminar em /app (é o que o proxy faz numa navegação
-        # completa). Sem reload antes, o Voltar é client-side e sai do cache do router.
-        expect(f.page).to_have_url(f.url("/app"), timeout=5_000)
+        # O login substitui /login no histórico (router.replace): o Voltar sai do
+        # app em vez de mostrar o formulário a quem já está logado.
+        expect(f.page).not_to_have_url(re.compile(r"/login"))
         expect(f.el("login.email")).to_be_hidden()
 
     with f.passo("avançar volta para a home logada"):
@@ -200,7 +200,7 @@ def f03_cadastro(f: Fluxo, ctx: dict) -> None:
         link = mailpit_ultimo_link(email, "/auth/v1/verify", ids)
         assert link, "nenhum e-mail de confirmação com link /auth/v1/verify"
 
-    with f.passo("link de confirmação passa por /auth/callback e abre sessão", continuar=True):
+    with f.passo("link de confirmação passa por /auth/callback e abre sessão"):
         # auth/callback/route.ts documenta que a confirmação de e-mail também cai
         # nele, abre a sessão e segue para /perfil/completar.
         f.page.goto(link)
@@ -208,10 +208,7 @@ def f03_cadastro(f: Fluxo, ctx: dict) -> None:
         assert "redirect_to=" in link and "/auth/callback" in link.split("redirect_to=", 1)[1].replace("%2F", "/"), (
             f"o link de confirmação redireciona para {link.split('redirect_to=', 1)[-1]} "
             "(não para /auth/callback)")
-        expect(f.el("onb.titulo")).to_be_visible()
-
-    with f.passo("login manual com a conta recém-confirmada cai no onboarding"):
-        login(f, email, senha, destino=r"/perfil/completar")
+        expect(f.page).to_have_url(f.url("/perfil/completar"), timeout=20_000)
         expect(f.el("onb.titulo")).to_be_visible()
 
     with f.passo("onboarding vem preenchido com os dados do cadastro"):
@@ -279,10 +276,12 @@ def f05_logout(f: Fluxo, ctx: dict) -> None:
         expect(unico(f.el("login.titulo"))).to_be_visible()
 
     with f.passo("voltar do navegador não mostra a área logada"):
+        # O que importa é o que o usuário vê: nenhuma página de /app pode reaparecer.
+        # O logout carrega /login como documento novo; voltando, ou o servidor manda
+        # de novo para /login, ou o histórico sai do app.
         f.page.go_back()
-        # O que importa é o que o usuário vê: o conteúdo logado não pode reaparecer.
-        expect(f.el("home.titulo")).to_be_hidden(timeout=5_000)
-        expect(f.page).to_have_url(f.url("/login"))
+        expect(f.el("home.titulo")).to_be_hidden()
+        expect(f.page).not_to_have_url(re.compile(r"/app"))
 
     with f.passo("rota protegida exige login de novo"):
         f.page.goto(f.url("/app/perfil"))

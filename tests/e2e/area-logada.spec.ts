@@ -56,18 +56,16 @@ test.describe('Módulos bloqueados por feature flag', () => {
   }
 
   test('atalho da home não abre módulo bloqueado', async ({ page, home }) => {
-    test
-      .info()
-      .annotations.push(
-        DEFEITO('F15', 'o gate de flags do layout não roda em navegação client-side'),
-      );
-    test.fail();
+    // Regressão do A1: o gate do layout raiz não roda em navegação client-side;
+    // o layout da própria seção (requireUnlockedSection) é quem barra aqui.
     await page.goto('/app');
     await aguardarHidratacao(home.abrirMissoes());
     await home.abrirMissoes().click();
     // Dá tempo à navegação client-side (lenta com vários workers) antes de checar o destino.
     await page.waitForURL(/\/app\/missoes/, { timeout: 15_000 }).catch(() => undefined);
     await expect(page).toHaveURL(/\/app$/);
+    await expect(home.titulo()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Missões', level: 1 })).toBeHidden();
   });
 });
 
