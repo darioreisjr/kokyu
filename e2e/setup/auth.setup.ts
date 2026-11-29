@@ -1,5 +1,5 @@
 import { expect, test as setup } from '@playwright/test';
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 import {
   AUTH_STATE_PATH,
@@ -14,6 +14,21 @@ const SUPABASE_SERVICE_ROLE_KEY = process.env.E2E_SUPABASE_SERVICE_ROLE_KEY;
 const API_URL = process.env.E2E_API_URL ?? 'http://localhost:3000/api/v1';
 
 /**
+ * listUsers() returns one page (50 by default): with more users in the local
+ * database (other suites create their own), a page-one-only lookup missed
+ * the user and createUser failed with "already been registered".
+ */
+async function userExists(admin: SupabaseClient, email: string): Promise<boolean> {
+  const perPage = 1000;
+  for (let page = 1; ; page++) {
+    const { data, error } = await admin.auth.admin.listUsers({ page, perPage });
+    if (error) throw error;
+    if (data.users.some((candidate) => candidate.email === email)) return true;
+    if (data.users.length < perPage) return false;
+  }
+}
+
+/**
  * Makes sure the e2e users exist, confirmed and with a complete profile.
  * Only runs with a service-role key (CI and a local stack from
  * `supabase start` provide one); otherwise the users are assumed to exist.
@@ -25,8 +40,7 @@ async function ensureUser(
 ): Promise<void> {
   if (!SUPABASE_SERVICE_ROLE_KEY || !SUPABASE_ANON_KEY) return;
   const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-  const { data: existing } = await admin.auth.admin.listUsers();
-  if (!existing.users.some((candidate) => candidate.email === user.email)) {
+  if (!(await userExists(admin, user.email))) {
     const { error } = await admin.auth.admin.createUser({
       email: user.email,
       password: user.password,

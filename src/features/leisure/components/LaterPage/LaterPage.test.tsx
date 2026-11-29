@@ -103,7 +103,10 @@ describe('LaterPage', () => {
     const dialog = await screen.findByRole('dialog', { name: 'Planejar atividade' });
     fireEvent.change(within(dialog).getByLabelText('Início'), { target: { value: '20:00' } });
     fireEvent.change(within(dialog).getByLabelText('Fim'), { target: { value: '21:00' } });
-    await user.type(within(dialog).getByLabelText('Duração em minutos'), '60');
+    // Duration follows from Início/Fim on its own.
+    await waitFor(() =>
+      expect(within(dialog).getByLabelText('Duração em minutos')).toHaveValue(60),
+    );
     await waitFor(() =>
       expect(within(dialog).getByRole('button', { name: 'Salvar' })).toBeEnabled(),
     );

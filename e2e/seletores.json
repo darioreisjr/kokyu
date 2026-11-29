@@ -58,7 +58,7 @@
     },
     "cadastro.dia": {
       "role": "spinbutton",
-      "name": "Day"
+      "name": "Dia"
     },
     "cadastro.senha": {
       "role": "textbox",
@@ -195,7 +195,7 @@
     },
     "onb.dia": {
       "role": "spinbutton",
-      "name": "Day"
+      "name": "Dia"
     },
     "onb.continuar": {
       "role": "button",
@@ -305,7 +305,7 @@
     },
     "perfil.ano": {
       "role": "spinbutton",
-      "name": "Year"
+      "name": "Ano"
     },
     "perfil.salvar": {
       "role": "button",
@@ -460,7 +460,7 @@
     },
     "notas.conteudo": {
       "role": "textbox",
-      "name": "Conteúdo"
+      "name": "Conteúdo (opcional)"
     },
     "notas.salvar": {
       "role": "button",

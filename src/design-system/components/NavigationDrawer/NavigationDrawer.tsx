@@ -55,6 +55,9 @@ export function NavigationDrawer({
       onClose={onClose}
       slotProps={{
         paper: {
+          // The temporary Drawer's paper is the role="dialog" element: without a
+          // name, screen readers announce just "dialog".
+          'aria-label': 'Menu',
           sx: {
             width: 280,
             maxWidth: '85vw',

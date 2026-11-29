@@ -41,11 +41,14 @@ describe('HobbiesPage', () => {
     // A future date so the "not in the past" rule can't make startTime/
     // endTime flaky depending on what time of day this test happens to run.
     const dayGroup = within(dialog).getByRole('group', { name: 'Dia' });
-    await user.click(dayGroup.querySelector('[aria-label="Day"]') as HTMLElement);
+    await user.click(dayGroup.querySelector('[aria-label="Dia"]') as HTMLElement);
     await user.paste('01/01/2030');
     fireEvent.change(within(dialog).getByLabelText('Início'), { target: { value: '19:00' } });
     fireEvent.change(within(dialog).getByLabelText('Fim'), { target: { value: '20:00' } });
-    await user.type(within(dialog).getByLabelText('Duração em minutos'), '60');
+    // Duration follows from Início/Fim on its own.
+    await waitFor(() =>
+      expect(within(dialog).getByLabelText('Duração em minutos')).toHaveValue(60),
+    );
     await waitFor(() =>
       expect(within(dialog).getByRole('button', { name: 'Salvar' })).toBeEnabled(),
     );
@@ -92,11 +95,14 @@ describe('HobbiesPage', () => {
     await user.click(buttons[0]!);
     const dialog = await screen.findByRole('dialog', { name: 'Planejar atividade' });
     const dayGroup = within(dialog).getByRole('group', { name: 'Dia' });
-    await user.click(dayGroup.querySelector('[aria-label="Day"]') as HTMLElement);
+    await user.click(dayGroup.querySelector('[aria-label="Dia"]') as HTMLElement);
     await user.paste('01/01/2030');
     fireEvent.change(within(dialog).getByLabelText('Início'), { target: { value: '19:00' } });
     fireEvent.change(within(dialog).getByLabelText('Fim'), { target: { value: '20:00' } });
-    await user.type(within(dialog).getByLabelText('Duração em minutos'), '60');
+    // Duration follows from Início/Fim on its own.
+    await waitFor(() =>
+      expect(within(dialog).getByLabelText('Duração em minutos')).toHaveValue(60),
+    );
     await waitFor(() =>
       expect(within(dialog).getByRole('button', { name: 'Salvar' })).toBeEnabled(),
     );

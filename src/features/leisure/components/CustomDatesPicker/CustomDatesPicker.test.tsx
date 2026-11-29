@@ -31,7 +31,8 @@ describe('CustomDatesPicker', () => {
 
   it('renders no chips when nothing is selected', () => {
     render(<CustomDatesPicker value={[]} onChange={vi.fn()} />);
-    expect(screen.queryByRole('button', { name: /de/ })).not.toBeInTheDocument();
+    // Chips read like "20 de jun"; the calendar's own buttons are also in Portuguese now.
+    expect(screen.queryByRole('button', { name: /^\d{1,2} de \p{L}+$/u })).not.toBeInTheDocument();
   });
 
   it('renders a removable chip per selected date', () => {

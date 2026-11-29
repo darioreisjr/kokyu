@@ -25,6 +25,7 @@ import {
 import { leisurePlanService } from '../../services/leisurePlanService';
 import type { LeisurePlanEntry } from '../../types/leisurePlan.types';
 import { fromDateKey, toDateKey, todayOrLaterKey } from '../../utils/dateHelpers';
+import { minutesBetween } from '../../utils/minutesBetween';
 import { CustomDatesPicker } from '../CustomDatesPicker/CustomDatesPicker';
 
 const recurrenceOptions = [
@@ -97,6 +98,9 @@ export function PlanEntryFormPage({ mode, initialEntry, defaultDate }: PlanEntry
     control,
     register,
     handleSubmit,
+    getValues,
+    getFieldState,
+    setValue,
     formState: { errors, isValid, isDirty },
   } = useForm<PlanEntryFormValues>({
     resolver: zodResolver(buildPlanEntrySchema(pastReference)),
@@ -124,6 +128,14 @@ export function PlanEntryFormPage({ mode, initialEntry, defaultDate }: PlanEntry
   // any future day accepts any time.
   const selectedDate = useWatch({ control, name: 'date' });
   const minTime = selectedDate === toDateKey(new Date()) ? format(new Date(), 'HH:mm') : undefined;
+
+  // Duration is required, but it follows from Início/Fim: fill it in from
+  // them until the user types a duration of their own (then it's theirs).
+  function fillDurationFromTimes() {
+    if (getFieldState('duration').isDirty) return;
+    const minutes = minutesBetween(getValues('startTime'), getValues('endTime'));
+    if (minutes !== null) setValue('duration', minutes, { shouldValidate: true });
+  }
 
   const recurrence = useWatch({ control, name: 'recurrence' });
   const isCustomRecurrence = recurrence === 'custom';
@@ -254,7 +266,7 @@ export function PlanEntryFormPage({ mode, initialEntry, defaultDate }: PlanEntry
               sx={{ flex: 1 }}
               error={Boolean(errors.startTime)}
               helperText={errors.startTime?.message}
-              {...register('startTime')}
+              {...register('startTime', { onChange: fillDurationFromTimes })}
             />
             <KokyuTextField
               label="Fim"
@@ -263,7 +275,7 @@ export function PlanEntryFormPage({ mode, initialEntry, defaultDate }: PlanEntry
               sx={{ flex: 1 }}
               error={Boolean(errors.endTime)}
               helperText={errors.endTime?.message}
-              {...register('endTime')}
+              {...register('endTime', { onChange: fillDurationFromTimes })}
             />
           </Stack>
           <KokyuTextField

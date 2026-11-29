@@ -14,6 +14,7 @@ import { SnackbarProvider } from '@/design-system/providers/SnackbarProvider';
 import { ThemeRegistry } from '@/design-system/providers/ThemeRegistry';
 import { PreferencesProvider, usePreferences } from '@/features/settings';
 import { UnhandledApiErrorListener } from '@/lib/api/UnhandledApiErrorListener';
+import { PICKERS_LOCALE_TEXT } from '@/lib/dates/pickersLocaleText';
 
 /**
  * Single place to compose every app-wide provider. `PreferencesProvider`
@@ -40,7 +41,11 @@ function PreferenceAwareProviders({ children }: { children: ReactNode }) {
       themeMode={preferences.appearance.theme}
       themeModeReady={isHydrated}
     >
-      <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ptBR}>
+      <LocalizationProvider
+        dateAdapter={AdapterDateFns}
+        adapterLocale={ptBR}
+        localeText={PICKERS_LOCALE_TEXT}
+      >
         <MotionPreferenceProvider mode={preferences.accessibility.reducedMotion}>
           <SnackbarProvider>
             <UnhandledApiErrorListener />

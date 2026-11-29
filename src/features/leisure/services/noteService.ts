@@ -1,3 +1,4 @@
+import { isMissingRecordError } from './isMissingRecordError';
 import { leisureApiFetch } from './leisureCache';
 import { ApiError } from '@/lib/api/errors';
 
@@ -17,7 +18,7 @@ export const noteService = {
     try {
       return await leisureApiFetch<Note>(`/leisure/notes/${id}`);
     } catch (error) {
-      if (error instanceof ApiError && error.status === 404) return null;
+      if (isMissingRecordError(error)) return null;
       throw error;
     }
   },

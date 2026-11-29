@@ -97,12 +97,9 @@ const freshCurrentUser: CurrentUser = {
 
 async function fillBirthDate(user: ReturnType<typeof userEvent.setup>, value: string) {
   const group = screen.getByRole('group', { name: 'Data de nascimento' });
-  await user.click(group.querySelector('[aria-label="Day"]') as HTMLElement);
+  await user.click(group.querySelector('[aria-label="Dia"]') as HTMLElement);
   await user.paste(value);
-  // `mode: 'onBlur'` — RHF only (re)validates, and so only updates
-  // `formState.isValid`, once this field actually blurs. A `tab()`
-  // (rather than clicking some other element) mirrors how a real user
-  // moves on from the date picker next.
+  // Moving on with Tab, like a real user does after the date picker.
   await user.tab();
 }
 
@@ -147,6 +144,22 @@ describe('OnboardingForm', () => {
     });
     // Bio/país/estado/cidade were never touched — still fine.
     expect(screen.getByLabelText('Sobre você')).toHaveValue('');
+  });
+
+  it('enables "Continuar" as soon as the last required field is typed, without leaving it', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<OnboardingForm currentUser={freshCurrentUser} />);
+
+    await user.type(screen.getByLabelText('Sobrenome'), 'Reis');
+    await user.type(screen.getByLabelText('Username'), 'darioreis');
+    const group = screen.getByRole('group', { name: 'Data de nascimento' });
+    await user.click(group.querySelector('[aria-label="Dia"]') as HTMLElement);
+    await user.paste(adultBirthDate());
+
+    // Regression: with mode 'onBlur' it stayed disabled until focus left the date field.
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Continuar' })).toBeEnabled();
+    });
   });
 
   it('rejects an invalid username format', async () => {

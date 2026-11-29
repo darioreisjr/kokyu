@@ -13,10 +13,15 @@ import Stack from '@mui/material/Stack';
 import { KokyuLink } from '@/design-system/components';
 
 import { authText } from '../../constants/authText';
+import { useForgotPasswordProgress } from '../ForgotPasswordProgress/ForgotPasswordProgress';
 
 const text = authText.forgotPassword;
 
 export function ForgotPasswordFooter() {
+  const { sent } = useForgotPasswordProgress();
+  // The success state shows its own "Voltar para entrar" button.
+  if (sent) return null;
+
   return (
     <Stack direction="row" sx={{ justifyContent: 'center' }}>
       <KokyuLink href="/login" variant="body2">

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import { DEFEITO, DESLOGADO, expect, test } from './fixtures';
+import { DESLOGADO, expect, test } from './fixtures';
 import { aguardarHidratacao } from './pages/app';
 import { unico } from './pages/auth';
 import { COMPLETO_USERNAME, sufixo } from './support/contas';
@@ -230,23 +230,15 @@ test.describe('Notas', () => {
     await expect(notas.nota(titulo)).toBeVisible();
   });
 
-  test('nota sem conteúdo não é salva', async ({ page, notas }) => {
-    test
-      .info()
-      .annotations.push(
-        DEFEITO('F10', '"Conteúdo" não é marcado como opcional, mas o schema aceita vazio'),
-      );
-    test.fail();
+  test('nota só com título é salva (o conteúdo é opcional)', async ({ page, notas }) => {
+    // A7: o rótulo agora diz "(opcional)", condizente com o que o form aceita.
+    const titulo = `Só título ${sufixo()}`;
     await page.goto('/app/tempo-livre/notas/nova');
-    await notas.tituloInput().fill(`Só título ${sufixo()}`);
-    const envio = page
-      .waitForResponse(
-        (r) => r.url().includes('/leisure/notes') && r.request().method() === 'POST',
-        { timeout: 3_000 },
-      )
-      .catch(() => null);
+    await expect(notas.conteudo()).toBeVisible();
+    await notas.tituloInput().fill(titulo);
     await notas.salvar().click();
-    expect(await envio, 'a nota sem conteúdo não deveria ser enviada').toBeNull();
+    await expect(notas.toast()).toBeVisible();
+    await expect(notas.nota(titulo)).toBeVisible();
   });
 });
 
