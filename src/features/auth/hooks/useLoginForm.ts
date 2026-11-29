@@ -63,7 +63,9 @@ export function useLoginForm(): UseLoginFormResult {
         // regardless of `destination` — see `resolvePostAuthDestination`'s
         // own doc comment for why this is the single place that decides.
         const target = await resolvePostAuthDestinationClient(destination);
-        router.push(target);
+        // replace, not push: /login must not stay in the history behind the
+        // app, or Back shows the sign-in form to a signed-in visitor.
+        router.replace(target);
       } else {
         setSubmitError(result.error || authText.login.genericError);
       }
@@ -80,7 +82,7 @@ export function useLoginForm(): UseLoginFormResult {
       .then(async (result) => {
         if (result.success) {
           const target = await resolvePostAuthDestinationClient(destination);
-          router.push(target);
+          router.replace(target);
         } else {
           setSubmitError(result.error || authText.login.genericError);
         }

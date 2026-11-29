@@ -1,3 +1,5 @@
+import { cache } from 'react';
+
 import { createClient } from '@/lib/supabase/server';
 
 import { ApiError } from './errors';
@@ -62,8 +64,12 @@ const FALLBACK_NAVIGATION_FLAGS: Record<string, boolean> = {
  * back to `FALLBACK_NAVIGATION_FLAGS` on any error so a flaky backend
  * degrades to "nothing new unlocks" instead of breaking navigation
  * entirely.
+ *
+ * Wrapped in React's `cache()`: on a full load both `app/app/layout.tsx` and
+ * the section's own layout (`requireUnlockedSection`) ask for the flags, and
+ * they share one backend call per request.
  */
-export async function getNavigationFlagsServer(): Promise<Record<string, boolean>> {
+export const getNavigationFlagsServer = cache(async (): Promise<Record<string, boolean>> => {
   try {
     const { flags } = await apiRequest<{ flags: Record<string, boolean> }>(
       '/feature-flags/navigation',
@@ -72,7 +78,7 @@ export async function getNavigationFlagsServer(): Promise<Record<string, boolean
   } catch {
     return FALLBACK_NAVIGATION_FLAGS;
   }
-}
+});
 
 /**
  * Generic authenticated backend call from a Server Component/Route

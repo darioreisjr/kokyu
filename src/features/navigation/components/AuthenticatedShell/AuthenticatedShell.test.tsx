@@ -11,12 +11,17 @@ const allUnlockedFlags = Object.fromEntries(
   [...navigationItems, ...bottomNavigationItems].map((item) => [item.id, true]),
 );
 
-const { mockPush } = vi.hoisted(() => ({ mockPush: vi.fn() }));
+const { mockPush, mockReplaceLocation } = vi.hoisted(() => ({
+  mockPush: vi.fn(),
+  mockReplaceLocation: vi.fn(),
+}));
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/app',
   useRouter: () => ({ push: mockPush }),
 }));
+
+vi.mock('../../utils/replaceLocation', () => ({ replaceLocation: mockReplaceLocation }));
 
 vi.mock('../../../auth', () => ({
   authService: {
@@ -29,6 +34,7 @@ const mockedSignOut = vi.mocked(authService.signOut);
 describe('AuthenticatedShell', () => {
   beforeEach(() => {
     mockPush.mockClear();
+    mockReplaceLocation.mockClear();
     mockedSignOut.mockClear();
   });
 
@@ -43,7 +49,7 @@ describe('AuthenticatedShell', () => {
     expect(screen.getByText('Conteúdo da página')).toBeInTheDocument();
   });
 
-  it('signs out through authService and navigates to /login when "Sair" is used', async () => {
+  it('signs out through authService and loads /login as a new document when "Sair" is used', async () => {
     const user = userEvent.setup();
     render(
       <AuthenticatedShell navigationFlags={allUnlockedFlags}>
@@ -54,6 +60,8 @@ describe('AuthenticatedShell', () => {
     await user.click(screen.getByRole('button', { name: 'Sair' }));
 
     await waitFor(() => expect(mockedSignOut).toHaveBeenCalledTimes(1));
-    await waitFor(() => expect(mockPush).toHaveBeenCalledWith('/login'));
+    // A full navigation, not router.push: Back must not reopen cached /app pages.
+    await waitFor(() => expect(mockReplaceLocation).toHaveBeenCalledWith('/login'));
+    expect(mockPush).not.toHaveBeenCalled();
   });
 });
