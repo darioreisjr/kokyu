@@ -217,3 +217,71 @@ ganho desta rodada nas rotas públicas é o CLS.
 3. **Streaming do shell de `/app`** (A6): exige redesenhar o gate de `/me` para decidir o redirect sem bloquear a UI.
 4. **Accent e contraste antes do primeiro paint** (resto do RD1): gerar o tema MUI como CSS vars por atributo
    (`data-kokyu-accent`/`-contrast`) para o script de boot poder aplicá-los.
+
+## 7. Produção
+
+Release `54d4c11` (PR #21), servido em produção por **https://kokyu.darioreis.dev** desde 2026-11-28. Smoke no deploy do release: rotas públicas sem erros novos
+de console ou de página, container do Turnstile com 72,59 px e preferências salvas aplicadas antes do primeiro paint.
+
+### Lighthouse: deploy anterior × deploy do release (rotas públicas, mobile, mediana de 3 execuções)
+
+Comparação feita nas URLs de deploy da Vercel, não no domínio de produção: "antes" é o deploy que estava em produção
+antes do release (`kokyu-m08qx85bc.vercel.app`, imutável), "depois" é o deploy do release (`kokyu-9s2s2nizh.vercel.app`).
+Mesmo código e infraestrutura que o domínio real, mas outro hostname: é a única forma de medir o "antes" depois que o
+domínio passou a apontar para o release. As duas medições foram feitas na mesma sessão, da mesma máquina, pela internet.
+
+| Rota               | Nota    | LCP               | TBT            | CLS               | TTI               |
+| ------------------ | ------- | ----------------- | -------------- | ----------------- | ----------------- |
+| `/login`           | 69 → 67 | 5,26 → **4,66 s** | 392 → 552 ms ¹ | 0,000 → 0,000     | 6,03 → **4,66 s** |
+| `/create-account`  | 62 → 64 | 5,34 → **4,96 s** | 628 → 631 ms   | **0,037 → 0,000** | 6,03 → **4,96 s** |
+| `/forgot-password` | 67 → 69 | 4,96 → **4,51 s** | 530 → 539 ms   | 0,000 → 0,000     | 5,97 → **4,51 s** |
+
+¹ O TBT do `/login` sobe por causa do script do Turnstile (Cloudflare), que passa a executar dentro da janela medida
+porque a página hidrata antes. Com o domínio da Cloudflare bloqueado, 5 execuções de cada lado: TBT mediano
+**613 → 561 ms** e LCP **5,11 → 4,51 s**. O trabalho do próprio app diminuiu; o tempo até a página ficar
+interativa (TTI) caiu em todas as rotas. O TBT varia bastante entre execuções (faixas de 361–663 ms antes e
+483–642 ms depois), então diferenças pequenas não são conclusivas. Dados em `lighthouse-prod-before.json` e
+`lighthouse-prod-after.json`.
+
+### Lighthouse no domínio de produção (`kokyu.darioreis.dev`, depois do release)
+
+| Rota               | Nota | LCP    | TBT    | CLS   | TTI    |
+| ------------------ | ---- | ------ | ------ | ----- | ------ |
+| `/login`           | 71   | 4,66 s | 420 ms | 0,005 | 4,66 s |
+| `/create-account`  | 71   | 4,89 s | 407 ms | 0,000 | 4,90 s |
+| `/forgot-password` | 75   | 4,51 s | 334 ms | 0,000 | 4,51 s |
+
+Mediana de 3 execuções; dados em `lighthouse-prod-domain.json`. Os valores batem com os do deploy do release na tabela
+anterior (LCP e CLS iguais; TBT dentro da variação entre execuções).
+
+### Rotas `/app` em produção (`kokyu.darioreis.dev`, depois do release)
+
+Medido com uma sessão real: o login foi feito à mão num Chrome comum (o Turnstile de produção mostra o desafio
+interativo para navegador automatizado), e o Lighthouse se conectou a esse Chrome pela porta de depuração
+(`LH_PORT` em `run-lighthouse.mjs`). O reset de storage do Lighthouse preserva os cookies da sessão, então cada
+execução é a frio, mas autenticada; o script aborta se a rota terminar redirecionada.
+
+| Rota                | Nota | LCP    | TBT    | CLS   | TTI    |
+| ------------------- | ---- | ------ | ------ | ----- | ------ |
+| `/app` (Respiração) | 68   | 5,26 s | 475 ms | 0,023 | 5,26 s |
+| `/app/tempo-livre`  | 89   | 2,86 s | 263 ms | 0,000 | 4,65 s |
+| `/app/perfil`       | 82   | 3,46 s | 304 ms | 0,000 | 5,27 s |
+
+Mediana de 3 execuções; dados em `lighthouse-prod-app.json`. Foram medidas as seções liberadas em produção:
+`/app/habitos` e `/app/treinamento` estão bloqueadas pelas feature flags e redirecionam para `/app`.
+
+Não há "antes" para essas rotas no domínio real (ele já aponta para o release, e os deploys `*.vercel.app` não
+servem para `/app`: o login e o backend só funcionam em `kokyu.darioreis.dev`). A comparação delas é a do bundle:
+First Load JS de `/app` 624,6 → 431,7 KB gzip (−31 %).
+
+**Achado novo:** `/app` tem um layout shift estável de 0,023 num bloco do conteúdo da Respiração
+(`main > div > div.MuiStack-root > div.MuiBox-root`), provavelmente o conteúdo entrando no lugar do estado de
+carregamento com outra altura. Não corrigido nesta rodada; entra no roadmap abaixo.
+
+### Roadmap atualizado
+
+1. **CLS da Respiração (`/app`):** reservar a altura do bloco que entra depois do carregamento (mesmo padrão do Turnstile).
+2. **`zod` → `zod/mini`** (B6).
+3. **SWR ou React Query** (C4), quando os mocks virarem API real.
+4. **Streaming do shell de `/app`** (A6).
+5. **Accent e contraste antes do primeiro paint** (resto do RD1).
