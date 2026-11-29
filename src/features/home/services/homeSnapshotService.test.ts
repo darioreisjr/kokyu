@@ -23,6 +23,33 @@ describe('homeSnapshotService', () => {
     vi.restoreAllMocks();
   });
 
+  it('skips the providers of locked sources, leaving their data empty', async () => {
+    const lockedProvider = vi.spyOn(nutritionHomeProvider, 'getHomeProjection');
+    const snapshot = await homeSnapshotService.getHomeSnapshot({
+      date: toDateKey(new Date()),
+      now: new Date(),
+      ...DAY_OPTIONS,
+      lockedSources: ['mission', 'habit', 'training', 'nutrition', 'goal', 'dailyRhythm'],
+    });
+
+    expect(lockedProvider).not.toHaveBeenCalled();
+    for (const result of [
+      snapshot.missions,
+      snapshot.habits,
+      snapshot.training,
+      snapshot.nutrition,
+      snapshot.goals,
+      snapshot.schedule,
+    ]) {
+      expect(result).toMatchObject({ status: 'success', data: null });
+    }
+    // Nothing from the locked modules' demo data reaches the home.
+    expect(snapshot.nextEntries).toEqual([]);
+    expect(snapshot.dailyPriorities).toEqual([]);
+    expect(snapshot.alerts).toEqual([]);
+    expect(snapshot.leisure.data).not.toBeNull();
+  });
+
   it('combines every provider into one snapshot', async () => {
     const today = toDateKey(new Date());
     const snapshot = await homeSnapshotService.getHomeSnapshot({

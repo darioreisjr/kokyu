@@ -1,8 +1,10 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { useIsPathUnlocked } from '@/features/navigation';
 import { usePreferences } from '@/features/settings/providers/PreferencesProvider';
-import type { HomeSnapshot } from '@/shared/home/types';
+import type { HomeSnapshot, HomeSourceType } from '@/shared/home/types';
+import { HOME_SOURCE_SECTIONS, HOME_SOURCE_TYPES } from '../constants/homeSourceSections';
 import { getLogicalToday } from '../services/homeDayService';
 import { homeSnapshotService } from '../services/homeSnapshotService';
 
@@ -22,6 +24,12 @@ export interface UseHomeSnapshotResult {
  */
 export function useHomeSnapshot(): UseHomeSnapshotResult {
   const { preferences } = usePreferences();
+  const isPathUnlocked = useIsPathUnlocked();
+  // A string, not the array: it's a dependency of the loader below, and a
+  // new array every render would reload the snapshot in a loop.
+  const lockedKey = HOME_SOURCE_TYPES.filter(
+    (source) => !isPathUnlocked(HOME_SOURCE_SECTIONS[source]),
+  ).join(',');
   const [snapshot, setSnapshot] = useState<HomeSnapshot | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -34,6 +42,7 @@ export function useHomeSnapshot(): UseHomeSnapshotResult {
         dayStartsAt: preferences.routine.dayStartsAt,
         dayEndsAt: preferences.routine.dayEndsAt,
         weekStartsOn: preferences.locale.weekStartsOn,
+        lockedSources: lockedKey ? (lockedKey.split(',') as HomeSourceType[]) : [],
       });
       setSnapshot(data);
     } finally {
@@ -43,6 +52,7 @@ export function useHomeSnapshot(): UseHomeSnapshotResult {
     preferences.routine.dayStartsAt,
     preferences.routine.dayEndsAt,
     preferences.locale.weekStartsOn,
+    lockedKey,
   ]);
 
   useEffect(() => {
