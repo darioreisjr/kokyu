@@ -132,6 +132,25 @@ describe('createAccountService (Supabase provider)', () => {
     });
   });
 
+  it('resolves with success when Supabase returns an empty identities list for an existing email (anti-enumeration)', async () => {
+    signUp.mockResolvedValueOnce({
+      data: { user: { id: 'existing-user-id', identities: [] } },
+      error: null,
+    });
+
+    const result = await createAccountService.createAccount(VALID_PAYLOAD);
+
+    expect(result).toEqual({
+      success: true,
+      user: {
+        id: 'existing-user-id',
+        firstName: 'Dario',
+        lastName: 'Reis',
+        username: 'dario_reis',
+      },
+    });
+  });
+
   it('resolves with an email_already_exists error when Supabase reports duplicate user', async () => {
     signUp.mockResolvedValueOnce({
       data: { user: null },
