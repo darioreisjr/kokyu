@@ -4,7 +4,7 @@ import CloseOutlinedIcon from '@mui/icons-material/CloseOutlined';
 import Box from '@mui/material/Box';
 import Drawer from '@mui/material/Drawer';
 import FormControl from '@mui/material/FormControl';
-import FormControlLabel from '@mui/material/FormControlLabel';
+import FormHelperText from '@mui/material/FormHelperText';
 import IconButton from '@mui/material/IconButton';
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
@@ -39,7 +39,7 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
       slotProps={{
         paper: {
           sx: {
-            width: { xs: '100%', sm: 420 },
+            width: { xs: '100%', sm: 460 },
             maxWidth: '100vw',
             boxSizing: 'border-box',
             display: 'flex',
@@ -79,16 +79,17 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
       </Stack>
 
       {/* Conteúdo rolável */}
-      <Box sx={{ flex: 1, overflowY: 'auto', p: 3 }}>
+      <Box sx={{ flex: 1, overflowY: 'auto', p: { xs: 2.5, sm: 3 } }}>
         {!preferences ? (
           <Skeleton variant="rounded" height={360} />
         ) : (
-          <Stack spacing={3}>
+          <Stack spacing={4}>
             {/* Seção Perfil */}
-            <Stack spacing={2}>
+            <Stack spacing={2.5}>
               <Typography variant="labelLarge" color="text.primary">
                 Perfil
               </Typography>
+
               <FormControl size="small" fullWidth>
                 <InputLabel id="pref-level-label">Nível</InputLabel>
                 <Select
@@ -103,7 +104,11 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                   <MenuItem value="intermediate">Intermediário</MenuItem>
                   <MenuItem value="advanced">Avançado</MenuItem>
                 </Select>
+                <FormHelperText>
+                  Define o modelo inicial de prescrição e ritmo das rotinas.
+                </FormHelperText>
               </FormControl>
+
               <FormControl size="small" fullWidth>
                 <InputLabel id="pref-objective-label">Objetivo principal</InputLabel>
                 <Select
@@ -121,12 +126,17 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                   <MenuItem value="general">Geral</MenuItem>
                   <MenuItem value="custom">Personalizado</MenuItem>
                 </Select>
+                <FormHelperText>
+                  Direciona faixas sugeridas de repetições e intensidade de carga.
+                </FormHelperText>
               </FormControl>
+
               <KokyuTextField
                 label="Treinos por semana"
                 type="number"
                 size="small"
                 value={preferences.sessionsPerWeek ?? ''}
+                helperText="Sua meta semanal usada no painel de consistência e frequência."
                 onChange={(event) =>
                   updatePreferences({ sessionsPerWeek: Number(event.target.value) })
                 }
@@ -136,10 +146,11 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
             <KokyuDivider />
 
             {/* Seção Execução */}
-            <Stack spacing={2}>
+            <Stack spacing={3}>
               <Typography variant="labelLarge" color="text.primary">
                 Execução
               </Typography>
+
               <FormControl size="small" fullWidth>
                 <InputLabel id="pref-unit-label">Unidade de peso</InputLabel>
                 <Select
@@ -153,69 +164,141 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                   <MenuItem value="kg">kg</MenuItem>
                   <MenuItem value="lb">lb</MenuItem>
                 </Select>
+                <FormHelperText>
+                  Unidade padrão para registrar cargas e calcular progressão.
+                </FormHelperText>
               </FormControl>
+
               <KokyuTextField
                 label="Descanso padrão (s)"
                 type="number"
                 size="small"
                 value={preferences.defaultRestSeconds}
+                helperText="Duração sugerida do cronômetro após marcar uma série concluída."
                 onChange={(event) =>
                   updatePreferences({ defaultRestSeconds: Number(event.target.value) })
                 }
               />
-              <FormControlLabel
-                control={
+
+              {/* Toggles em formato de linha informativa */}
+              <Stack spacing={2.5}>
+                <Stack
+                  direction="row"
+                  sx={{
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 2,
+                  }}
+                >
+                  <Stack spacing={0.25} sx={{ flex: 1 }}>
+                    <Typography
+                      variant="body2"
+                      component="label"
+                      htmlFor="pref-toggle-rpe"
+                      sx={{ cursor: 'pointer', fontWeight: 600, color: 'text.primary' }}
+                    >
+                      Registrar esforço percebido (RPE / RIR)
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      Permite anotar a intensidade e quantas repetições sobraram antes da falha.
+                    </Typography>
+                  </Stack>
                   <Switch
+                    id="pref-toggle-rpe"
                     checked={preferences.showRpeRir}
                     onChange={(event) => updatePreferences({ showRpeRir: event.target.checked })}
+                    slotProps={{ input: { 'aria-label': 'Mostrar RPE/RIR' } }}
                   />
-                }
-                label="Mostrar RPE/RIR"
-              />
-              <FormControlLabel
-                control={
+                </Stack>
+
+                <Stack
+                  direction="row"
+                  sx={{
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 2,
+                  }}
+                >
+                  <Stack spacing={0.25} sx={{ flex: 1 }}>
+                    <Typography
+                      variant="body2"
+                      component="label"
+                      htmlFor="pref-toggle-prev"
+                      sx={{ cursor: 'pointer', fontWeight: 600, color: 'text.primary' }}
+                    >
+                      Histórico da última sessão
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      Exibe a carga e repetições anteriores ao preencher as séries de hoje.
+                    </Typography>
+                  </Stack>
                   <Switch
+                    id="pref-toggle-prev"
                     checked={preferences.showPreviousValues}
                     onChange={(event) =>
                       updatePreferences({ showPreviousValues: event.target.checked })
                     }
+                    slotProps={{ input: { 'aria-label': 'Mostrar valores anteriores' } }}
                   />
-                }
-                label="Mostrar valores anteriores"
-              />
-              <FormControlLabel
-                control={
+                </Stack>
+
+                <Stack
+                  direction="row"
+                  sx={{
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 2,
+                  }}
+                >
+                  <Stack spacing={0.25} sx={{ flex: 1 }}>
+                    <Typography
+                      variant="body2"
+                      component="label"
+                      htmlFor="pref-toggle-timer"
+                      sx={{ cursor: 'pointer', fontWeight: 600, color: 'text.primary' }}
+                    >
+                      Cronômetro automático
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      Dispara a contagem de descanso assim que você marca uma série como concluída.
+                    </Typography>
+                  </Stack>
                   <Switch
+                    id="pref-toggle-timer"
                     checked={preferences.autoStartRestTimer}
                     onChange={(event) =>
                       updatePreferences({ autoStartRestTimer: event.target.checked })
                     }
+                    slotProps={{ input: { 'aria-label': 'Iniciar descanso automaticamente' } }}
                   />
-                }
-                label="Iniciar descanso automaticamente"
-              />
+                </Stack>
+              </Stack>
             </Stack>
 
             <KokyuDivider />
 
             {/* Seção Equipamento */}
-            <Stack spacing={2}>
+            <Stack spacing={2.5}>
               <Typography variant="labelLarge" color="text.primary">
                 Equipamento
               </Typography>
+
               <KokyuTextField
                 label="Peso da barra (kg)"
                 type="number"
                 size="small"
                 value={preferences.defaultBarWeightKg}
+                helperText="Peso base descontado na calculadora de anilhas (barra olímpica padrão: 20 kg)."
                 onChange={(event) =>
                   updatePreferences({ defaultBarWeightKg: Number(event.target.value) })
                 }
               />
+
               <KokyuTextField
                 label="Anilhas disponíveis (kg, separadas por vírgula)"
                 size="small"
                 defaultValue={preferences.availablePlatesKg.join(', ')}
+                helperText="Pares de anilhas disponíveis na academia para cálculo exato por lado da barra."
                 onBlur={(event) =>
                   updatePreferences({
                     availablePlatesKg: event.target.value
@@ -225,6 +308,7 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                   })
                 }
               />
+
               <FormControl size="small" fullWidth>
                 <InputLabel id="pref-location-label">Local padrão</InputLabel>
                 <Select
@@ -242,16 +326,21 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                     </MenuItem>
                   ))}
                 </Select>
+                <FormHelperText>
+                  Filtra os exercícios disponíveis de acordo com os aparelhos do seu local
+                  frequente.
+                </FormHelperText>
               </FormControl>
             </Stack>
 
             <KokyuDivider />
 
             {/* Seção Cálculos */}
-            <Stack spacing={2}>
+            <Stack spacing={2.5}>
               <Typography variant="labelLarge" color="text.primary">
                 Cálculos
               </Typography>
+
               <FormControl size="small" fullWidth>
                 <InputLabel id="pref-e1rm-label">Fórmula de 1RM estimado</InputLabel>
                 <Select
@@ -265,6 +354,10 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                   <MenuItem value="epley">Epley</MenuItem>
                   <MenuItem value="brzycki">Brzycki</MenuItem>
                 </Select>
+                <FormHelperText>
+                  Epley é mais precisa para até 10 repetições; Brzycki é ideal para repetições
+                  baixas.
+                </FormHelperText>
               </FormControl>
             </Stack>
           </Stack>

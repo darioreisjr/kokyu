@@ -70,4 +70,44 @@ describe('TrainingPreferencesDrawer', () => {
       expect(trainingDb.preferences.showRpeRir).toBe(!initialValue);
     });
   });
+
+  it('renders descriptive helper texts for fields and toggles', async () => {
+    render(<TrainingPreferencesDrawer open onClose={() => {}} />);
+
+    await waitFor(() => {
+      expect(
+        screen.getByText('Define o modelo inicial de prescrição e ritmo das rotinas.'),
+      ).toBeInTheDocument();
+    });
+
+    expect(
+      screen.getByText('Sua meta semanal usada no painel de consistência e frequência.'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Unidade padrão para registrar cargas e calcular progressão.'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Permite anotar a intensidade e quantas repetições sobraram antes da falha.',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Exibe a carga e repetições anteriores ao preencher as séries de hoje.'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Dispara a contagem de descanso assim que você marca uma série como concluída.',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Peso base descontado na calculadora de anilhas (barra olímpica padrão: 20 kg).',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Epley é mais precisa para até 10 repetições; Brzycki é ideal para repetições baixas.',
+      ),
+    ).toBeInTheDocument();
+  });
 });
