@@ -56,6 +56,7 @@ export function TrainingTodayPage() {
     .filter((entry) => entry.date > todayKey && entry.status === 'planned')
     .sort((a, b) => a.date.localeCompare(b.date))[0];
   const todayRoutine = todayEntry?.routineId ? routineById.get(todayEntry.routineId) : undefined;
+  const hasRoutines = routines.length > 0;
 
   return (
     <Stack spacing={3}>
@@ -92,7 +93,24 @@ export function TrainingTodayPage() {
             padding: 3,
           })}
         >
-          <Typography variant="labelLarge">Hoje é dia de descanso.</Typography>
+          <Stack spacing={1.5}>
+            <Typography variant="labelLarge">Hoje é dia de descanso.</Typography>
+            <Typography
+              variant="body2"
+              sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })}
+            >
+              Aproveite para recuperar o corpo. Se quiser treinar mesmo assim, você pode iniciar um
+              treino avulso.
+            </Typography>
+            <KokyuButton
+              variant="outlined"
+              startIcon={<FitnessCenterOutlinedIcon />}
+              onClick={() => startWorkout.requestStartFree()}
+              sx={{ alignSelf: 'flex-start' }}
+            >
+              Iniciar treino livre
+            </KokyuButton>
+          </Stack>
         </Box>
       ) : todayEntry?.status === 'completed' ? (
         <Box
@@ -144,83 +162,107 @@ export function TrainingTodayPage() {
                 : ''}
               {todayEntry.time ? ` · ${todayEntry.time}` : ''}
             </Typography>
-            <KokyuButton
-              variant="contained"
-              startIcon={<PlayArrowOutlinedIcon />}
-              onClick={() => startWorkout.requestStartRoutine(todayRoutine, exercises)}
-              sx={{ alignSelf: 'flex-start' }}
-            >
-              Iniciar treino
-            </KokyuButton>
+            <Stack direction="row" spacing={1.5} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
+              <KokyuButton
+                variant="contained"
+                startIcon={<PlayArrowOutlinedIcon />}
+                onClick={() => startWorkout.requestStartRoutine(todayRoutine, exercises)}
+              >
+                Iniciar treino
+              </KokyuButton>
+              <KokyuButton
+                variant="outlined"
+                startIcon={<FitnessCenterOutlinedIcon />}
+                onClick={() => startWorkout.requestStartFree()}
+              >
+                Treino livre
+              </KokyuButton>
+            </Stack>
           </Stack>
         </Box>
       ) : (
         <EmptyState
-          title="Nenhum treino planejado para hoje."
+          icon={FitnessCenterOutlinedIcon}
+          title="Hoje está livre na sua agenda"
+          description={
+            hasRoutines
+              ? 'Aproveite para descansar e recuperar os músculos, ou escolha uma rotina se desejar treinar hoje.'
+              : 'Você ainda não possui rotinas cadastradas. Crie sua primeira rotina ou inicie um treino livre agora.'
+          }
           action={
-            <Stack direction="row" spacing={1.5} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
-              <KokyuButton variant="contained" component={NextLink} href={trainingRoutes.routines}>
-                Escolher treino
-              </KokyuButton>
-              <KokyuButton
-                variant="outlined"
-                startIcon={<AddRoundedIcon />}
-                component={NextLink}
-                href={trainingRoutes.newRoutine}
-              >
-                Criar treino
-              </KokyuButton>
-              <KokyuButton variant="text" component={NextLink} href={trainingRoutes.calendar}>
-                Planejar treino
-              </KokyuButton>
+            <Stack
+              direction="row"
+              spacing={1.5}
+              sx={{ flexWrap: 'wrap', rowGap: 1, justifyContent: 'center' }}
+            >
+              {hasRoutines ? (
+                <>
+                  <KokyuButton
+                    variant="contained"
+                    component={NextLink}
+                    href={trainingRoutes.routines}
+                  >
+                    Escolher treino
+                  </KokyuButton>
+                  <KokyuButton
+                    variant="outlined"
+                    startIcon={<FitnessCenterOutlinedIcon />}
+                    onClick={() => startWorkout.requestStartFree()}
+                  >
+                    Iniciar treino livre
+                  </KokyuButton>
+                </>
+              ) : (
+                <>
+                  <KokyuButton
+                    variant="contained"
+                    startIcon={<AddRoundedIcon />}
+                    component={NextLink}
+                    href={trainingRoutes.newRoutine}
+                  >
+                    Criar treino
+                  </KokyuButton>
+                  <KokyuButton
+                    variant="outlined"
+                    startIcon={<FitnessCenterOutlinedIcon />}
+                    onClick={() => startWorkout.requestStartFree()}
+                  >
+                    Iniciar treino livre
+                  </KokyuButton>
+                </>
+              )}
             </Stack>
           }
         />
       )}
 
       {nextEntry ? (
-        <Typography
-          variant="body2"
-          sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })}
-        >
-          Próximo treino: {nextEntry.label} em{' '}
-          {new Date(nextEntry.date).toLocaleDateString('pt-BR', {
-            weekday: 'long',
-            day: '2-digit',
-            month: '2-digit',
+        <Box
+          sx={(theme) => ({
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 1,
+            paddingY: 1,
+            paddingX: 1.5,
+            borderRadius: 1,
+            backgroundColor: themePalette(theme).kokyu.background.subtle,
+            border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
+            color: themePalette(theme).kokyu.text.secondary,
+            alignSelf: 'flex-start',
           })}
-          {nextEntry.time ? ` às ${nextEntry.time}` : ''}
-        </Typography>
+        >
+          <CalendarMonthOutlinedIcon sx={{ fontSize: 18 }} />
+          <Typography variant="body2">
+            Próximo treino: <strong>{nextEntry.label}</strong> em{' '}
+            {new Date(nextEntry.date).toLocaleDateString('pt-BR', {
+              weekday: 'long',
+              day: '2-digit',
+              month: '2-digit',
+            })}
+            {nextEntry.time ? ` às ${nextEntry.time}` : ''}
+          </Typography>
+        </Box>
       ) : null}
-
-      <Stack direction="row" spacing={1.5} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
-        <KokyuButton
-          variant="outlined"
-          startIcon={<FitnessCenterOutlinedIcon />}
-          onClick={() => startWorkout.requestStartFree()}
-        >
-          Iniciar treino livre
-        </KokyuButton>
-        <KokyuButton variant="outlined" component={NextLink} href={trainingRoutes.routines}>
-          Escolher rotina
-        </KokyuButton>
-        <KokyuButton
-          variant="outlined"
-          startIcon={<AddRoundedIcon />}
-          component={NextLink}
-          href={trainingRoutes.newRoutine}
-        >
-          Nova rotina
-        </KokyuButton>
-        <KokyuButton
-          variant="outlined"
-          startIcon={<CalendarMonthOutlinedIcon />}
-          component={NextLink}
-          href={trainingRoutes.calendar}
-        >
-          Abrir calendário
-        </KokyuButton>
-      </Stack>
 
       <ActiveSessionConflictDialog
         open={Boolean(startWorkout.pendingConflict)}
