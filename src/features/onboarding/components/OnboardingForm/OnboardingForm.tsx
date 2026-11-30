@@ -88,6 +88,12 @@ export function OnboardingForm({ currentUser, returnTo = null }: OnboardingFormP
 
   const hasMounted = useHasMounted();
 
+  const hasFirstName = Boolean(currentUser.profile.firstName);
+  const hasLastName = Boolean(currentUser.profile.lastName);
+  const hasUsername = Boolean(currentUser.profile.username);
+  const hasBirthDate = Boolean(currentUser.profile.birthDate);
+  const hasAllRequired = hasFirstName && hasLastName && hasUsername && hasBirthDate;
+
   const firstName = useWatch({ control, name: 'firstName' }) ?? '';
   const lastName = useWatch({ control, name: 'lastName' }) ?? '';
   const username = useWatch({ control, name: 'username' }) ?? '';
@@ -98,87 +104,132 @@ export function OnboardingForm({ currentUser, returnTo = null }: OnboardingFormP
   const age = birthDate ? calculateAge(birthDate) : null;
 
   const canSubmit =
-    isValid &&
+    (!hasAllRequired ? isValid : true) &&
     usernameAvailability !== 'unavailable' &&
     usernameAvailability !== 'checking' &&
     !isSubmitting;
 
   return (
     <Stack component="form" noValidate onSubmit={onSubmit} spacing={4}>
-      <Stack spacing={2.5}>
-        <Typography variant="h4" component="h2">
-          {text.requiredSectionTitle}
-        </Typography>
+      {hasAllRequired ? (
+        <>
+          <input type="hidden" {...register('firstName')} />
+          <input type="hidden" {...register('lastName')} />
+          <input type="hidden" {...register('username')} />
+          <Box
+            sx={(theme) => ({
+              p: 2,
+              borderRadius: 2,
+              backgroundColor: themePalette(theme).kokyu.background.subtle,
+              border: `1px solid ${themePalette(theme).kokyu.border.default}`,
+            })}
+          >
+            <Typography
+              variant="body2"
+              sx={(theme) => ({ color: themePalette(theme).kokyu.text.secondary })}
+            >
+              {text.alreadyCompletedIdentity}
+            </Typography>
+            <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+              {firstName} {lastName} (@{username})
+            </Typography>
+          </Box>
+        </>
+      ) : (
+        <>
+          <Stack spacing={2.5}>
+            <Typography variant="h4" component="h2">
+              {text.requiredSectionTitle}
+            </Typography>
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.5 }}>
-          <KokyuTextField
-            label={text.firstNameLabel}
-            autoComplete="given-name"
-            disabled={isSubmitting}
-            error={Boolean(errors.firstName)}
-            helperText={errors.firstName?.message}
-            // `register()` is ref-based and never contributes to the
-            // server-rendered HTML — SSR always ships an empty field,
-            // and the real (possibly bootstrap-prefilled) value only
-            // lands once hydration's ref callback fires a moment
-            // later. `defaultValue` renders it immediately instead;
-            // for an uncontrolled field React only applies it once, at
-            // mount, so it never fights `register()`'s own updates as
-            // the user types.
-            defaultValue={firstName}
-            {...register('firstName')}
-          />
-          <KokyuTextField
-            label={text.lastNameLabel}
-            autoComplete="family-name"
-            disabled={isSubmitting}
-            error={Boolean(errors.lastName)}
-            helperText={errors.lastName?.message}
-            defaultValue={lastName}
-            {...register('lastName')}
-          />
-        </Box>
-
-        <KokyuUsernameField
-          label={text.usernameLabel}
-          autoComplete="username"
-          status={USERNAME_STATUS_MAP[usernameAvailability]}
-          disabled={isSubmitting}
-          error={Boolean(errors.username) || usernameAvailability === 'unavailable'}
-          helperText={errors.username?.message ?? usernameHelperText(usernameAvailability)}
-          defaultValue={username}
-          {...register('username')}
-        />
-
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.5 }}>
-          <Controller
-            control={control}
-            name="birthDate"
-            render={({ field, fieldState }) => (
-              <KokyuDateField
-                label={text.birthDateLabel}
-                value={field.value ?? null}
-                onChange={field.onChange}
-                onBlur={field.onBlur}
-                name={field.name}
-                maxDate={new Date()}
-                error={Boolean(fieldState.error)}
-                helperText={fieldState.error?.message}
-                disabled={isSubmitting}
-              />
+            {!hasFirstName || !hasLastName ? (
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+                  gap: 2.5,
+                }}
+              >
+                <KokyuTextField
+                  label={text.firstNameLabel}
+                  autoComplete="given-name"
+                  disabled={isSubmitting}
+                  error={Boolean(errors.firstName)}
+                  helperText={errors.firstName?.message}
+                  defaultValue={firstName}
+                  {...register('firstName')}
+                />
+                <KokyuTextField
+                  label={text.lastNameLabel}
+                  autoComplete="family-name"
+                  disabled={isSubmitting}
+                  error={Boolean(errors.lastName)}
+                  helperText={errors.lastName?.message}
+                  defaultValue={lastName}
+                  {...register('lastName')}
+                />
+              </Box>
+            ) : (
+              <>
+                <input type="hidden" {...register('firstName')} />
+                <input type="hidden" {...register('lastName')} />
+              </>
             )}
-          />
-          <KokyuTextField
-            label="Idade"
-            value={age !== null ? `${age} anos` : ''}
-            disabled
-            helperText="Calculada a partir da data de nascimento"
-            slotProps={{ input: { readOnly: true } }}
-          />
-        </Box>
-      </Stack>
 
-      <Divider />
+            {!hasUsername ? (
+              <KokyuUsernameField
+                label={text.usernameLabel}
+                autoComplete="username"
+                status={USERNAME_STATUS_MAP[usernameAvailability]}
+                disabled={isSubmitting}
+                error={Boolean(errors.username) || usernameAvailability === 'unavailable'}
+                helperText={errors.username?.message ?? usernameHelperText(usernameAvailability)}
+                defaultValue={username}
+                {...register('username')}
+              />
+            ) : (
+              <input type="hidden" {...register('username')} />
+            )}
+
+            {!hasBirthDate ? (
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+                  gap: 2.5,
+                }}
+              >
+                <Controller
+                  control={control}
+                  name="birthDate"
+                  render={({ field, fieldState }) => (
+                    <KokyuDateField
+                      label={text.birthDateLabel}
+                      value={field.value ?? null}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      name={field.name}
+                      maxDate={new Date()}
+                      error={Boolean(fieldState.error)}
+                      helperText={fieldState.error?.message}
+                      disabled={isSubmitting}
+                    />
+                  )}
+                />
+                <KokyuTextField
+                  label="Idade"
+                  value={age !== null ? `${age} anos` : ''}
+                  disabled
+                  helperText="Calculada a partir da data de nascimento"
+                  slotProps={{ input: { readOnly: true } }}
+                />
+              </Box>
+            ) : null}
+          </Stack>
+
+          <Divider />
+        </>
+      )}
 
       <Stack spacing={2.5}>
         <Stack spacing={0.5}>
@@ -298,16 +349,31 @@ export function OnboardingForm({ currentUser, returnTo = null }: OnboardingFormP
 
       {submitError ? <Alert severity="error">{submitError}</Alert> : null}
 
-      <KokyuButton
-        type="submit"
-        size="large"
-        fullWidth
-        loading={isSubmitting}
-        loadingLabel={text.submitLoading}
-        disabled={!canSubmit}
-      >
-        {text.submit}
-      </KokyuButton>
+      <Stack spacing={1.5}>
+        <KokyuButton
+          type="submit"
+          size="large"
+          fullWidth
+          loading={isSubmitting}
+          loadingLabel={text.submitLoading}
+          disabled={!canSubmit}
+        >
+          {text.submit}
+        </KokyuButton>
+
+        {hasAllRequired ? (
+          <KokyuButton
+            type="button"
+            variant="text"
+            size="medium"
+            fullWidth
+            disabled={isSubmitting}
+            onClick={onSubmit}
+          >
+            {text.skipToApp}
+          </KokyuButton>
+        ) : null}
+      </Stack>
     </Stack>
   );
 }
