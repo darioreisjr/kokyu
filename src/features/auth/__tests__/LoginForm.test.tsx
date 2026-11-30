@@ -173,7 +173,6 @@ describe('LoginForm', () => {
         {
           email: 'user@example.com',
           password: 'super-secret',
-          rememberMe: false,
         },
         undefined,
       );

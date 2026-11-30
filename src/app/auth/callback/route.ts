@@ -3,6 +3,15 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { resolvePostAuthDestinationServer } from '@/features/auth/utils/resolvePostAuthDestination.server';
 import { createClient } from '@/lib/supabase/server';
 
+function sanitizeNextPath(value: string | null): string | null {
+  if (!value) return null;
+  // Rejects anything that isn't a single leading slash internal path (protocol-relative //, backslashes, etc.)
+  if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\')) {
+    return null;
+  }
+  return value;
+}
+
 /**
  * Shared PKCE landing target for every Supabase Auth flow that redirects
  * back into the app with a `code` to exchange for a session: Google
@@ -19,19 +28,19 @@ import { createClient } from '@/lib/supabase/server';
  * - Otherwise (OAuth sign-in, email confirmation, or no explicit `next`
  *   at all — "Google e email devem utilizar o mesmo fluxo"),
  *   `resolvePostAuthDestinationServer()` decides: `/perfil/completar`
- *   for an incomplete profile, `/app` otherwise. This is the one
- *   funnel point for every non-recovery entry into the app, so the
- *   onboarding gate can never be bypassed by a flow this route forgot
+ *   for an incomplete profile, `/app` (or sanitized `next`) otherwise.
+ *   This is the one funnel point for every non-recovery entry into the app,
+ *   so the onboarding gate can never be bypassed by a flow this route forgot
  *   to check.
  *
- * `next` is never trusted as an absolute/external URL - only a path
- * beginning with `/` is honored, so this can't become an open redirect.
+ * `next` is strictly validated to ensure only relative internal paths without
+ * protocol-relative slashes or backslashes are honored.
  */
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const code = searchParams.get('code');
   const rawNext = searchParams.get('next');
-  const explicitNext = rawNext && rawNext.startsWith('/') ? rawNext : null;
+  const sanitizedNext = sanitizeNextPath(rawNext);
 
   if (code) {
     const supabase = await createClient();
@@ -39,9 +48,9 @@ export async function GET(request: NextRequest) {
 
     if (!error) {
       const destination =
-        explicitNext === '/reset-password'
-          ? explicitNext
-          : (explicitNext ?? (await resolvePostAuthDestinationServer('/app')));
+        sanitizedNext === '/reset-password'
+          ? sanitizedNext
+          : await resolvePostAuthDestinationServer(sanitizedNext ?? '/app');
       return NextResponse.redirect(`${origin}${destination}`);
     }
   }

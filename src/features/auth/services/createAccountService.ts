@@ -83,14 +83,15 @@ const supabaseCreateAccountService: CreateAccountService = {
       },
     });
 
+    // When email confirmation is enabled, Supabase Auth returns a user with
+    // `identities: []` to prevent account enumeration. We preserve that protection
+    // by letting it proceed as success (showing "Verifique seu e-mail"), so the UI
+    // never reveals whether the address is already registered.
     const isEmailAlreadyExists =
       error?.code === 'user_already_exists' ||
       error?.status === 422 ||
       (typeof error?.message === 'string' &&
-        /already registered|already exists/i.test(error.message)) ||
-      (Boolean(data?.user) &&
-        Array.isArray(data.user?.identities) &&
-        data.user.identities.length === 0);
+        /already registered|already exists/i.test(error.message));
 
     if (isEmailAlreadyExists) {
       return {
