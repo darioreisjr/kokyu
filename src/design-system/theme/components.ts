@@ -186,6 +186,40 @@ export const kokyuComponents: Components<Theme> = {
       },
     },
   },
+  MuiPickersOutlinedInput: {
+    styleOverrides: {
+      root: ({ theme }: { theme: Theme }) => ({
+        minHeight: inputTokens.height,
+        height: inputTokens.height,
+        borderRadius: inputTokens.radius,
+        backgroundColor: themePalette(theme).kokyu.background.subtle,
+        transition: focusTransition,
+        '& .MuiPickersOutlinedInput-notchedOutline': {
+          borderColor: themePalette(theme).kokyu.border.default,
+          borderWidth: inputTokens.border,
+        },
+        '&:hover .MuiPickersOutlinedInput-notchedOutline': {
+          borderColor: themePalette(theme).kokyu.border.strong,
+        },
+        '&.Mui-focused': {
+          boxShadow: `0 0 0 ${inputTokens.focusRingWidth} color-mix(in srgb, ${themePalette(theme).kokyu.border.focus} 35%, transparent)`,
+        },
+        '&.Mui-focused .MuiPickersOutlinedInput-notchedOutline': {
+          borderColor: themePalette(theme).kokyu.border.focus,
+          borderWidth: inputTokens.border,
+        },
+        '&.Mui-error .MuiPickersOutlinedInput-notchedOutline': {
+          borderColor: themePalette(theme).kokyu.feedback.error,
+        },
+        '& .MuiIconButton-root': {
+          color: themePalette(theme).kokyu.text.secondary,
+        },
+      }),
+      sectionsContainer: {
+        paddingBlock: '12.5px',
+      },
+    },
+  },
   MuiInputLabel: {
     styleOverrides: {
       outlined: {

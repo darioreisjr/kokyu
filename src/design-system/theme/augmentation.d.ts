@@ -1,3 +1,4 @@
+import type { PickerComponents } from '@mui/x-date-pickers/themeAugmentation';
 import type * as React from 'react';
 
 import type { SemanticColorTokens } from '../tokens/semantic';
@@ -8,6 +9,9 @@ import type { SemanticColorTokens } from '../tokens/semantic';
  * don't have a direct equivalent in MUI's own palette vocabulary.
  */
 declare module '@mui/material/styles' {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+  interface Components<Theme = unknown> extends PickerComponents<Theme> {}
+
   interface Palette {
     kokyu: SemanticColorTokens;
   }

@@ -117,7 +117,14 @@ export function CreateAccountForm() {
           {...register('email')}
         />
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.5 }}>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+            gap: 2.5,
+            alignItems: 'start',
+          }}
+        >
           <KokyuTextField
             label={text.firstNameLabel}
             autoComplete="given-name"
@@ -136,7 +143,14 @@ export function CreateAccountForm() {
           />
         </Box>
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.5 }}>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+            gap: 2.5,
+            alignItems: 'start',
+          }}
+        >
           <KokyuUsernameField
             label={text.usernameLabel}
             autoComplete="username"
