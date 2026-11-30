@@ -86,6 +86,23 @@ describe('authService (Supabase provider)', () => {
     });
   });
 
+  it('reports a rate limit error when Supabase reports over_request_rate_limit or 429', async () => {
+    signInWithPassword.mockResolvedValueOnce({
+      data: { user: null },
+      error: { code: 'over_request_rate_limit', message: 'Too many requests', status: 429 },
+    });
+
+    const result = await authService.signInWithCredentials({
+      email: 'user@example.com',
+      password: 'wrong-password',
+    });
+
+    expect(result).toEqual({
+      success: false,
+      error: 'Muitas tentativas. Aguarde alguns instantes antes de tentar novamente.',
+    });
+  });
+
   it('starts Google OAuth with the minimal scopes and the app callback as redirectTo', async () => {
     signInWithOAuth.mockResolvedValueOnce({ data: {}, error: null });
 
