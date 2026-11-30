@@ -45,6 +45,8 @@ export const authText = {
       'Enviamos um link de confirmação para o seu e-mail. Confirme para poder entrar.',
     genericError: 'Não foi possível criar sua conta. Tente novamente.',
     usernameUnavailableError: 'Este username já está em uso.',
+    emailAlreadyExistsError: 'Este e-mail já está cadastrado no Kokyu.',
+    emailAlreadyExistsAction: 'Fazer login',
   },
   createAccountVisual: {
     eyebrow: 'Kokyu',

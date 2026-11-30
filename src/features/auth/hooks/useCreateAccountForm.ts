@@ -7,13 +7,16 @@ import { useForm, useWatch } from 'react-hook-form';
 import { authText } from '../constants/authText';
 import { createAccountSchema, type CreateAccountFormValues } from '../schemas/createAccountSchema';
 import { createAccountService, mapFormDataToPayload } from '../services/createAccountService';
+import type { CreateAccountErrorReason } from '../types/createAccount.types';
 import { useUsernameAvailability } from './useUsernameAvailability';
 
 export interface UseCreateAccountFormResult {
   form: ReturnType<typeof useForm<CreateAccountFormValues>>;
   isSubmitting: boolean;
   isSuccess: boolean;
+  isFormFilled: boolean;
   submitError: string | null;
+  submitErrorReason: CreateAccountErrorReason | null;
   usernameAvailability: ReturnType<typeof useUsernameAvailability>;
   onSubmit: () => void;
   onCaptchaVerify: (token: string) => void;
@@ -41,16 +44,47 @@ export function useCreateAccountForm(): UseCreateAccountFormResult {
     mode: 'onBlur',
   });
 
-  const username = useWatch({ control: form.control, name: 'username' });
+  const watchedValues = useWatch({
+    control: form.control,
+    name: [
+      'email',
+      'firstName',
+      'lastName',
+      'username',
+      'birthDate',
+      'password',
+      'confirmPassword',
+    ],
+  });
+  const [email, firstName, lastName, username, birthDate, password, confirmPassword] =
+    watchedValues ?? [];
+
   const usernameAvailability = useUsernameAvailability(username);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitErrorReason, setSubmitErrorReason] = useState<CreateAccountErrorReason | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+
+  const hasTurnstileKey = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
+  const isCaptchaSatisfied = !hasTurnstileKey || Boolean(captchaToken);
+
+  const isFormFilled = Boolean(
+    email?.trim() &&
+    firstName?.trim() &&
+    lastName?.trim() &&
+    username?.trim() &&
+    usernameAvailability !== 'unavailable' &&
+    birthDate &&
+    password &&
+    confirmPassword &&
+    isCaptchaSatisfied,
+  );
 
   const onSubmit = form.handleSubmit(async (values) => {
     setSubmitError(null);
+    setSubmitErrorReason(null);
 
     if (usernameAvailability === 'unavailable') {
       form.setError('username', { message: authText.username.unavailable });
@@ -64,7 +98,15 @@ export function useCreateAccountForm(): UseCreateAccountFormResult {
       if (result.success) {
         setIsSuccess(true);
       } else {
+        if (result.reason === 'email_already_exists') {
+          form.setError('email', {
+            type: 'manual',
+            message: authText.createAccount.emailAlreadyExistsError,
+          });
+          form.setFocus('email');
+        }
         setSubmitError(result.error || authText.createAccount.genericError);
+        setSubmitErrorReason(result.reason ?? 'generic');
       }
     } finally {
       setIsSubmitting(false);
@@ -75,7 +117,9 @@ export function useCreateAccountForm(): UseCreateAccountFormResult {
     form,
     isSubmitting,
     isSuccess,
+    isFormFilled,
     submitError,
+    submitErrorReason,
     usernameAvailability,
     onSubmit,
     onCaptchaVerify: setCaptchaToken,
