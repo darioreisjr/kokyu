@@ -1,7 +1,10 @@
 'use client';
 
+import { useState } from 'react';
 import CloseOutlinedIcon from '@mui/icons-material/CloseOutlined';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
 import Drawer from '@mui/material/Drawer';
 import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
@@ -18,23 +21,81 @@ import { KokyuButton, KokyuDivider, KokyuTextField } from '@/design-system/compo
 
 import { useTrainingLocations } from '../../hooks/useTrainingLocations';
 import { useTrainingPreferences } from '../../hooks/useTrainingPreferences';
-import type { E1RMFormula, TrainingLevel, TrainingObjective, WeightUnit } from '../../types';
+import type {
+  E1RMFormula,
+  TrainingLevel,
+  TrainingObjective,
+  TrainingPreferences,
+  WeightUnit,
+} from '../../types';
 
 export interface TrainingPreferencesDrawerProps {
   open: boolean;
   onClose: () => void;
 }
 
-/** Autosaves on every change, same convention as Configurações's own `SettingsSection`. */
+const LEVEL_LABELS: Record<TrainingLevel, string> = {
+  beginner: 'Iniciante',
+  intermediate: 'Intermediário',
+  advanced: 'Avançado',
+};
+
+const OBJECTIVE_LABELS: Record<TrainingObjective, string> = {
+  strength: 'Força',
+  hypertrophy: 'Hipertrofia',
+  conditioning: 'Condicionamento',
+  muscularEndurance: 'Resistência muscular',
+  general: 'Geral',
+  custom: 'Personalizado',
+};
+
+const E1RM_LABELS: Record<E1RMFormula, string> = {
+  epley: 'Epley (ideal para até 10 repetições)',
+  brzycki: 'Brzycki (ideal para cargas pesadas)',
+};
+
 export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferencesDrawerProps) {
   const { preferences, updatePreferences } = useTrainingPreferences();
   const { locations } = useTrainingLocations();
+
+  const [isEditing, setIsEditing] = useState(false);
+  const [draft, setDraft] = useState<TrainingPreferences | null>(null);
+
+  // Reseta para modo leitura ao fechar
+  const handleClose = () => {
+    setIsEditing(false);
+    setDraft(null);
+    onClose();
+  };
+
+  const handleStartEdit = () => {
+    if (preferences) {
+      setDraft({ ...preferences });
+    }
+    setIsEditing(true);
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditing(false);
+    setDraft(null);
+  };
+
+  const handleSave = () => {
+    if (draft) {
+      updatePreferences(draft);
+    }
+    setIsEditing(false);
+    setDraft(null);
+  };
+
+  const activeLocation = locations.find((loc) => loc.id === preferences?.defaultLocationId);
+  const activeDraft = draft ?? preferences;
 
   return (
     <Drawer
       anchor="right"
       open={open}
-      onClose={onClose}
+      onClose={handleClose}
       aria-labelledby="training-preferences-title"
       slotProps={{
         paper: {
@@ -62,14 +123,16 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
       >
         <Stack spacing={0.5}>
           <Typography id="training-preferences-title" variant="h6" component="h2">
-            Preferências de treino
+            {isEditing ? 'Editar preferências' : 'Preferências de treino'}
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Personalize seu perfil, parâmetros de treino e cálculos
+            {isEditing
+              ? 'Ajuste os parâmetros abaixo e salve ao concluir'
+              : 'Configurações ativas do seu perfil e rotina'}
           </Typography>
         </Stack>
         <IconButton
-          onClick={onClose}
+          onClick={handleClose}
           aria-label="Fechar preferências"
           size="small"
           sx={{ mt: -0.5, mr: -0.5 }}
@@ -80,9 +143,237 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
 
       {/* Conteúdo rolável */}
       <Box sx={{ flex: 1, overflowY: 'auto', p: { xs: 2.5, sm: 3 } }}>
-        {!preferences ? (
+        {!preferences || !activeDraft ? (
           <Skeleton variant="rounded" height={360} />
+        ) : !isEditing ? (
+          /* ============================================================ */
+          /* MODO VISUALIZAÇÃO / LEITURA (Autoexplicativo e Limpo)        */
+          /* ============================================================ */
+          <Stack spacing={3.5}>
+            {/* Bloco Perfil */}
+            <Stack spacing={1.5}>
+              <Typography variant="labelLarge" color="text.primary">
+                Perfil
+              </Typography>
+              <Stack
+                spacing={2}
+                sx={{
+                  p: 2,
+                  borderRadius: 2,
+                  bgcolor: 'action.hover',
+                  border: 1,
+                  borderColor: 'divider',
+                }}
+              >
+                <Stack
+                  direction="row"
+                  sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+                >
+                  <Typography variant="body2" color="text.secondary">
+                    Nível de treino
+                  </Typography>
+                  <Chip
+                    label={LEVEL_LABELS[preferences.level ?? 'intermediate']}
+                    size="small"
+                    variant="outlined"
+                    color="primary"
+                  />
+                </Stack>
+                <Stack
+                  direction="row"
+                  sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+                >
+                  <Typography variant="body2" color="text.secondary">
+                    Objetivo principal
+                  </Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                    {OBJECTIVE_LABELS[preferences.primaryObjective ?? 'hypertrophy']}
+                  </Typography>
+                </Stack>
+                <Stack
+                  direction="row"
+                  sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+                >
+                  <Typography variant="body2" color="text.secondary">
+                    Meta de frequência
+                  </Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                    {preferences.sessionsPerWeek ?? 4} treinos por semana
+                  </Typography>
+                </Stack>
+              </Stack>
+            </Stack>
+
+            <KokyuDivider />
+
+            {/* Bloco Execução */}
+            <Stack spacing={1.5}>
+              <Typography variant="labelLarge" color="text.primary">
+                Execução
+              </Typography>
+              <Stack
+                spacing={2}
+                sx={{
+                  p: 2,
+                  borderRadius: 2,
+                  bgcolor: 'action.hover',
+                  border: 1,
+                  borderColor: 'divider',
+                }}
+              >
+                <Stack
+                  direction="row"
+                  sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+                >
+                  <Typography variant="body2" color="text.secondary">
+                    Unidade de medida
+                  </Typography>
+                  <Chip label={preferences.weightUnit} size="small" variant="filled" />
+                </Stack>
+                <Stack
+                  direction="row"
+                  sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+                >
+                  <Typography variant="body2" color="text.secondary">
+                    Descanso padrão sugerido
+                  </Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                    {preferences.defaultRestSeconds} segundos
+                  </Typography>
+                </Stack>
+                <Stack
+                  direction="row"
+                  sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+                >
+                  <Typography variant="body2" color="text.secondary">
+                    Registro de RPE / RIR
+                  </Typography>
+                  <Chip
+                    label={preferences.showRpeRir ? 'Ativo' : 'Desativado'}
+                    size="small"
+                    color={preferences.showRpeRir ? 'success' : 'default'}
+                    variant={preferences.showRpeRir ? 'filled' : 'outlined'}
+                  />
+                </Stack>
+                <Stack
+                  direction="row"
+                  sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+                >
+                  <Typography variant="body2" color="text.secondary">
+                    Histórico da última sessão
+                  </Typography>
+                  <Chip
+                    label={preferences.showPreviousValues ? 'Ativo' : 'Desativado'}
+                    size="small"
+                    color={preferences.showPreviousValues ? 'success' : 'default'}
+                    variant={preferences.showPreviousValues ? 'filled' : 'outlined'}
+                  />
+                </Stack>
+                <Stack
+                  direction="row"
+                  sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+                >
+                  <Typography variant="body2" color="text.secondary">
+                    Cronômetro automático
+                  </Typography>
+                  <Chip
+                    label={preferences.autoStartRestTimer ? 'Ativo' : 'Desativado'}
+                    size="small"
+                    color={preferences.autoStartRestTimer ? 'success' : 'default'}
+                    variant={preferences.autoStartRestTimer ? 'filled' : 'outlined'}
+                  />
+                </Stack>
+              </Stack>
+            </Stack>
+
+            <KokyuDivider />
+
+            {/* Bloco Equipamento */}
+            <Stack spacing={1.5}>
+              <Typography variant="labelLarge" color="text.primary">
+                Equipamento
+              </Typography>
+              <Stack
+                spacing={2}
+                sx={{
+                  p: 2,
+                  borderRadius: 2,
+                  bgcolor: 'action.hover',
+                  border: 1,
+                  borderColor: 'divider',
+                }}
+              >
+                <Stack
+                  direction="row"
+                  sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+                >
+                  <Typography variant="body2" color="text.secondary">
+                    Peso base da barra
+                  </Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                    {preferences.defaultBarWeightKg} kg
+                  </Typography>
+                </Stack>
+                <Stack
+                  direction="row"
+                  sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+                >
+                  <Typography variant="body2" color="text.secondary">
+                    Local de treino padrão
+                  </Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                    {activeLocation ? activeLocation.name : 'Nenhum definido'}
+                  </Typography>
+                </Stack>
+                <Stack spacing={1}>
+                  <Typography variant="body2" color="text.secondary">
+                    Anilhas disponíveis (por lado):
+                  </Typography>
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                    {preferences.availablePlatesKg.map((plate) => (
+                      <Chip
+                        key={plate}
+                        label={`${plate} kg`}
+                        size="small"
+                        variant="outlined"
+                        sx={{ fontSize: '0.75rem' }}
+                      />
+                    ))}
+                  </Box>
+                </Stack>
+              </Stack>
+            </Stack>
+
+            <KokyuDivider />
+
+            {/* Bloco Cálculos */}
+            <Stack spacing={1.5}>
+              <Typography variant="labelLarge" color="text.primary">
+                Cálculos
+              </Typography>
+              <Stack
+                spacing={1}
+                sx={{
+                  p: 2,
+                  borderRadius: 2,
+                  bgcolor: 'action.hover',
+                  border: 1,
+                  borderColor: 'divider',
+                }}
+              >
+                <Typography variant="body2" color="text.secondary">
+                  Fórmula de 1RM estimado
+                </Typography>
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  {E1RM_LABELS[preferences.e1rmFormula]}
+                </Typography>
+              </Stack>
+            </Stack>
+          </Stack>
         ) : (
+          /* ============================================================ */
+          /* MODO EDIÇÃO (Campos com espaçamento e helper texts)          */
+          /* ============================================================ */
           <Stack spacing={4}>
             {/* Seção Perfil */}
             <Stack spacing={2.5}>
@@ -95,9 +386,9 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                 <Select
                   labelId="pref-level-label"
                   label="Nível"
-                  value={preferences.level ?? ''}
+                  value={activeDraft.level ?? ''}
                   onChange={(event) =>
-                    updatePreferences({ level: event.target.value as TrainingLevel })
+                    setDraft({ ...activeDraft, level: event.target.value as TrainingLevel })
                   }
                 >
                   <MenuItem value="beginner">Iniciante</MenuItem>
@@ -114,9 +405,12 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                 <Select
                   labelId="pref-objective-label"
                   label="Objetivo principal"
-                  value={preferences.primaryObjective ?? ''}
+                  value={activeDraft.primaryObjective ?? ''}
                   onChange={(event) =>
-                    updatePreferences({ primaryObjective: event.target.value as TrainingObjective })
+                    setDraft({
+                      ...activeDraft,
+                      primaryObjective: event.target.value as TrainingObjective,
+                    })
                   }
                 >
                   <MenuItem value="strength">Força</MenuItem>
@@ -135,10 +429,10 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                 label="Treinos por semana"
                 type="number"
                 size="small"
-                value={preferences.sessionsPerWeek ?? ''}
+                value={activeDraft.sessionsPerWeek ?? ''}
                 helperText="Sua meta semanal usada no painel de consistência e frequência."
                 onChange={(event) =>
-                  updatePreferences({ sessionsPerWeek: Number(event.target.value) })
+                  setDraft({ ...activeDraft, sessionsPerWeek: Number(event.target.value) })
                 }
               />
             </Stack>
@@ -156,9 +450,9 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                 <Select
                   labelId="pref-unit-label"
                   label="Unidade de peso"
-                  value={preferences.weightUnit}
+                  value={activeDraft.weightUnit}
                   onChange={(event) =>
-                    updatePreferences({ weightUnit: event.target.value as WeightUnit })
+                    setDraft({ ...activeDraft, weightUnit: event.target.value as WeightUnit })
                   }
                 >
                   <MenuItem value="kg">kg</MenuItem>
@@ -173,14 +467,13 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                 label="Descanso padrão (s)"
                 type="number"
                 size="small"
-                value={preferences.defaultRestSeconds}
+                value={activeDraft.defaultRestSeconds}
                 helperText="Duração sugerida do cronômetro após marcar uma série concluída."
                 onChange={(event) =>
-                  updatePreferences({ defaultRestSeconds: Number(event.target.value) })
+                  setDraft({ ...activeDraft, defaultRestSeconds: Number(event.target.value) })
                 }
               />
 
-              {/* Toggles em formato de linha informativa */}
               <Stack spacing={2.5}>
                 <Stack
                   direction="row"
@@ -205,8 +498,10 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                   </Stack>
                   <Switch
                     id="pref-toggle-rpe"
-                    checked={preferences.showRpeRir}
-                    onChange={(event) => updatePreferences({ showRpeRir: event.target.checked })}
+                    checked={activeDraft.showRpeRir}
+                    onChange={(event) =>
+                      setDraft({ ...activeDraft, showRpeRir: event.target.checked })
+                    }
                     slotProps={{ input: { 'aria-label': 'Mostrar RPE/RIR' } }}
                   />
                 </Stack>
@@ -234,9 +529,9 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                   </Stack>
                   <Switch
                     id="pref-toggle-prev"
-                    checked={preferences.showPreviousValues}
+                    checked={activeDraft.showPreviousValues}
                     onChange={(event) =>
-                      updatePreferences({ showPreviousValues: event.target.checked })
+                      setDraft({ ...activeDraft, showPreviousValues: event.target.checked })
                     }
                     slotProps={{ input: { 'aria-label': 'Mostrar valores anteriores' } }}
                   />
@@ -265,9 +560,9 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                   </Stack>
                   <Switch
                     id="pref-toggle-timer"
-                    checked={preferences.autoStartRestTimer}
+                    checked={activeDraft.autoStartRestTimer}
                     onChange={(event) =>
-                      updatePreferences({ autoStartRestTimer: event.target.checked })
+                      setDraft({ ...activeDraft, autoStartRestTimer: event.target.checked })
                     }
                     slotProps={{ input: { 'aria-label': 'Iniciar descanso automaticamente' } }}
                   />
@@ -287,20 +582,21 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                 label="Peso da barra (kg)"
                 type="number"
                 size="small"
-                value={preferences.defaultBarWeightKg}
+                value={activeDraft.defaultBarWeightKg}
                 helperText="Peso base descontado na calculadora de anilhas (barra olímpica padrão: 20 kg)."
                 onChange={(event) =>
-                  updatePreferences({ defaultBarWeightKg: Number(event.target.value) })
+                  setDraft({ ...activeDraft, defaultBarWeightKg: Number(event.target.value) })
                 }
               />
 
               <KokyuTextField
                 label="Anilhas disponíveis (kg, separadas por vírgula)"
                 size="small"
-                defaultValue={preferences.availablePlatesKg.join(', ')}
+                defaultValue={activeDraft.availablePlatesKg.join(', ')}
                 helperText="Pares de anilhas disponíveis na academia para cálculo exato por lado da barra."
                 onBlur={(event) =>
-                  updatePreferences({
+                  setDraft({
+                    ...activeDraft,
                     availablePlatesKg: event.target.value
                       .split(',')
                       .map((value) => Number(value.trim()))
@@ -314,9 +610,9 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                 <Select
                   labelId="pref-location-label"
                   label="Local padrão"
-                  value={preferences.defaultLocationId ?? ''}
+                  value={activeDraft.defaultLocationId ?? ''}
                   onChange={(event) =>
-                    updatePreferences({ defaultLocationId: event.target.value || undefined })
+                    setDraft({ ...activeDraft, defaultLocationId: event.target.value || undefined })
                   }
                 >
                   <MenuItem value="">Nenhum</MenuItem>
@@ -346,9 +642,9 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
                 <Select
                   labelId="pref-e1rm-label"
                   label="Fórmula de 1RM estimado"
-                  value={preferences.e1rmFormula}
+                  value={activeDraft.e1rmFormula}
                   onChange={(event) =>
-                    updatePreferences({ e1rmFormula: event.target.value as E1RMFormula })
+                    setDraft({ ...activeDraft, e1rmFormula: event.target.value as E1RMFormula })
                   }
                 >
                   <MenuItem value="epley">Epley</MenuItem>
@@ -364,25 +660,44 @@ export function TrainingPreferencesDrawer({ open, onClose }: TrainingPreferences
         )}
       </Box>
 
-      {/* Rodapé informativo discreto com botão fechar */}
+      {/* Rodapé Dinâmico: Modo Leitura vs Modo Edição */}
       <Stack
         direction="row"
         sx={{
           p: 2,
           px: 3,
           alignItems: 'center',
-          justifyContent: 'space-between',
+          justifyContent: isEditing ? 'flex-end' : 'space-between',
+          gap: 1.5,
           borderTop: 1,
           borderColor: 'divider',
           bgcolor: 'background.paper',
         }}
       >
-        <Typography variant="body2" color="text.secondary">
-          Alterações salvas automaticamente
-        </Typography>
-        <KokyuButton variant="outlined" size="small" onClick={onClose}>
-          Fechar
-        </KokyuButton>
+        {!isEditing ? (
+          <>
+            <KokyuButton variant="outlined" size="small" onClick={handleClose}>
+              Fechar
+            </KokyuButton>
+            <KokyuButton
+              variant="contained"
+              size="small"
+              startIcon={<EditOutlinedIcon />}
+              onClick={handleStartEdit}
+            >
+              Editar preferências
+            </KokyuButton>
+          </>
+        ) : (
+          <>
+            <KokyuButton variant="outlined" size="small" onClick={handleCancelEdit}>
+              Cancelar
+            </KokyuButton>
+            <KokyuButton variant="contained" size="small" onClick={handleSave}>
+              Salvar alterações
+            </KokyuButton>
+          </>
+        )}
       </Stack>
     </Drawer>
   );
