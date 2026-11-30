@@ -72,7 +72,6 @@ export function CreateAccountForm() {
     },
     isSubmitting,
     isSuccess,
-    isFormFilled,
     submitError,
     submitErrorReason,
     usernameAvailability,
@@ -244,7 +243,7 @@ export function CreateAccountForm() {
         type="submit"
         size="large"
         fullWidth
-        disabled={!isFormFilled || isSubmitting}
+        disabled={isSubmitting}
         loading={isSubmitting}
         loadingLabel={text.submitLoading}
       >

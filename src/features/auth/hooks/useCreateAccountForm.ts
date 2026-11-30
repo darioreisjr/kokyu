@@ -14,7 +14,6 @@ export interface UseCreateAccountFormResult {
   form: ReturnType<typeof useForm<CreateAccountFormValues>>;
   isSubmitting: boolean;
   isSuccess: boolean;
-  isFormFilled: boolean;
   submitError: string | null;
   submitErrorReason: CreateAccountErrorReason | null;
   usernameAvailability: ReturnType<typeof useUsernameAvailability>;
@@ -44,21 +43,7 @@ export function useCreateAccountForm(): UseCreateAccountFormResult {
     mode: 'onBlur',
   });
 
-  const watchedValues = useWatch({
-    control: form.control,
-    name: [
-      'email',
-      'firstName',
-      'lastName',
-      'username',
-      'birthDate',
-      'password',
-      'confirmPassword',
-    ],
-  });
-  const [email, firstName, lastName, username, birthDate, password, confirmPassword] =
-    watchedValues ?? [];
-
+  const username = useWatch({ control: form.control, name: 'username' }) ?? '';
   const usernameAvailability = useUsernameAvailability(username);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -66,21 +51,6 @@ export function useCreateAccountForm(): UseCreateAccountFormResult {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitErrorReason, setSubmitErrorReason] = useState<CreateAccountErrorReason | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
-
-  const hasTurnstileKey = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
-  const isCaptchaSatisfied = !hasTurnstileKey || Boolean(captchaToken);
-
-  const isFormFilled = Boolean(
-    email?.trim() &&
-    firstName?.trim() &&
-    lastName?.trim() &&
-    username?.trim() &&
-    usernameAvailability !== 'unavailable' &&
-    birthDate &&
-    password &&
-    confirmPassword &&
-    isCaptchaSatisfied,
-  );
 
   const onSubmit = form.handleSubmit(async (values) => {
     setSubmitError(null);
@@ -117,7 +87,6 @@ export function useCreateAccountForm(): UseCreateAccountFormResult {
     form,
     isSubmitting,
     isSuccess,
-    isFormFilled,
     submitError,
     submitErrorReason,
     usernameAvailability,

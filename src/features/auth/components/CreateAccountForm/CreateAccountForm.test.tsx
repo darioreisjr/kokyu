@@ -86,18 +86,20 @@ describe('CreateAccountForm', () => {
     expect(screen.getByRole('button', { name: 'Criar conta' })).toBeInTheDocument();
   });
 
-  it('disables the submit button while any field is empty, and enables it once all fields are filled', async () => {
+  it('requires every field — submitting empty shows an error for each one', async () => {
     const user = userEvent.setup();
     render(<CreateAccountForm />);
 
-    const submitButton = screen.getByRole('button', { name: 'Criar conta' });
-    expect(submitButton).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Criar conta' }));
 
-    await fillRequiredNonDateFields(user);
-    expect(submitButton).toBeDisabled();
-
-    await fillBirthDate(user, '28/08/2000');
-    expect(submitButton).toBeEnabled();
+    expect(await screen.findByText('Informe seu e-mail')).toBeInTheDocument();
+    expect(screen.getByText('Informe seu nome')).toBeInTheDocument();
+    expect(screen.getByText('Informe seu sobrenome')).toBeInTheDocument();
+    expect(screen.getByText('O username deve ter entre 3 e 30 caracteres')).toBeInTheDocument();
+    expect(screen.getByText('Informe sua data de nascimento')).toBeInTheDocument();
+    expect(screen.getAllByText('Informe sua senha')[0]).toBeInTheDocument();
+    expect(screen.getByText('Confirme sua senha')).toBeInTheDocument();
+    expect(mockedCreateAccount).not.toHaveBeenCalled();
   });
 
   it('rejects a username containing a space', async () => {
@@ -309,8 +311,9 @@ describe('CreateAccountForm', () => {
 
     await screen.findByText('Este username já está em uso', {}, { timeout: 2000 });
 
-    const submitButton = screen.getByRole('button', { name: 'Criar conta' });
-    expect(submitButton).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Criar conta' }));
+
+    expect(await screen.findByText('Este username já está em uso')).toBeInTheDocument();
     expect(mockedCreateAccount).not.toHaveBeenCalled();
   });
 
