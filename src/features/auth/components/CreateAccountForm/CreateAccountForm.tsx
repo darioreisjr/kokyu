@@ -3,8 +3,10 @@
 import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import Link from 'next/link';
 import { useState } from 'react';
 import { Controller, useWatch } from 'react-hook-form';
 
@@ -71,6 +73,7 @@ export function CreateAccountForm() {
     isSubmitting,
     isSuccess,
     submitError,
+    submitErrorReason,
     usernameAvailability,
     onSubmit,
     onCaptchaVerify,
@@ -117,7 +120,14 @@ export function CreateAccountForm() {
           {...register('email')}
         />
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.5 }}>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+            gap: 2.5,
+            alignItems: 'start',
+          }}
+        >
           <KokyuTextField
             label={text.firstNameLabel}
             autoComplete="given-name"
@@ -136,7 +146,14 @@ export function CreateAccountForm() {
           />
         </Box>
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.5 }}>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+            gap: 2.5,
+            alignItems: 'start',
+          }}
+        >
           <KokyuUsernameField
             label={text.usernameLabel}
             autoComplete="username"
@@ -197,12 +214,36 @@ export function CreateAccountForm() {
 
       <Turnstile onVerify={onCaptchaVerify} onExpire={onCaptchaExpire} />
 
-      {submitError ? <Alert severity="error">{submitError}</Alert> : null}
+      {submitError ? (
+        <Alert
+          severity={submitErrorReason === 'email_already_exists' ? 'warning' : 'error'}
+          action={
+            submitErrorReason === 'email_already_exists' ? (
+              <Button
+                component={Link}
+                href="/login"
+                color="inherit"
+                size="small"
+                sx={{
+                  fontWeight: 600,
+                  textDecoration: 'underline',
+                  textUnderlineOffset: '3px',
+                }}
+              >
+                {text.emailAlreadyExistsAction}
+              </Button>
+            ) : undefined
+          }
+        >
+          {submitError}
+        </Alert>
+      ) : null}
 
       <KokyuButton
         type="submit"
         size="large"
         fullWidth
+        disabled={isSubmitting}
         loading={isSubmitting}
         loadingLabel={text.submitLoading}
       >

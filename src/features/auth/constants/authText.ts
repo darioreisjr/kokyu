@@ -45,6 +45,8 @@ export const authText = {
       'Enviamos um link de confirmação para o seu e-mail. Confirme para poder entrar.',
     genericError: 'Não foi possível criar sua conta. Tente novamente.',
     usernameUnavailableError: 'Este username já está em uso.',
+    emailAlreadyExistsError: 'Este e-mail já está cadastrado no Kokyu.',
+    emailAlreadyExistsAction: 'Fazer login',
   },
   createAccountVisual: {
     eyebrow: 'Kokyu',
@@ -99,6 +101,7 @@ export const authText = {
     submit: 'Salvar nova senha',
     submitLoading: 'Salvando',
     genericError: 'Não foi possível redefinir sua senha. Tente novamente.',
+    samePasswordError: 'A nova senha deve ser diferente da senha atual.',
     successTitle: 'Senha redefinida',
     successDescription: 'Sua senha foi alterada com sucesso. Você já pode entrar.',
     goToLogin: 'Ir para o login',

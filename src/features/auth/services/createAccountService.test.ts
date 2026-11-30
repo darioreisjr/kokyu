@@ -128,6 +128,22 @@ describe('createAccountService (Supabase provider)', () => {
     expect(result).toEqual({
       success: false,
       error: 'Não foi possível criar sua conta. Tente novamente.',
+      reason: 'generic',
+    });
+  });
+
+  it('resolves with an email_already_exists error when Supabase reports duplicate user', async () => {
+    signUp.mockResolvedValueOnce({
+      data: { user: null },
+      error: { code: 'user_already_exists', message: 'User already registered', status: 422 },
+    });
+
+    const result = await createAccountService.createAccount(VALID_PAYLOAD);
+
+    expect(result).toEqual({
+      success: false,
+      error: 'Este e-mail já está cadastrado no Kokyu.',
+      reason: 'email_already_exists',
     });
   });
 });

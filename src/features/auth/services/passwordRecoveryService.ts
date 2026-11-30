@@ -32,7 +32,11 @@ const supabasePasswordRecoveryService: PasswordRecoveryService = {
     // limit, network), never "account not found", so it's safe to
     // surface generically rather than mask unconditionally.
     if (error) {
-      return { success: false, error: authText.forgotPassword.genericError };
+      return {
+        success: false,
+        error: authText.forgotPassword.genericError,
+        reason: 'generic',
+      };
     }
 
     return { success: true };
@@ -42,8 +46,25 @@ const supabasePasswordRecoveryService: PasswordRecoveryService = {
     const supabase = createClient();
     const { error } = await supabase.auth.updateUser({ password: newPassword });
 
+    const isSamePassword =
+      error?.code === 'same_password' ||
+      (typeof error?.message === 'string' &&
+        /different from the old password/i.test(error.message));
+
+    if (isSamePassword) {
+      return {
+        success: false,
+        error: authText.resetPassword.samePasswordError,
+        reason: 'same_password',
+      };
+    }
+
     if (error) {
-      return { success: false, error: authText.resetPassword.genericError };
+      return {
+        success: false,
+        error: authText.resetPassword.genericError,
+        reason: 'generic',
+      };
     }
 
     return { success: true };

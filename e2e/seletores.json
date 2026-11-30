@@ -565,7 +565,7 @@
       "name": "Mostrar saudação"
     },
     "home.saudacao": {
-      "text": "^(Bom dia|Boa tarde|Boa noite)",
+      "text": "^(Boa manhã|Bom dia|Boa tarde|Boa noite)",
       "regex": true
     },
     "home.vazio_guardar": {

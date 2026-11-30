@@ -42,13 +42,29 @@ async function fillBirthDate(user: ReturnType<typeof userEvent.setup>, value: st
 
 const VALID_PASSWORD = 'Abcdefgh123!';
 
-async function fillRequiredNonDateFields(user: ReturnType<typeof userEvent.setup>) {
-  await user.type(screen.getByLabelText('E-mail'), 'dario@example.com');
-  await user.type(screen.getByLabelText('Nome'), 'Dario');
-  await user.type(screen.getByLabelText('Sobrenome'), 'Reis');
-  await user.type(screen.getByLabelText('Username'), 'dario_reis_valido');
-  await user.type(screen.getByLabelText('Senha', { exact: true }), VALID_PASSWORD);
-  await user.type(screen.getByLabelText('Confirmar senha'), VALID_PASSWORD);
+async function fillRequiredNonDateFields(
+  user: ReturnType<typeof userEvent.setup>,
+  overrides?: {
+    email?: string;
+    firstName?: string;
+    lastName?: string;
+    username?: string;
+    password?: string;
+    confirmPassword?: string;
+  },
+) {
+  await user.type(screen.getByLabelText('E-mail'), overrides?.email ?? 'dario@example.com');
+  await user.type(screen.getByLabelText('Nome'), overrides?.firstName ?? 'Dario');
+  await user.type(screen.getByLabelText('Sobrenome'), overrides?.lastName ?? 'Reis');
+  await user.type(screen.getByLabelText('Username'), overrides?.username ?? 'dario_reis_valido');
+  await user.type(
+    screen.getByLabelText('Senha', { exact: true }),
+    overrides?.password ?? VALID_PASSWORD,
+  );
+  await user.type(
+    screen.getByLabelText('Confirmar senha'),
+    overrides?.confirmPassword ?? VALID_PASSWORD,
+  );
 }
 
 describe('CreateAccountForm', () => {
@@ -90,7 +106,8 @@ describe('CreateAccountForm', () => {
     const user = userEvent.setup();
     render(<CreateAccountForm />);
 
-    await user.type(screen.getByLabelText('Username'), 'dario reis');
+    await fillRequiredNonDateFields(user, { username: 'dario reis' });
+    await fillBirthDate(user, '28/08/2000');
     await user.click(screen.getByRole('button', { name: 'Criar conta' }));
 
     expect(
@@ -104,7 +121,8 @@ describe('CreateAccountForm', () => {
     const user = userEvent.setup();
     render(<CreateAccountForm />);
 
-    await user.type(screen.getByLabelText('Username'), 'da');
+    await fillRequiredNonDateFields(user, { username: 'da' });
+    await fillBirthDate(user, '28/08/2000');
     await user.click(screen.getByRole('button', { name: 'Criar conta' }));
 
     expect(
@@ -150,6 +168,7 @@ describe('CreateAccountForm', () => {
     const user = userEvent.setup();
     render(<CreateAccountForm />);
 
+    await fillRequiredNonDateFields(user);
     await fillBirthDate(user, '01/01/2099');
     await user.click(screen.getByRole('button', { name: 'Criar conta' }));
 
@@ -160,6 +179,7 @@ describe('CreateAccountForm', () => {
     const user = userEvent.setup();
     render(<CreateAccountForm />);
 
+    await fillRequiredNonDateFields(user);
     const seventeenYearsAgo = new Date();
     seventeenYearsAgo.setFullYear(seventeenYearsAgo.getFullYear() - 17);
     const value = `${String(seventeenYearsAgo.getDate()).padStart(2, '0')}/${String(seventeenYearsAgo.getMonth() + 1).padStart(2, '0')}/${seventeenYearsAgo.getFullYear()}`;
@@ -176,6 +196,7 @@ describe('CreateAccountForm', () => {
     const user = userEvent.setup();
     render(<CreateAccountForm />);
 
+    await fillRequiredNonDateFields(user);
     const eighteenYearsAgo = new Date();
     eighteenYearsAgo.setFullYear(eighteenYearsAgo.getFullYear() - 18);
     const value = `${String(eighteenYearsAgo.getDate()).padStart(2, '0')}/${String(eighteenYearsAgo.getMonth() + 1).padStart(2, '0')}/${eighteenYearsAgo.getFullYear()}`;
@@ -205,7 +226,11 @@ describe('CreateAccountForm', () => {
     const user = userEvent.setup();
     render(<CreateAccountForm />);
 
-    await user.type(screen.getByLabelText('Senha', { exact: true }), 'abcdefg1');
+    await fillRequiredNonDateFields(user, {
+      password: 'abcdefg1',
+      confirmPassword: 'abcdefg1',
+    });
+    await fillBirthDate(user, '28/08/2000');
     await user.click(screen.getByRole('button', { name: 'Criar conta' }));
 
     expect(
@@ -281,18 +306,14 @@ describe('CreateAccountForm', () => {
     const user = userEvent.setup();
     render(<CreateAccountForm />);
 
-    await user.type(screen.getByLabelText('E-mail'), 'dario@example.com');
-    await user.type(screen.getByLabelText('Nome'), 'Dario');
-    await user.type(screen.getByLabelText('Sobrenome'), 'Reis');
-    await user.type(screen.getByLabelText('Username'), 'admin');
-    await user.type(screen.getByLabelText('Senha', { exact: true }), VALID_PASSWORD);
-    await user.type(screen.getByLabelText('Confirmar senha'), VALID_PASSWORD);
+    await fillRequiredNonDateFields(user, { username: 'admin' });
     await fillBirthDate(user, '28/08/2000');
 
     await screen.findByText('Este username já está em uso', {}, { timeout: 2000 });
 
     await user.click(screen.getByRole('button', { name: 'Criar conta' }));
 
+    expect(await screen.findByText('Este username já está em uso')).toBeInTheDocument();
     expect(mockedCreateAccount).not.toHaveBeenCalled();
   });
 
@@ -313,5 +334,24 @@ describe('CreateAccountForm', () => {
     expect(
       await screen.findByText('Não foi possível criar sua conta. Tente novamente.'),
     ).toBeInTheDocument();
+  });
+
+  it('surfaces an error on email and displays login action when email already exists', async () => {
+    mockedCreateAccount.mockResolvedValueOnce({
+      success: false,
+      error: 'Este e-mail já está cadastrado no Kokyu.',
+      reason: 'email_already_exists',
+    });
+    const user = userEvent.setup();
+    render(<CreateAccountForm />);
+
+    await fillRequiredNonDateFields(user);
+    await fillBirthDate(user, '28/08/2000');
+    await screen.findByText('Username disponível');
+
+    await user.click(screen.getByRole('button', { name: 'Criar conta' }));
+
+    expect(await screen.findAllByText('Este e-mail já está cadastrado no Kokyu.')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: 'Fazer login' })).toHaveAttribute('href', '/login');
   });
 });
