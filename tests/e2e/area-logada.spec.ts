@@ -25,7 +25,9 @@ test.describe('Respiração (home)', () => {
     await expect(home.saudacao()).toBeHidden();
 
     await home.personalizar().click();
+    await expect(home.dialogoPersonalizar()).toBeVisible();
     await home.switchSaudacao().click();
+    await expect(home.switchSaudacao()).toBeChecked();
     await home.fecharDialogo().click();
     await expect(home.saudacao()).toBeVisible();
   });
