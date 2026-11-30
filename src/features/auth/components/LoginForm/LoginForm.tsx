@@ -7,7 +7,6 @@ import { Suspense } from 'react';
 
 import {
   KokyuButton,
-  KokyuCheckbox,
   KokyuDivider,
   KokyuGoogleButton,
   KokyuLink,
@@ -80,9 +79,8 @@ export function LoginForm() {
 
       <Stack
         direction="row"
-        sx={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', rowGap: 1 }}
+        sx={{ alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', rowGap: 1 }}
       >
-        <KokyuCheckbox label={text.rememberMe} disabled={anyLoading} {...register('rememberMe')} />
         <KokyuLink href="/forgot-password" variant="body2">
           {text.forgotPassword}
         </KokyuLink>
