@@ -1,10 +1,10 @@
 'use client';
 
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
+import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded';
 import ChevronLeftRoundedIcon from '@mui/icons-material/ChevronLeftRounded';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import Box from '@mui/material/Box';
-import Chip from '@mui/material/Chip';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -13,7 +13,7 @@ import IconButton from '@mui/material/IconButton';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
-import { useTheme } from '@mui/material/styles';
+import { useTheme, type Theme } from '@mui/material/styles';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
@@ -27,17 +27,33 @@ import { usePreferences } from '@/features/settings/providers/PreferencesProvide
 import { themePalette } from '@/design-system/theme/useThemePalette';
 import { cardTokens } from '@/design-system/tokens/component';
 
-import { scheduleStatusChipColor } from '../../constants/scheduleStatusLabels';
 import { usePrograms } from '../../hooks/usePrograms';
 import { useScheduleEntries } from '../../hooks/useScheduleEntries';
 import { trainingScheduleService } from '../../services/trainingScheduleService';
-import type { TrainingScheduleEntry } from '../../types';
+import type { TrainingScheduleEntry, TrainingScheduleEntryStatus } from '../../types';
 import { fromDateKey, toDateKey } from '../../utils/dateHelpers';
 import { ScheduleWorkoutDialog } from '../ScheduleWorkoutDialog/ScheduleWorkoutDialog';
 
 type CalendarView = 'week' | 'month';
 
-function EntryChip({
+function getStatusAccentColor(status: TrainingScheduleEntryStatus, theme: Theme): string {
+  const palette = themePalette(theme);
+  switch (status) {
+    case 'completed':
+      return palette.kokyu.feedback.success;
+    case 'planned':
+    case 'rescheduled':
+      return palette.kokyu.action.primary;
+    case 'missed':
+      return palette.kokyu.feedback.warning;
+    case 'rest':
+    case 'skipped':
+    default:
+      return palette.kokyu.text.muted;
+  }
+}
+
+function CalendarEventCard({
   entry,
   isDeloadWeek,
   onClick,
@@ -46,14 +62,147 @@ function EntryChip({
   isDeloadWeek: boolean;
   onClick: (event: MouseEvent<HTMLElement>) => void;
 }) {
+  const isCompleted = entry.status === 'completed';
+
   return (
-    <Chip
-      size="small"
-      label={`${entry.time ? `${entry.time} · ` : ''}${entry.label}${isDeloadWeek ? ' · Redução' : ''}`}
-      color={scheduleStatusChipColor[entry.status]}
+    <Box
       onClick={onClick}
-      sx={{ maxWidth: '100%', justifyContent: 'flex-start' }}
-    />
+      role="button"
+      tabIndex={0}
+      aria-label={`${entry.label} - ${entry.status}`}
+      sx={(theme) => {
+        const accent = getStatusAccentColor(entry.status, theme);
+        return {
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 0.25,
+          padding: '6px 8px',
+          borderRadius: '6px',
+          backgroundColor: themePalette(theme).kokyu.surface.primary,
+          border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
+          borderLeft: `3px solid ${accent}`,
+          cursor: 'pointer',
+          textAlign: 'left',
+          width: '100%',
+          boxSizing: 'border-box',
+          transition: 'all 0.15s ease',
+          '&:hover': {
+            backgroundColor: themePalette(theme).kokyu.background.subtle,
+            borderColor: themePalette(theme).kokyu.border.strong,
+            borderLeft: `3px solid ${accent}`,
+            transform: 'translateY(-1px)',
+          },
+        };
+      }}
+    >
+      <Box
+        sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 0.5 }}
+      >
+        {entry.time ? (
+          <Typography
+            variant="labelSmall"
+            sx={(theme) => ({
+              fontFamily: 'var(--font-kokyu-mono)',
+              fontVariantNumeric: 'tabular-nums',
+              fontSize: '0.75rem',
+              color: themePalette(theme).kokyu.text.secondary,
+              lineHeight: 1.2,
+            })}
+          >
+            {entry.time}
+          </Typography>
+        ) : null}
+        {isCompleted ? (
+          <CheckCircleOutlineRoundedIcon
+            sx={(theme) => ({
+              fontSize: 14,
+              color: themePalette(theme).kokyu.feedback.success,
+              ml: 'auto',
+            })}
+          />
+        ) : null}
+      </Box>
+      <Typography
+        variant="labelSmall"
+        sx={(theme) => ({
+          fontWeight: 600,
+          fontSize: '0.8125rem',
+          lineHeight: 1.25,
+          color: themePalette(theme).kokyu.text.primary,
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+          textDecoration: entry.status === 'skipped' ? 'line-through' : 'none',
+          opacity: entry.status === 'skipped' ? 0.6 : 1,
+        })}
+      >
+        {entry.label}
+      </Typography>
+      {isDeloadWeek ? (
+        <Typography
+          variant="labelSmall"
+          sx={(theme) => ({
+            fontSize: '0.6875rem',
+            color: themePalette(theme).kokyu.text.muted,
+            lineHeight: 1.2,
+          })}
+        >
+          Redução de carga
+        </Typography>
+      ) : null}
+    </Box>
+  );
+}
+
+function MonthEventPill({
+  entry,
+  onClick,
+}: {
+  entry: TrainingScheduleEntry;
+  onClick: (event: MouseEvent<HTMLElement>) => void;
+}) {
+  return (
+    <Box
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+      aria-label={`${entry.label} - ${entry.status}`}
+      sx={(theme) => {
+        const accent = getStatusAccentColor(entry.status, theme);
+        return {
+          display: 'flex',
+          alignItems: 'center',
+          gap: 0.5,
+          padding: '2px 6px',
+          borderRadius: '4px',
+          backgroundColor: themePalette(theme).kokyu.surface.primary,
+          borderLeft: `2.5px solid ${accent}`,
+          cursor: 'pointer',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+          boxSizing: 'border-box',
+          '&:hover': {
+            backgroundColor: themePalette(theme).kokyu.background.subtle,
+          },
+        };
+      }}
+    >
+      <Typography
+        variant="labelSmall"
+        sx={(theme) => ({
+          fontSize: '0.6875rem',
+          fontWeight: 600,
+          color: themePalette(theme).kokyu.text.primary,
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+        })}
+      >
+        {entry.time ? `${entry.time} ` : ''}
+        {entry.label}
+      </Typography>
+    </Box>
   );
 }
 
@@ -265,14 +414,15 @@ export function TrainingCalendarPage() {
                     Nada planejado
                   </Typography>
                 ) : (
-                  <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 1 }}>
+                  <Stack spacing={1} sx={{ width: '100%' }}>
                     {dayEntries.map((entry) => (
-                      <EntryChip
-                        key={entry.id}
-                        entry={entry}
-                        isDeloadWeek={isDeload(entry)}
-                        onClick={(event) => setMenuAnchor({ el: event.currentTarget, entry })}
-                      />
+                      <Box key={entry.id} onClick={(e) => e.stopPropagation()}>
+                        <CalendarEventCard
+                          entry={entry}
+                          isDeloadWeek={isDeload(entry)}
+                          onClick={(event) => setMenuAnchor({ el: event.currentTarget, entry })}
+                        />
+                      </Box>
                     ))}
                   </Stack>
                 )}
@@ -368,10 +518,10 @@ export function TrainingCalendarPage() {
                     <AddRoundedIcon sx={{ fontSize: 18 }} />
                   </IconButton>
                 </Box>
-                <Stack spacing={0.5} sx={{ flex: 1 }}>
+                <Stack spacing={0.75} sx={{ flex: 1 }}>
                   {dayEntries.map((entry) => (
                     <Box key={entry.id} onClick={(e) => e.stopPropagation()}>
-                      <EntryChip
+                      <CalendarEventCard
                         entry={entry}
                         isDeloadWeek={isDeload(entry)}
                         onClick={(event) => setMenuAnchor({ el: event.currentTarget, entry })}
@@ -411,9 +561,8 @@ export function TrainingCalendarPage() {
                 <Typography variant="labelSmall">{day.getDate()}</Typography>
                 {dayEntries.slice(0, 2).map((entry) => (
                   <Box key={entry.id} onClick={(e) => e.stopPropagation()}>
-                    <EntryChip
+                    <MonthEventPill
                       entry={entry}
-                      isDeloadWeek={isDeload(entry)}
                       onClick={(event) => setMenuAnchor({ el: event.currentTarget, entry })}
                     />
                   </Box>

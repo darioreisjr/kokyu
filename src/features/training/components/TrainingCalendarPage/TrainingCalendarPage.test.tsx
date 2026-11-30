@@ -43,4 +43,20 @@ describe('TrainingCalendarPage', () => {
     await user.click(screen.getByRole('button', { name: 'Semana' }));
     expect(screen.getByRole('button', { name: 'Semana' })).toHaveAttribute('aria-pressed', 'true');
   });
+
+  it('renders scheduled workout event cards with label and time', async () => {
+    render(<TrainingCalendarPage />);
+
+    expect(await screen.findByText('Pull A')).toBeInTheDocument();
+  });
+
+  it('opens event menu when clicking on a workout card', async () => {
+    const user = userEvent.setup();
+    render(<TrainingCalendarPage />);
+
+    const eventCard = await screen.findByText('Pull A');
+    await user.click(eventCard);
+
+    expect(await screen.findByRole('menuitem', { name: 'Reagendar' })).toBeInTheDocument();
+  });
 });
