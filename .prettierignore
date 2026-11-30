@@ -10,3 +10,7 @@ test-results
 next-env.d.ts
 .claude
 .agents
+.codex
+.gemini
+.mcp.json
+

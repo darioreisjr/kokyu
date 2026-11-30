@@ -22,6 +22,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "ai:sync": "node scripts/ai-sync.mjs",
+    "ai:check": "node scripts/ai-sync.mjs --check",
     "prepare": "node -e \"try{require('husky')}catch(e){process.exit(0)}\" && husky || true"
   },
   "dependencies": {
@@ -47,6 +49,8 @@
     "zod": "4.5.1"
   },
   "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@playwright/test": "1.62.1",
     "@storybook/addon-a11y": "10.5.10",
     "@storybook/addon-docs": "10.5.10",

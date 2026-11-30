@@ -13,7 +13,9 @@ const MOBILE_NOTE = `Nota rápida do celular ${RUN}.`;
 
 /** Next Saturday from "now" (today counts if it's already Saturday) — computed at run time so the test never goes stale. */
 function nextSaturday(): { day: string; month: string; year: string; isCurrentWeek: boolean } {
-  const today = new Date();
+  // Use America/Sao_Paulo so the helper matches Playwright's timezoneId
+  // regardless of what timezone the Node runner runs in (e.g. UTC on CI).
+  const today = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
   const daysUntilSaturday = (6 - today.getDay() + 7) % 7 || 7;
   const target = new Date(today);
   target.setDate(today.getDate() + daysUntilSaturday);
