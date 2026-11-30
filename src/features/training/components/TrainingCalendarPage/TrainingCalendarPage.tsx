@@ -22,15 +22,12 @@ import { addDays, endOfMonth, endOfWeek, startOfMonth, startOfWeek } from 'date-
 import type { MouseEvent } from 'react';
 import { useMemo, useState } from 'react';
 
-import { KokyuButton, KokyuDateField, KokyuEmber, EmptyState } from '@/design-system/components';
+import { KokyuButton, KokyuDateField, KokyuEmber } from '@/design-system/components';
 import { usePreferences } from '@/features/settings/providers/PreferencesProvider';
 import { themePalette } from '@/design-system/theme/useThemePalette';
 import { cardTokens } from '@/design-system/tokens/component';
 
-import {
-  scheduleStatusChipColor,
-  scheduleStatusLabels,
-} from '../../constants/scheduleStatusLabels';
+import { scheduleStatusChipColor } from '../../constants/scheduleStatusLabels';
 import { usePrograms } from '../../hooks/usePrograms';
 import { useScheduleEntries } from '../../hooks/useScheduleEntries';
 import { trainingScheduleService } from '../../services/trainingScheduleService';
@@ -187,28 +184,42 @@ export function TrainingCalendarPage() {
         spacing={1.5}
         sx={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', rowGap: 1 }}
       >
-        <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
-          <IconButton
-            size="small"
-            aria-label="Período anterior"
-            onClick={() =>
-              setReferenceDate((current) => addDays(current, view === 'month' ? -30 : -7))
-            }
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+          <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
+            <IconButton
+              size="small"
+              aria-label="Período anterior"
+              onClick={() =>
+                setReferenceDate((current) => addDays(current, view === 'month' ? -30 : -7))
+              }
+            >
+              <ChevronLeftRoundedIcon />
+            </IconButton>
+            <KokyuButton size="small" variant="text" onClick={() => setReferenceDate(new Date())}>
+              Hoje
+            </KokyuButton>
+            <IconButton
+              size="small"
+              aria-label="Próximo período"
+              onClick={() =>
+                setReferenceDate((current) => addDays(current, view === 'month' ? 30 : 7))
+              }
+            >
+              <ChevronRightRoundedIcon />
+            </IconButton>
+          </Stack>
+          <Typography
+            variant="body2"
+            sx={(innerTheme) => ({
+              color: themePalette(innerTheme).kokyu.text.secondary,
+              display: { xs: 'none', sm: 'inline-block' },
+              ml: 1,
+            })}
           >
-            <ChevronLeftRoundedIcon />
-          </IconButton>
-          <KokyuButton size="small" variant="text" onClick={() => setReferenceDate(new Date())}>
-            Hoje
-          </KokyuButton>
-          <IconButton
-            size="small"
-            aria-label="Próximo período"
-            onClick={() =>
-              setReferenceDate((current) => addDays(current, view === 'month' ? 30 : 7))
-            }
-          >
-            <ChevronRightRoundedIcon />
-          </IconButton>
+            {entries.length === 0
+              ? 'Nenhum treino agendado'
+              : `${entries.length} ${entries.length === 1 ? 'treino agendado' : 'treinos agendados'}`}
+          </Typography>
         </Stack>
         {!isMobile ? (
           <ToggleButtonGroup
@@ -222,20 +233,6 @@ export function TrainingCalendarPage() {
             <ToggleButton value="month">Mês</ToggleButton>
           </ToggleButtonGroup>
         ) : null}
-      </Stack>
-
-      <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', rowGap: 0.5 }} aria-hidden="true">
-        {(Object.keys(scheduleStatusLabels) as (keyof typeof scheduleStatusLabels)[])
-          .filter((key) => key !== 'rescheduled')
-          .map((key) => (
-            <Chip
-              key={key}
-              size="small"
-              label={scheduleStatusLabels[key]}
-              color={scheduleStatusChipColor[key]}
-              variant="outlined"
-            />
-          ))}
       </Stack>
 
       {isMobile ? (
@@ -293,45 +290,95 @@ export function TrainingCalendarPage() {
               <Stack
                 key={dayKey}
                 spacing={1}
+                onClick={() => setScheduleDialog({ open: true, date: day })}
                 sx={(innerTheme) => ({
                   borderRadius: cardTokens.radius,
-                  border: `1px solid ${isToday ? themePalette(innerTheme).kokyu.border.strong : themePalette(innerTheme).kokyu.border.default}`,
+                  border: `1px solid ${
+                    isToday
+                      ? themePalette(innerTheme).kokyu.action.primaryText
+                      : themePalette(innerTheme).kokyu.border.subtle
+                  }`,
+                  backgroundColor: isToday
+                    ? themePalette(innerTheme).kokyu.surface.primary
+                    : 'transparent',
                   padding: 1.5,
-                  minHeight: 140,
+                  minHeight: 150,
+                  cursor: 'pointer',
+                  transition: 'background-color 0.15s ease, border-color 0.15s ease',
+                  '&:hover': {
+                    backgroundColor: themePalette(innerTheme).kokyu.background.subtle,
+                    borderColor: themePalette(innerTheme).kokyu.border.strong,
+                  },
                 })}
               >
-                <Typography variant="labelSmall">
-                  {day.toLocaleDateString('pt-BR', { weekday: 'short' })}
-                </Typography>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                  <Typography
-                    variant="labelMedium"
-                    sx={{
-                      fontFamily: 'var(--font-kokyu-mono)',
-                      fontVariantNumeric: 'tabular-nums',
+                <Box
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+                    <Typography
+                      variant="labelSmall"
+                      sx={(innerTheme) => ({
+                        color: isToday
+                          ? themePalette(innerTheme).kokyu.action.primaryText
+                          : themePalette(innerTheme).kokyu.text.secondary,
+                        fontWeight: isToday ? 600 : 500,
+                        textTransform: 'capitalize',
+                      })}
+                    >
+                      {day.toLocaleDateString('pt-BR', { weekday: 'short' })}
+                    </Typography>
+                    <Typography
+                      variant="labelMedium"
+                      sx={(innerTheme) => ({
+                        fontFamily: 'var(--font-kokyu-mono)',
+                        fontVariantNumeric: 'tabular-nums',
+                        fontWeight: isToday ? 700 : 500,
+                        color: isToday
+                          ? themePalette(innerTheme).kokyu.action.primaryText
+                          : themePalette(innerTheme).kokyu.text.primary,
+                      })}
+                    >
+                      {day.getDate()}
+                    </Typography>
+                    {isToday ? <KokyuEmber size={6} /> : null}
+                  </Box>
+                  <IconButton
+                    size="small"
+                    aria-label={`Planejar treino em ${dayKey}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setScheduleDialog({ open: true, date: day });
                     }}
+                    sx={(innerTheme) => ({
+                      padding: 0.25,
+                      color: themePalette(innerTheme).kokyu.text.secondary,
+                      opacity: { xs: 1, sm: 0 },
+                      transition: 'opacity 0.15s ease-in-out',
+                      '.MuiStack-root:hover &': { opacity: 1 },
+                      '&:hover': {
+                        color: themePalette(innerTheme).kokyu.action.primaryText,
+                        backgroundColor: themePalette(innerTheme).kokyu.background.paper,
+                      },
+                    })}
                   >
-                    {day.getDate()}
-                  </Typography>
-                  {isToday ? <KokyuEmber size={6} /> : null}
+                    <AddRoundedIcon sx={{ fontSize: 18 }} />
+                  </IconButton>
                 </Box>
-                <Stack spacing={0.5}>
+                <Stack spacing={0.5} sx={{ flex: 1 }}>
                   {dayEntries.map((entry) => (
-                    <EntryChip
-                      key={entry.id}
-                      entry={entry}
-                      isDeloadWeek={isDeload(entry)}
-                      onClick={(event) => setMenuAnchor({ el: event.currentTarget, entry })}
-                    />
+                    <Box key={entry.id} onClick={(e) => e.stopPropagation()}>
+                      <EntryChip
+                        entry={entry}
+                        isDeloadWeek={isDeload(entry)}
+                        onClick={(event) => setMenuAnchor({ el: event.currentTarget, entry })}
+                      />
+                    </Box>
                   ))}
                 </Stack>
-                <IconButton
-                  size="small"
-                  aria-label={`Planejar treino em ${dayKey}`}
-                  onClick={() => setScheduleDialog({ open: true, date: day })}
-                >
-                  <AddRoundedIcon fontSize="small" />
-                </IconButton>
               </Stack>
             );
           })}
@@ -346,22 +393,30 @@ export function TrainingCalendarPage() {
               <Stack
                 key={dayKey}
                 spacing={0.5}
+                onClick={() => setScheduleDialog({ open: true, date: day })}
                 sx={(innerTheme) => ({
                   borderRadius: cardTokens.radius,
                   border: `1px solid ${themePalette(innerTheme).kokyu.border.subtle}`,
                   padding: 1,
                   minHeight: 96,
                   opacity: isCurrentMonth ? 1 : 0.4,
+                  cursor: 'pointer',
+                  transition: 'background-color 0.15s ease, border-color 0.15s ease',
+                  '&:hover': {
+                    backgroundColor: themePalette(innerTheme).kokyu.background.subtle,
+                    borderColor: themePalette(innerTheme).kokyu.border.strong,
+                  },
                 })}
               >
                 <Typography variant="labelSmall">{day.getDate()}</Typography>
                 {dayEntries.slice(0, 2).map((entry) => (
-                  <EntryChip
-                    key={entry.id}
-                    entry={entry}
-                    isDeloadWeek={isDeload(entry)}
-                    onClick={(event) => setMenuAnchor({ el: event.currentTarget, entry })}
-                  />
+                  <Box key={entry.id} onClick={(e) => e.stopPropagation()}>
+                    <EntryChip
+                      entry={entry}
+                      isDeloadWeek={isDeload(entry)}
+                      onClick={(event) => setMenuAnchor({ el: event.currentTarget, entry })}
+                    />
+                  </Box>
                 ))}
                 {dayEntries.length > 2 ? (
                   <Typography
@@ -376,8 +431,6 @@ export function TrainingCalendarPage() {
           })}
         </Box>
       )}
-
-      {entries.length === 0 ? <EmptyState title="Nada planejado neste período." /> : null}
 
       <Menu anchorEl={menuAnchor?.el} open={Boolean(menuAnchor)} onClose={closeMenu}>
         <MenuItem onClick={handleStartReschedule}>Reagendar</MenuItem>
