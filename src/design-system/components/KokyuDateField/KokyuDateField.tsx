@@ -49,6 +49,11 @@ export function KokyuDateField({
           onBlur,
           error,
           helperText,
+          slotProps: {
+            inputLabel: {
+              shrink: true,
+            },
+          },
         },
       }}
     />

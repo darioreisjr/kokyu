@@ -7,6 +7,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { authText } from '../constants/authText';
 import { createAccountSchema, type CreateAccountFormValues } from '../schemas/createAccountSchema';
 import { createAccountService, mapFormDataToPayload } from '../services/createAccountService';
+import type { CreateAccountErrorReason } from '../types/createAccount.types';
 import { useUsernameAvailability } from './useUsernameAvailability';
 
 export interface UseCreateAccountFormResult {
@@ -14,6 +15,7 @@ export interface UseCreateAccountFormResult {
   isSubmitting: boolean;
   isSuccess: boolean;
   submitError: string | null;
+  submitErrorReason: CreateAccountErrorReason | null;
   usernameAvailability: ReturnType<typeof useUsernameAvailability>;
   onSubmit: () => void;
   onCaptchaVerify: (token: string) => void;
@@ -41,16 +43,18 @@ export function useCreateAccountForm(): UseCreateAccountFormResult {
     mode: 'onBlur',
   });
 
-  const username = useWatch({ control: form.control, name: 'username' });
+  const username = useWatch({ control: form.control, name: 'username' }) ?? '';
   const usernameAvailability = useUsernameAvailability(username);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitErrorReason, setSubmitErrorReason] = useState<CreateAccountErrorReason | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 
   const onSubmit = form.handleSubmit(async (values) => {
     setSubmitError(null);
+    setSubmitErrorReason(null);
 
     if (usernameAvailability === 'unavailable') {
       form.setError('username', { message: authText.username.unavailable });
@@ -64,7 +68,15 @@ export function useCreateAccountForm(): UseCreateAccountFormResult {
       if (result.success) {
         setIsSuccess(true);
       } else {
+        if (result.reason === 'email_already_exists') {
+          form.setError('email', {
+            type: 'manual',
+            message: authText.createAccount.emailAlreadyExistsError,
+          });
+          form.setFocus('email');
+        }
         setSubmitError(result.error || authText.createAccount.genericError);
+        setSubmitErrorReason(result.reason ?? 'generic');
       }
     } finally {
       setIsSubmitting(false);
@@ -76,6 +88,7 @@ export function useCreateAccountForm(): UseCreateAccountFormResult {
     isSubmitting,
     isSuccess,
     submitError,
+    submitErrorReason,
     usernameAvailability,
     onSubmit,
     onCaptchaVerify: setCaptchaToken,

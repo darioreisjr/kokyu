@@ -39,6 +39,7 @@ export function ResetPasswordForm({ hasValidSession }: ResetPasswordFormProps) {
     },
     isSubmitting,
     isSuccess,
+    isFormFilled,
     submitError,
     onSubmit,
   } = useResetPasswordForm();
@@ -138,6 +139,7 @@ export function ResetPasswordForm({ hasValidSession }: ResetPasswordFormProps) {
         type="submit"
         size="large"
         fullWidth
+        disabled={!isFormFilled || isSubmitting}
         loading={isSubmitting}
         loadingLabel={text.submitLoading}
       >

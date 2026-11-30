@@ -83,8 +83,25 @@ const supabaseCreateAccountService: CreateAccountService = {
       },
     });
 
+    const isEmailAlreadyExists =
+      error?.code === 'user_already_exists' ||
+      error?.status === 422 ||
+      (typeof error?.message === 'string' &&
+        /already registered|already exists/i.test(error.message)) ||
+      (Boolean(data?.user) &&
+        Array.isArray(data.user?.identities) &&
+        data.user.identities.length === 0);
+
+    if (isEmailAlreadyExists) {
+      return {
+        success: false,
+        error: authText.createAccount.emailAlreadyExistsError,
+        reason: 'email_already_exists',
+      };
+    }
+
     if (error || !data.user) {
-      return { success: false, error: authText.createAccount.genericError };
+      return { success: false, error: authText.createAccount.genericError, reason: 'generic' };
     }
 
     return {

@@ -37,15 +37,18 @@ describe('ResetPasswordForm', () => {
     expect(screen.getByLabelText('Confirmar nova senha')).toBeInTheDocument();
   });
 
-  it('requires both password fields', async () => {
+  it('disables the submit button while either password field is empty, and enables it once both are filled', async () => {
     const user = userEvent.setup();
     render(<ResetPasswordForm hasValidSession />);
 
-    await user.click(screen.getByRole('button', { name: 'Salvar nova senha' }));
+    const submitButton = screen.getByRole('button', { name: 'Salvar nova senha' });
+    expect(submitButton).toBeDisabled();
 
-    expect(await screen.findByText('Informe sua nova senha')).toBeInTheDocument();
-    expect(screen.getByText('Confirme sua nova senha')).toBeInTheDocument();
-    expect(mockedUpdatePassword).not.toHaveBeenCalled();
+    await user.type(screen.getByLabelText('Nova senha'), VALID_PASSWORD);
+    expect(submitButton).toBeDisabled();
+
+    await user.type(screen.getByLabelText('Confirmar nova senha'), VALID_PASSWORD);
+    expect(submitButton).toBeEnabled();
   });
 
   it('rejects a mismatched confirmation', async () => {
@@ -87,5 +90,24 @@ describe('ResetPasswordForm', () => {
     expect(
       await screen.findByText('Não foi possível redefinir sua senha. Tente novamente.'),
     ).toBeInTheDocument();
+  });
+
+  it('surfaces a specific error only on the password field without a duplicate banner when the new password is the same as the current password', async () => {
+    mockedUpdatePassword.mockResolvedValueOnce({
+      success: false,
+      error: 'A nova senha deve ser diferente da senha atual.',
+      reason: 'same_password',
+    });
+    const user = userEvent.setup();
+    render(<ResetPasswordForm hasValidSession />);
+
+    await user.type(screen.getByLabelText('Nova senha'), VALID_PASSWORD);
+    await user.type(screen.getByLabelText('Confirmar nova senha'), VALID_PASSWORD);
+    await user.click(screen.getByRole('button', { name: 'Salvar nova senha' }));
+
+    expect(
+      await screen.findByText('A nova senha deve ser diferente da senha atual.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 });

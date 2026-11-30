@@ -2,7 +2,10 @@ export interface PasswordRecoveryRequest {
   email: string;
 }
 
-export type PasswordRecoveryResult = { success: true } | { success: false; error: string };
+export type PasswordRecoveryErrorReason = 'same_password' | 'generic';
+
+export type PasswordRecoveryResult =
+  { success: true } | { success: false; error: string; reason?: PasswordRecoveryErrorReason };
 
 /**
  * Contract for the recovery-request call (send email) and the

@@ -31,8 +31,11 @@ export interface CreateAccountUser {
   username: string;
 }
 
+export type CreateAccountErrorReason = 'email_already_exists' | 'generic';
+
 export type CreateAccountResult =
-  { success: true; user: CreateAccountUser } | { success: false; error: string };
+  | { success: true; user: CreateAccountUser }
+  | { success: false; error: string; reason?: CreateAccountErrorReason };
 
 export type UsernameAvailability =
   | 'idle'
