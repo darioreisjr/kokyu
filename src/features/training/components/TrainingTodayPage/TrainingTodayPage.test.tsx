@@ -78,4 +78,19 @@ describe('TrainingTodayPage', () => {
     expect(screen.getAllByText('Legs A').length).toBeGreaterThan(0);
     expect(screen.queryByText('Pull A')).not.toBeInTheDocument();
   });
+
+  it('renders the hero card with muscle groups, exercise preview chips and detail link', async () => {
+    renderToday();
+    await waitFor(() => expect(screen.getByText('Treino de hoje')).toBeInTheDocument());
+
+    expect(screen.getByText('Pull A')).toBeInTheDocument();
+    expect(screen.getByText('Costas')).toBeInTheDocument();
+    expect(screen.getByText('Bíceps')).toBeInTheDocument();
+    expect(screen.getByText('Exercícios previstos:')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver detalhes' })).toHaveAttribute(
+      'href',
+      '/app/treinamento/treinos/routine-pull-a',
+    );
+    expect(screen.getByRole('button', { name: 'Fazer treino livre' })).toBeInTheDocument();
+  });
 });
