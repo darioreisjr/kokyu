@@ -23,8 +23,6 @@ export const onboardingText = {
   cityLabel: 'Cidade',
   submit: 'Continuar',
   submitLoading: 'Concluindo',
-  skipToApp: 'Pular por enquanto',
-  alreadyCompletedIdentity: 'Conta configurada como',
   genericError: 'Não foi possível concluir seu perfil. Tente novamente.',
   usernameTakenOnSubmit: 'Este username acabou de ser usado por outra pessoa. Escolha outro.',
 } as const;
