@@ -88,8 +88,13 @@ Desktop.ini
 $RECYCLE.BIN/
 
 # AI tool cache & state
-/.claude
-/.gemini
+/.claude/settings.local.json
+/.claude/*.lock
+/.gemini/tmp/
+/.codex/*
+!/.codex/agents
+!/.codex/config.toml
+!/.codex/hooks.json
 /.cursor
 .aider*
 
