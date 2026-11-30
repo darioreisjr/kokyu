@@ -153,7 +153,7 @@ versionado, try/catch, fallback silencioso) até que `finishWorkout` a grave de 
 `TrainingPreferences` vive inteiramente dentro de `features/training` — não foi adicionada ao
 `UserPreferences` global de `features/settings`, porque unidade de peso/anilhas/fórmula de 1RM são
 específicas do domínio de treino, diferente de `routine` (o ritmo diário genérico) que já existe
-em `UserPreferences`. `TrainingPreferencesDialog` é acessível pelo ícone de engrenagem em
+em `UserPreferences`. `TrainingPreferencesDrawer` é acessível pelo ícone de engrenagem em
 `TrainingTodayPage`; `Configurações → Geral` tem um atalho ("Abrir Treinamento") em vez de duplicar
 a UI — `features/settings` não pode importar `features/training` (regra de dependência do
 projeto), então um link simples é o único caminho.

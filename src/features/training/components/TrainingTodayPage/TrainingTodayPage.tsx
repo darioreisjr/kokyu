@@ -27,7 +27,7 @@ import { toDateKey } from '../../utils/dateHelpers';
 import { formatDurationMinutes } from '../../utils/trainingFormatting';
 import { ActiveSessionBanner } from '../ActiveSessionBanner/ActiveSessionBanner';
 import { ActiveSessionConflictDialog } from '../ActiveSessionConflictDialog/ActiveSessionConflictDialog';
-import { TrainingPreferencesDialog } from '../TrainingPreferencesDialog/TrainingPreferencesDialog';
+import { TrainingPreferencesDrawer } from '../TrainingPreferencesDrawer/TrainingPreferencesDrawer';
 
 export function TrainingTodayPage() {
   const [today] = useState(() => new Date());
@@ -229,7 +229,7 @@ export function TrainingTodayPage() {
         onDiscardAndStartNew={startWorkout.resolveDiscardAndStartNew}
         onCancel={startWorkout.cancelConflict}
       />
-      <TrainingPreferencesDialog open={preferencesOpen} onClose={() => setPreferencesOpen(false)} />
+      <TrainingPreferencesDrawer open={preferencesOpen} onClose={() => setPreferencesOpen(false)} />
     </Stack>
   );
 }
