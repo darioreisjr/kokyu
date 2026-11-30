@@ -1,0 +1,17 @@
+{
+  "claude": {
+    "permissions": {
+      "deny": [
+        "Read(./.env)",
+        "Read(./.env.*)",
+        "Read(./e2e/.auth/**)",
+        "Read(./tests/e2e/.auth/**)",
+        "Read(**/*.pem)",
+        "Read(**/*.key)",
+        "Read(**/credentials.json)",
+        "Read(**/client_secret*.json)"
+      ]
+    }
+  },
+  "gemini": {}
+}

@@ -7,7 +7,9 @@ skipUnlessSectionEnabled('nutricao', 'Nutrição');
 
 /** Next Wednesday from "now" (today counts if it's already Wednesday) — computed at run time so the test never goes stale. */
 function nextWednesday(): { day: string; month: string; year: string; isCurrentWeek: boolean } {
-  const today = new Date();
+  // Use America/Sao_Paulo so the helper matches Playwright's timezoneId
+  // regardless of what timezone the Node runner runs in (e.g. UTC on CI).
+  const today = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
   const daysUntilWednesday = (3 - today.getDay() + 7) % 7;
   const target = new Date(today);
   target.setDate(today.getDate() + daysUntilWednesday);

@@ -8,50 +8,113 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+# Kokyu: instruções para agentes
+
+Fonte canônica de instruções para Claude Code, Codex CLI, Gemini CLI e Antigravity CLI. `CLAUDE.md` e `GEMINI.md` importam este arquivo. Mantenha abaixo de 200 linhas: detalhe vai para skills e documentos.
+
+## Visão
+
+Kokyu é uma central pessoal para gerenciar a vida cotidiana (missões, hábitos, treino, nutrição, tempo livre, metas, ritmo diário). Este repositório é exclusivo do frontend (Next.js 16 + React 19 + MUI 9). O backend fica em `kokyu-sam`. Trabalho realizado por desenvolvedor solo. Fora do escopo: backend, infraestrutura e deploy.
+
+## Leia antes de qualquer tarefa
+
+| Documento               | Para quê                                        |
+| ----------------------- | ----------------------------------------------- |
+| `README.md`             | Visão geral, stack e comandos                   |
+| `docs/architecture.md`  | Arquitetura de features e regras de dependência |
+| `docs/design-system.md` | Tokens, temas e componentes de UI               |
+| `perf-audit/report.md`  | Limites de qualidade e orçamento de bundle      |
+| `docs/<feature>.md`     | Regras do domínio da feature tocada             |
+
+Se um documento contradiz o código, pare e avise o autor. Não escolha um dos dois em silêncio.
+
+## Estrutura
+
+```
+src/app/            # Composição e rotas (Next.js App Router). Não contém regra de negócio
+src/features/       # Módulos de domínio isolados (UI e lógica de cada feature)
+src/design-system/  # Kokyu Design System: tokens, tema e componentes visuais base
+src/shared/         # Domínios e motores compartilhados puros (ex.: scheduling)
+src/lib/            # Utilitários globais (api, validação zod, supabase)
+```
+
+## Comandos
+
+| Comando                                | O que faz                                           |
+| -------------------------------------- | --------------------------------------------------- |
+| `pnpm install`                         | Instala dependências                                |
+| `pnpm dev`                             | Inicia o servidor de desenvolvimento na porta 3001  |
+| `pnpm check`                           | Roda lint, typecheck e testes unitários juntos      |
+| `pnpm test` / `pnpm test:e2e`          | Testes unitários (Vitest) / testes E2E (Playwright) |
+| `node scripts/ai-sync.mjs` / `--check` | Gera ou confere as configurações dos agentes        |
+
+## Regras de fronteira
+
+1. `src/app/` apenas compõe e roteia; lógica de negócio vive em `src/features/`.
+2. Uma feature nunca importa diretamente de outra feature. Compartilhamento sobe para `design-system` ou `shared`.
+3. `design-system` nunca importa de `features/` nem de `app/`.
+4. Cores, tipografia e espaçamento somente por tokens do Design System; nunca valores hexadecimais literais soltos.
+5. MUI sempre importado por caminho (`@mui/material/Button`), nunca do pacote raiz.
+6. Validação de schema com Zod apenas via `import * as z from '@/lib/validation/zod'`.
+7. Animações com `framer-motion` usando `m.*` dentro de `<LazyMotion features={domAnimation}>`.
+8. Não quebrar orçamento de bundle (`perf-audit/bundle-budget.json`).
+
 ## Performance
 
 Rules from Vercel's `react-best-practices` that apply to this codebase (Next.js 16 App Router + Turbopack, React 19, no React Compiler, MUI 9). The audit that produced them, with measurements, is in `perf-audit/` (`baseline.md`, `findings.md`, `report.md`).
 
-**Waterfalls (highest impact)**
+- **Waterfalls:** Async independente roda com `Promise.all`. Nunca usar `await` dentro de loop sobre itens independentes.
+- **Bundle:** `"sideEffects": ["*.css"]`. Heavy UI com `next/dynamic` + `ssr: false` e preload.
+- **Data fetching:** Leituras de Tempo Livre via `useLeisureSWR`; mutações via `leisureApiFetch`.
+- **Re-renders:** Sem `useMemo`/`useCallback` desnecessários; estado derivado durante render; sem `useEffect` que só chama `setState`. Listeners globais com `useEffectEvent`.
+- **First paint:** Layout determinístico na primeira pintura; skeletons com mesma altura do conteúdo; fontes auto-hospedadas.
+- **Storage:** Acessos a `localStorage`/`sessionStorage` protegidos com try/catch e payloads versionados.
+- **JavaScript:** Nunca ordenar arrays in-place (use `[...arr].sort()`); checagens em loop com `Set`/`Map`.
 
-- Independent async work runs concurrently: `Promise.all`, or start the promise early and `await` it where it's used (see `src/app/app/layout.tsx`, where the feature flags start before `/me`).
-- Never `await` inside a loop over independent items (dates, ids): map to promises and `Promise.all` (see `weeklyPlanningService`).
-- Writes that must happen in order (scheduling a program, moving items) stay sequential.
+## Fluxo de trabalho
 
-**Bundle**
+Explorar, planejar, aprovação humana, implementar, revisar. Nenhuma ferramenta implementa sem plano aprovado.
 
-- `package.json` declares `"sideEffects": ["*.css"]`. That is what lets Turbopack drop unused re-exports from our barrels (`@/design-system/components`, `@/features/*`). Never import a module only for its side effects (other than CSS); if one ever has to, add it to that list.
-- MUI is imported by path (`@mui/material/Button`), never from a package root. ESLint enforces it (`no-restricted-imports`).
-- `date-fns` from the root is fine (Next optimizes it automatically).
-- Validation schemas use zod/mini through `import * as z from '@/lib/validation/zod'` (functional API: `z.optional(x)`, `x.check(z.minLength(1, msg))`, `z.catch(x, v)`). That module sets the default English messages; never import `zod` directly (ESLint enforces it), and never re-export a whole `* as` namespace object from a module — bundlers then keep all of it (that is how every zod locale ended up in each form route).
-- Animations import from `framer-motion` (not `motion/react`, which keeps the full `motion` component in the bundle no matter what you import) and use `m.*` inside `<LazyMotion features={domAnimation}>`, wrapping the outermost animated element in the component (see `Sidebar`). The app uses no `layout`/`drag`, so `domAnimation` is enough. ESLint blocks `motion/*` and the full `motion` component.
-- Heavy UI that only appears after a user action (dialogs with heavy deps, editors) loads with `next/dynamic` + `ssr: false` and a preload (idle or on intent). Pattern: `src/features/profile/components/AvatarCropDialog/LazyAvatarCropDialog.tsx`.
-- CI fails if client JS grows more than 5% over `perf-audit/bundle-budget.json` (`node perf-audit/measure-bundle.mjs --budget perf-audit/bundle-budget.json`). If growth is intended, update the budget in the same PR and say why.
+1. **Explorar:** o `discovery-analyst` lê os documentos e o código e aponta lacunas.
+2. **Planejar:** o `architect` entrega plano em etapas pequenas, cada uma com o comando que prova que funcionou. Não edita código.
+3. **Aprovação humana:** o autor aprova o plano. Sem aprovação explícita, pare.
+4. **Implementar:** o `implementer` executa só o plano aprovado. Mudança de escopo volta ao passo 2.
+5. **Revisar:** `code-reviewer`, `security-reviewer`, `a11y-perf-reviewer` e `design-system-guardian`.
 
-**Data fetching**
+Antigravity CLI (`agy`) é a ferramenta principal; Claude Code, Codex e Gemini revisam e dão segunda opinião.
 
-- Tempo Livre reads go through SWR via `useLeisureSWR` (`src/features/leisure/hooks/leisureSwr.ts`): shared cache keys, no focus/reconnect revalidation. Writes go through `leisureApiFetch`, which invalidates every cached Tempo Livre read (a version that is part of each key), so nothing from before a write is shown again. A new Tempo Livre read uses `useLeisureSWR` with a `leisureKeys` entry; a new write uses `leisureApiFetch`.
+## Branches e publicação
 
-**Re-renders and effects**
+Branch base `develop`. Tarefas em `tipo/descricao-curta` saindo da `develop`. PRs abertos contra a `develop`. A branch `main` é produção e só recebe releases via PR vindo da `develop`. Push, merge e publicação apenas a pedido do autor. Detalhes na skill `commits`.
 
-- No manual `useMemo`/`useCallback`/`memo` by default: only for expensive work or a proven re-render. Never memoize a simple primitive expression.
-- Non-primitive default props that feed memo or effect deps are module constants, not inline `= []`/`= {}`.
-- Derive state during render; no `useEffect` that only calls `setState` (lint enforces `react-hooks/set-state-in-effect`).
-- Window/document listeners subscribe once: handlers go through `useEffectEvent` and stay out of the dependency array (see `useScheduleShortcuts`).
-- `useState(() => expensive())` for initial values computed from dates, storage or data.
-- Never define components inside components (`react/no-unstable-nested-components` is an error), and `react-hooks/exhaustive-deps` is an error.
+## Definição de pronto
 
-**First paint**
+- Plano aprovado seguido rigorosamente, sem escopo extra.
+- `pnpm check` e `node scripts/ai-sync.mjs --check` passam com zero erros.
+- Regras de fronteira e performance respeitadas.
+- Documentação atualizada onde o comportamento mudou.
+- `README.md` revisado antes de todo push (skill `commits`).
+- Commit no padrão Conventional Commits em pt-BR, sem coautor nem assinatura de IA (skill `commits`).
 
-- Anything that depends on client-only state and changes layout must be right on the first paint: reserve space for late widgets (see `Turnstile`), and apply saved preferences from the inline boot script in `src/app/layout.tsx` (`getPreferencesBootScript`). A new CSS-driven preference attribute goes into that script too. Accent/contrast colors reach the first paint through `getPreferenceColorOverridesCss` (generated from `createKokyuTheme`, keyed on `data-kokyu-accent`/`-contrast`); a new accent or contrast mode is picked up automatically, but keep `createKokyuTheme` on `cssVariables`.
-- Skeletons have the same height as the content they stand in for (size them from an invisible copy of the real content, see `HomeNowCard`), so sections below don't jump when data arrives.
-- Fonts are self-hosted (`src/design-system/theme/fonts.css` + `public/fonts`), not `next/font/google`: the build must not depend on downloading from Google Fonts. To change families or weights, regenerate both files from a `next/font/google` build instead of editing them by hand.
+## Nunca
 
-**Browser storage**
+- Inventar conteúdo sobre pessoas, clientes, resultados ou números.
+- Instalar dependência sem justificativa aprovada no plano.
+- Escrever segredo em arquivo versionado. Segredos apenas por variável de ambiente; nomes em `.env.example`.
+- Editar à mão arquivos gerados (`.claude/`, `.codex/`, `.gemini/`, `.agents/agents/`, `.mcp.json` etc.).
+- Pôr coautor ou assinatura de IA em commits (`Co-Authored-By`, "Generated with", 🤖).
+- Fazer push, merge de PR ou publicação sem o autor pedir explicitamente.
+- Usar `--no-verify` para pular hooks do Git.
 
-- Every `localStorage`/`sessionStorage` access is wrapped in try/catch. New stores use a versioned payload (`{ version, data }`) like `preferencesStorage`. Changing an existing key or format migrates the old one on first read instead of dropping it (see `focusStorage`).
+## Setup dos agentes
 
-**JavaScript**
+| O quê      | Fonte (edite aqui)               | Gerado por `scripts/ai-sync.mjs`                                                            |
+| ---------- | -------------------------------- | ------------------------------------------------------------------------------------------- |
+| Instruções | `AGENTS.md`                      | `CLAUDE.md` e `GEMINI.md` da raiz                                                           |
+| Skills     | `.agents/skills/<nome>/SKILL.md` | `.claude/skills/`                                                                           |
+| Subagentes | `docs/ai-setup/agents.md`        | `.claude/agents/`, `.codex/agents/`, `.gemini/agents/`, `.agents/agents/`                   |
+| MCP        | `docs/ai-setup/mcp.json`         | `.mcp.json`, `.codex/config.toml`, `.gemini/settings.json`, `.agents/mcp_config.json`       |
+| Hooks      | `docs/ai-setup/hooks.json`       | `.claude/settings.json`, `.codex/hooks.json`, `.gemini/settings.json`, `.agents/hooks.json` |
+| Extras     | `docs/ai-setup/settings.json`    | `.claude/settings.json`, `.gemini/settings.json`                                            |
 
-- Never sort props, state or a store's array in place: sort a copy (`[...arr].sort()`). `toSorted()` isn't available in every browser Next 16 targets (Firefox 111–114), and nothing polyfills it.
-- Membership checks inside loops use a `Set`/`Map`.
+Depois de editar qualquer fonte, rode `node scripts/ai-sync.mjs` e abra uma sessão nova.
