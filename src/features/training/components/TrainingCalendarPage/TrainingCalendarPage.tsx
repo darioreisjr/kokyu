@@ -206,6 +206,37 @@ function MonthEventPill({
   );
 }
 
+function capitalize(str: string): string {
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+function formatPeriodLabel(daysInView: Date[], view: CalendarView, referenceDate: Date): string {
+  if (view === 'month') {
+    const raw = referenceDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+    return capitalize(raw);
+  }
+
+  if (daysInView.length === 0) return '';
+  const first = daysInView[0]!;
+  const last = daysInView[daysInView.length - 1]!;
+
+  const firstMonth = first.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
+  const lastMonth = last.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
+  const firstYear = first.getFullYear();
+  const lastYear = last.getFullYear();
+
+  if (first.getMonth() === last.getMonth() && firstYear === lastYear) {
+    const raw = first.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+    return capitalize(raw);
+  }
+
+  if (firstYear === lastYear) {
+    return `${capitalize(firstMonth)} – ${capitalize(lastMonth)} de ${firstYear}`;
+  }
+
+  return `${capitalize(firstMonth)} ${firstYear} – ${capitalize(lastMonth)} ${lastYear}`;
+}
+
 export function TrainingCalendarPage() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -301,6 +332,11 @@ export function TrainingCalendarPage() {
     return days;
   }, [range]);
 
+  const periodLabel = useMemo(
+    () => formatPeriodLabel(daysInView, view, referenceDate),
+    [daysInView, view, referenceDate],
+  );
+
   return (
     <Stack spacing={3}>
       <Stack
@@ -329,11 +365,20 @@ export function TrainingCalendarPage() {
       </Stack>
 
       <Stack
-        direction="row"
-        spacing={1.5}
-        sx={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', rowGap: 1 }}
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={2}
+        sx={{
+          alignItems: { sm: 'center' },
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          rowGap: 1.5,
+        }}
       >
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+        <Stack
+          direction="row"
+          spacing={1.5}
+          sx={{ alignItems: 'center', flexWrap: 'wrap', rowGap: 1 }}
+        >
           <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
             <IconButton
               size="small"
@@ -357,14 +402,27 @@ export function TrainingCalendarPage() {
               <ChevronRightRoundedIcon />
             </IconButton>
           </Stack>
+
+          <Typography
+            variant="h3"
+            component="h2"
+            sx={(innerTheme) => ({
+              fontSize: { xs: '1.125rem', sm: '1.25rem' },
+              fontWeight: 600,
+              color: themePalette(innerTheme).kokyu.text.primary,
+            })}
+          >
+            {periodLabel}
+          </Typography>
+
           <Typography
             variant="body2"
             sx={(innerTheme) => ({
               color: themePalette(innerTheme).kokyu.text.secondary,
-              display: { xs: 'none', sm: 'inline-block' },
-              ml: 1,
+              display: { xs: 'none', md: 'inline-block' },
             })}
           >
+            ·{' '}
             {entries.length === 0
               ? 'Nenhum treino agendado'
               : `${entries.length} ${entries.length === 1 ? 'treino agendado' : 'treinos agendados'}`}
@@ -534,51 +592,93 @@ export function TrainingCalendarPage() {
           })}
         </Box>
       ) : (
-        <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 1 }}>
-          {daysInView.map((day) => {
-            const dayKey = toDateKey(day);
-            const dayEntries = entriesByDate.get(dayKey) ?? [];
-            const isCurrentMonth = day.getMonth() === referenceDate.getMonth();
-            return (
-              <Stack
-                key={dayKey}
-                spacing={0.5}
-                onClick={() => setScheduleDialog({ open: true, date: day })}
+        <Stack spacing={1}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 1 }}>
+            {daysInView.slice(0, 7).map((day) => (
+              <Typography
+                key={day.toISOString()}
+                variant="labelSmall"
                 sx={(innerTheme) => ({
-                  borderRadius: cardTokens.radius,
-                  border: `1px solid ${themePalette(innerTheme).kokyu.border.subtle}`,
-                  padding: 1,
-                  minHeight: 96,
-                  opacity: isCurrentMonth ? 1 : 0.4,
-                  cursor: 'pointer',
-                  transition: 'background-color 0.15s ease, border-color 0.15s ease',
-                  '&:hover': {
-                    backgroundColor: themePalette(innerTheme).kokyu.background.subtle,
-                    borderColor: themePalette(innerTheme).kokyu.border.strong,
-                  },
+                  color: themePalette(innerTheme).kokyu.text.secondary,
+                  fontWeight: 600,
+                  textAlign: 'center',
+                  textTransform: 'capitalize',
+                  py: 0.5,
                 })}
               >
-                <Typography variant="labelSmall">{day.getDate()}</Typography>
-                {dayEntries.slice(0, 2).map((entry) => (
-                  <Box key={entry.id} onClick={(e) => e.stopPropagation()}>
-                    <MonthEventPill
-                      entry={entry}
-                      onClick={(event) => setMenuAnchor({ el: event.currentTarget, entry })}
-                    />
+                {day.toLocaleDateString('pt-BR', { weekday: 'short' })}
+              </Typography>
+            ))}
+          </Box>
+          <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 1 }}>
+            {daysInView.map((day) => {
+              const dayKey = toDateKey(day);
+              const dayEntries = entriesByDate.get(dayKey) ?? [];
+              const isCurrentMonth = day.getMonth() === referenceDate.getMonth();
+              const isToday = dayKey === toDateKey(new Date());
+              return (
+                <Stack
+                  key={dayKey}
+                  spacing={0.5}
+                  onClick={() => setScheduleDialog({ open: true, date: day })}
+                  sx={(innerTheme) => ({
+                    borderRadius: cardTokens.radius,
+                    border: `1px solid ${
+                      isToday
+                        ? themePalette(innerTheme).kokyu.action.primaryText
+                        : themePalette(innerTheme).kokyu.border.subtle
+                    }`,
+                    backgroundColor: isToday
+                      ? themePalette(innerTheme).kokyu.surface.primary
+                      : 'transparent',
+                    padding: 1,
+                    minHeight: 96,
+                    opacity: isCurrentMonth ? 1 : 0.4,
+                    cursor: 'pointer',
+                    transition: 'background-color 0.15s ease, border-color 0.15s ease',
+                    '&:hover': {
+                      backgroundColor: themePalette(innerTheme).kokyu.background.subtle,
+                      borderColor: themePalette(innerTheme).kokyu.border.strong,
+                    },
+                  })}
+                >
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                    <Typography
+                      variant="labelSmall"
+                      sx={(innerTheme) => ({
+                        fontWeight: isToday ? 700 : 500,
+                        color: isToday
+                          ? themePalette(innerTheme).kokyu.action.primaryText
+                          : 'inherit',
+                      })}
+                    >
+                      {day.getDate()}
+                    </Typography>
+                    {isToday ? <KokyuEmber size={5} /> : null}
                   </Box>
-                ))}
-                {dayEntries.length > 2 ? (
-                  <Typography
-                    variant="labelSmall"
-                    sx={(innerTheme) => ({ color: themePalette(innerTheme).kokyu.text.secondary })}
-                  >
-                    +{dayEntries.length - 2} mais
-                  </Typography>
-                ) : null}
-              </Stack>
-            );
-          })}
-        </Box>
+                  {dayEntries.slice(0, 2).map((entry) => (
+                    <Box key={entry.id} onClick={(e) => e.stopPropagation()}>
+                      <MonthEventPill
+                        entry={entry}
+                        onClick={(event) => setMenuAnchor({ el: event.currentTarget, entry })}
+                      />
+                    </Box>
+                  ))}
+                  {dayEntries.length > 2 ? (
+                    <Typography
+                      variant="labelSmall"
+                      sx={(innerTheme) => ({
+                        color: themePalette(innerTheme).kokyu.text.secondary,
+                      })}
+                    >
+                      +{dayEntries.length - 2} mais
+                    </Typography>
+                  ) : null}
+                </Stack>
+              );
+            })}
+          </Box>
+        </Stack>
       )}
 
       <Menu anchorEl={menuAnchor?.el} open={Boolean(menuAnchor)} onClose={closeMenu}>

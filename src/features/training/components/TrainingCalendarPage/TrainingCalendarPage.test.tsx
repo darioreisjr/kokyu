@@ -59,4 +59,21 @@ describe('TrainingCalendarPage', () => {
 
     expect(await screen.findByRole('menuitem', { name: 'Reagendar' })).toBeInTheDocument();
   });
+
+  it('displays the dynamic month/year period label in the header', async () => {
+    render(<TrainingCalendarPage />);
+
+    const periodHeading = screen.getByRole('heading', { level: 2 });
+    expect(periodHeading).toBeInTheDocument();
+    expect(periodHeading.textContent).toMatch(/2026/);
+  });
+
+  it('renders weekday headers in the month view', async () => {
+    const user = userEvent.setup();
+    render(<TrainingCalendarPage />);
+
+    await user.click(screen.getByRole('button', { name: 'Mês' }));
+
+    expect(screen.getAllByText(/seg|ter|qua|qui|sex|sáb|dom/i).length).toBeGreaterThan(0);
+  });
 });
