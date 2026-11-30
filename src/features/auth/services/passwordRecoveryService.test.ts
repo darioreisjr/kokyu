@@ -49,6 +49,7 @@ describe('passwordRecoveryService (Supabase provider)', () => {
     expect(result).toEqual({
       success: false,
       error: 'Não foi possível solicitar a recuperação agora. Tente novamente.',
+      reason: 'generic',
     });
   });
 
@@ -61,6 +62,23 @@ describe('passwordRecoveryService (Supabase provider)', () => {
     expect(result).toEqual({ success: true });
   });
 
+  it('surfaces a specific error when the new password is the same as the current password', async () => {
+    updateUser.mockResolvedValueOnce({
+      error: {
+        message: '422: New password should be different from the old password.',
+        code: 'same_password',
+      },
+    });
+
+    const result = await passwordRecoveryService.updatePassword('Novavida18#@');
+
+    expect(result).toEqual({
+      success: false,
+      error: 'A nova senha deve ser diferente da senha atual.',
+      reason: 'same_password',
+    });
+  });
+
   it('surfaces a generic error when the password update fails', async () => {
     updateUser.mockResolvedValueOnce({ error: { message: 'session expired' } });
 
@@ -69,6 +87,7 @@ describe('passwordRecoveryService (Supabase provider)', () => {
     expect(result).toEqual({
       success: false,
       error: 'Não foi possível redefinir sua senha. Tente novamente.',
+      reason: 'generic',
     });
   });
 });
