@@ -23,11 +23,9 @@ const supabaseAuthService: AuthService = {
     });
 
     if (error) {
-      // Only ever distinguish "email not confirmed" — Supabase's own
-      // stable error `code`, not a message string. Every other failure
-      // (wrong password, unknown email, rate limited, ...) collapses
-      // into the same generic message so the UI can't be used to
-      // enumerate which emails have an account.
+      if (error.code === 'over_request_rate_limit' || error.status === 429) {
+        return { success: false, error: authText.login.rateLimitError };
+      }
       if (error.code === EMAIL_NOT_CONFIRMED_CODE) {
         return { success: false, error: authText.login.emailNotConfirmedError };
       }

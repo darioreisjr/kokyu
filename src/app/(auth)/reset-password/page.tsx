@@ -8,6 +8,7 @@ import {
   AuthVisualPanel,
   ResetPasswordForm,
 } from '@/features/auth';
+import { isRecoverySessionToken } from '@/features/auth/utils/isRecoverySession';
 import { createClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = {
@@ -26,9 +27,16 @@ const visual = authText.forgotPasswordVisual;
  */
 export default async function ResetPasswordPage() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const [
+    {
+      data: { user },
+    },
+    {
+      data: { session },
+    },
+  ] = await Promise.all([supabase.auth.getUser(), supabase.auth.getSession()]);
+
+  const hasValidSession = Boolean(user) && isRecoverySessionToken(session?.access_token);
 
   return (
     <AuthLayout
@@ -43,7 +51,7 @@ export default async function ResetPasswordPage() {
       form={
         <AuthFormPanel>
           <KokyuAuthCard title={text.title} description={text.description}>
-            <ResetPasswordForm hasValidSession={Boolean(user)} />
+            <ResetPasswordForm hasValidSession={hasValidSession} />
           </KokyuAuthCard>
         </AuthFormPanel>
       }

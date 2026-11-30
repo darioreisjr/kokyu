@@ -4,12 +4,14 @@ import { passwordRecoveryService } from './passwordRecoveryService';
 
 const resetPasswordForEmail = vi.fn();
 const updateUser = vi.fn();
+const signOut = vi.fn();
 
 vi.mock('@/lib/supabase/client', () => ({
   createClient: () => ({
     auth: {
       resetPasswordForEmail: (...args: unknown[]) => resetPasswordForEmail(...args),
       updateUser: (...args: unknown[]) => updateUser(...args),
+      signOut: (...args: unknown[]) => signOut(...args),
     },
   }),
 }));
@@ -53,12 +55,14 @@ describe('passwordRecoveryService (Supabase provider)', () => {
     });
   });
 
-  it('updates the password using the active (recovery) session', async () => {
+  it('updates the password using the active (recovery) session and revokes other sessions', async () => {
     updateUser.mockResolvedValueOnce({ error: null });
+    signOut.mockResolvedValueOnce({ error: null });
 
     const result = await passwordRecoveryService.updatePassword('Abcdefgh123!');
 
     expect(updateUser).toHaveBeenCalledWith({ password: 'Abcdefgh123!' });
+    expect(signOut).toHaveBeenCalledWith({ scope: 'others' });
     expect(result).toEqual({ success: true });
   });
 
