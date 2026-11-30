@@ -2,7 +2,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { render, screen, waitFor, within } from '../../../../../test/test-utils';
-import { resetTrainingDb } from '../../services/trainingMockDb';
+import { resetTrainingDb, trainingDb } from '../../services/trainingMockDb';
 import { RoutinesPage } from './RoutinesPage';
 
 beforeEach(() => {
@@ -10,10 +10,29 @@ beforeEach(() => {
 });
 
 describe('RoutinesPage', () => {
+  it('shows first-time empty state with a single CTA and hides filters and header button when no routines exist', async () => {
+    trainingDb.routines = [];
+    render(<RoutinesPage />);
+
+    expect(await screen.findByText('Crie seu primeiro treino')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Monte suas rotinas personalizadas com exercícios, séries e cargas para acompanhar sua evolução.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Criar treino' })).toHaveAttribute(
+      'href',
+      '/app/treinamento/treinos/novo',
+    );
+
+    expect(screen.queryByRole('link', { name: 'Novo treino' })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Buscar treinos')).not.toBeInTheDocument();
+  });
+
   it('shows the header, the "Novo treino" link and every seeded routine once loaded', async () => {
     render(<RoutinesPage />);
     expect(screen.getByRole('heading', { name: 'Meus treinos', level: 1 })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Novo treino' })).toHaveAttribute(
+    expect(await screen.findByRole('link', { name: 'Novo treino' })).toHaveAttribute(
       'href',
       '/app/treinamento/treinos/novo',
     );
@@ -36,15 +55,22 @@ describe('RoutinesPage', () => {
     expect(screen.getByText('Push A')).toBeInTheDocument();
   });
 
-  it('shows an empty state with a call to action when no routine matches the search', async () => {
+  it('shows an empty state with clear filters button when search returns no results', async () => {
     const user = userEvent.setup();
     render(<RoutinesPage />);
     await screen.findByText('Push A');
 
     await user.type(screen.getByLabelText('Buscar treinos'), 'treino-que-nao-existe');
 
-    expect(await screen.findByText('Nenhum treino encontrado.')).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: 'Novo treino' }).length).toBeGreaterThan(0);
+    expect(await screen.findByText('Nenhum treino encontrado')).toBeInTheDocument();
+    expect(
+      screen.getByText('Não encontramos treinos com os filtros aplicados.'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Limpar filtros' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Novo treino' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Limpar filtros' }));
+    expect(await screen.findByText('Push A')).toBeInTheDocument();
   });
 
   it('toggles favorite state for a non-favorited routine', async () => {

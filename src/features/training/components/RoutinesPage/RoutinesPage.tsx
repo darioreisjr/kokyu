@@ -34,6 +34,7 @@ export function RoutinesPage() {
     [locations],
   );
   const visibleRoutines = useMemo(() => filterRoutines(routines, filters), [routines, filters]);
+  const hasRoutines = routines.length > 0;
 
   async function handleToggleFavorite(routineId: string) {
     await routineService.toggleFavoriteRoutine(routineId);
@@ -75,21 +76,25 @@ export function RoutinesPage() {
             Suas rotinas reutilizáveis — modelos, não sessões executadas.
           </Typography>
         </Stack>
-        <KokyuButton
-          variant="contained"
-          startIcon={<AddRoundedIcon />}
-          component={NextLink}
-          href={trainingRoutes.newRoutine}
-        >
-          Novo treino
-        </KokyuButton>
+        {hasRoutines ? (
+          <KokyuButton
+            variant="contained"
+            startIcon={<AddRoundedIcon />}
+            component={NextLink}
+            href={trainingRoutes.newRoutine}
+          >
+            Novo treino
+          </KokyuButton>
+        ) : null}
       </Stack>
 
-      <RoutineFiltersBar
-        filters={filters}
-        onFiltersChange={setFilters}
-        locationOptions={locationOptions}
-      />
+      {hasRoutines ? (
+        <RoutineFiltersBar
+          filters={filters}
+          onFiltersChange={setFilters}
+          locationOptions={locationOptions}
+        />
+      ) : null}
 
       {status === 'loading' ? (
         <Box
@@ -105,11 +110,11 @@ export function RoutinesPage() {
         </Box>
       ) : status === 'error' ? (
         <Alert severity="error">Não foi possível carregar seus treinos.</Alert>
-      ) : visibleRoutines.length === 0 ? (
+      ) : !hasRoutines ? (
         <EmptyState
           icon={FitnessCenterOutlinedIcon}
-          title="Nenhum treino encontrado."
-          description="Crie um treino novo ou ajuste os filtros."
+          title="Crie seu primeiro treino"
+          description="Monte suas rotinas personalizadas com exercícios, séries e cargas para acompanhar sua evolução."
           action={
             <KokyuButton
               variant="contained"
@@ -117,7 +122,18 @@ export function RoutinesPage() {
               component={NextLink}
               href={trainingRoutes.newRoutine}
             >
-              Novo treino
+              Criar treino
+            </KokyuButton>
+          }
+        />
+      ) : visibleRoutines.length === 0 ? (
+        <EmptyState
+          icon={FitnessCenterOutlinedIcon}
+          title="Nenhum treino encontrado"
+          description="Não encontramos treinos com os filtros aplicados."
+          action={
+            <KokyuButton variant="outlined" onClick={() => setFilters({})}>
+              Limpar filtros
             </KokyuButton>
           }
         />
