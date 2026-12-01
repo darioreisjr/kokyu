@@ -67,6 +67,10 @@ const supabasePasswordRecoveryService: PasswordRecoveryService = {
       };
     }
 
+    // Revoke all other active sessions and refresh tokens on other devices/browsers
+    // to prevent compromised sessions from persisting after password change.
+    await supabase.auth.signOut({ scope: 'others' }).catch(() => {});
+
     return { success: true };
   },
 };

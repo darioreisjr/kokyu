@@ -19,6 +19,7 @@ export const authText = {
     genericError: 'Não foi possível entrar. Tente novamente.',
     invalidCredentialsError: 'E-mail ou senha inválidos.',
     emailNotConfirmedError: 'Confirme seu e-mail antes de continuar.',
+    rateLimitError: 'Muitas tentativas. Aguarde alguns instantes antes de tentar novamente.',
     callbackError: 'Não foi possível concluir a autenticação. Tente novamente.',
   },
   loginVisual: {
