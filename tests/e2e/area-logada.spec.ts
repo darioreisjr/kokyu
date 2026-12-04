@@ -4,6 +4,7 @@ import { DESLOGADO, expect, test } from './fixtures';
 import { aguardarHidratacao } from './pages/app';
 import { unico } from './pages/auth';
 import { COMPLETO_USERNAME, sufixo } from './support/contas';
+import { secaoLiberada } from './support/flags';
 
 // Starts signed in (project storageState = tests/e2e/.auth/completo.json).
 
@@ -43,9 +44,12 @@ test.describe('Respiração (home)', () => {
     await login.abrir();
     await login.entrarCom(conta.email, conta.senha);
     await expect(home.titulo()).toBeVisible({ timeout: 20_000 });
-    // Missões, Hábitos e Treino estão bloqueados: nada de botão para eles nem dados de exemplo.
+    // Missões e Hábitos estão bloqueados: nada de botão para eles nem dados de exemplo.
+    // Treinamento depende da flag do backend.
     await expect(home.vazioGuardar()).toBeVisible();
     await expect(home.vazioCriarMissao()).toBeHidden();
+    if (await secaoLiberada('treinamento')) await expect(home.vazioPlanejarTreino()).toBeVisible();
+    else await expect(home.vazioPlanejarTreino()).toBeHidden();
     await home.vazioGuardar().click();
     await expect(page).toHaveURL(/\/app\/tempo-livre\/para-depois$/, { timeout: 15_000 });
   });
@@ -80,6 +84,19 @@ test.describe('Módulos bloqueados por feature flag', () => {
       await expect(home.titulo()).toBeVisible();
     });
   }
+
+  test('deep link /app/treinamento/programas/novo volta para /app com a flag desligada', async ({
+    page,
+    home,
+  }) => {
+    test.skip(
+      await secaoLiberada('treinamento'),
+      'Treinamento está liberado (treinamento.spec.ts).',
+    );
+    await page.goto('/app/treinamento/programas/novo');
+    await expect(page).toHaveURL(/\/app$/);
+    await expect(home.titulo()).toBeVisible();
+  });
 
   test('a home não oferece atalho para módulo bloqueado', async ({ page, home }) => {
     // Os cards e o 'Ver dia completo' de seções bloqueadas não aparecem; ainda
