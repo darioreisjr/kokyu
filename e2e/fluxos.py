@@ -10,19 +10,34 @@ Convenções:
 
 from __future__ import annotations
 
+import json
 import re
 import time
+import urllib.request
 import uuid
 
 from playwright.sync_api import expect
 
 from coleta import Fluxo
 from contas import mailpit_ids, mailpit_ultimo_link
+from servidor import API_URL
 
 AUTH_TOKEN_400 = (400, "/auth/v1/token")
 
 
 # ---------------------------------------------------------------- helpers
+_flags: dict[str, bool] | None = None
+
+
+def flags_navegacao() -> dict[str, bool]:
+    """Feature flags de navegação do backend (endpoint público), lidas uma vez."""
+    global _flags
+    if _flags is None:
+        with urllib.request.urlopen(f"{API_URL}/feature-flags/navigation", timeout=15) as resp:
+            _flags = json.load(resp)["flags"]
+    return _flags
+
+
 def _caminho(f: Fluxo) -> str:
     return f.page.url.split("3001", 1)[-1]
 
@@ -72,8 +87,11 @@ def f01_protecao_rotas(f: Fluxo, ctx: dict) -> None:
             expect(f.page).to_have_url(f.url("/app"))
             expect(f.el("home.titulo")).to_be_visible()
 
-    for rota in ["/app/missoes", "/app/ritmo-diario/semana", "/app/treinamento/programas/novo",
-                 "/app/nutricao/receitas", "/app/habitos/rotinas", "/app/metas/nova", "/app/configuracoes"]:
+    bloqueadas = ["/app/missoes", "/app/ritmo-diario/semana", "/app/nutricao/receitas",
+                  "/app/habitos/rotinas", "/app/metas/nova", "/app/configuracoes"]
+    if not flags_navegacao().get("treinamento"):
+        bloqueadas.append("/app/treinamento/programas/novo")
+    for rota in bloqueadas:
         with f.passo(f"deep link bloqueado por flag: {rota} -> /app", screenshot=False):
             f.page.goto(f.url(rota))
             expect(f.page).to_have_url(f.url("/app"))
@@ -416,6 +434,47 @@ def f15_flags_navegacao_cliente(f: Fluxo, ctx: dict) -> None:
         if f.page.viewport_size["width"] < 600:
             f.el("shell.abrir_menu").click()
         expect(f.el("shell.missoes_bloqueado")).to_be_disabled()
+
+
+# ======================================================== F16 treinamento
+def f16_treinamento(f: Fluxo, ctx: dict) -> None:
+    # Treinamento ainda lê um mock em memória no navegador: aqui só o acesso, a
+    # biblioteca de exercícios e o deep link. O fluxo completo (rotina, calendário,
+    # sessão, histórico) fica em tests/e2e/treinamento.spec.ts.
+    if not flags_navegacao().get("treinamento"):
+        with f.passo("Treinamento desligado por feature flag: deep link volta para /app", screenshot=False):
+            f.page.goto(f.url("/app/treinamento"))
+            expect(f.page).to_have_url(f.url("/app"))
+        return
+
+    with f.passo("barra lateral leva a Treinamento"):
+        f.page.goto(f.url("/app"))
+        f.el("shell.link_treinamento").click()
+        expect(f.page).to_have_url(f.url("/app/treinamento"), timeout=15_000)
+        expect(f.el("trein.titulo")).to_be_visible()
+
+    with f.passo("biblioteca de exercícios busca e abre o detalhe"):
+        f.page.goto(f.url("/app/treinamento/exercicios"))
+        expect(f.el("trein.exercicios_titulo")).to_be_visible()
+        supino = f.page.get_by_role("link", name=re.compile(r"^Supino reto\b"))
+        agachamento = f.page.get_by_role("link", name=re.compile(r"^Agachamento livre\b"))
+        # A barra de filtros vem do servidor: texto digitado antes da hidratação não
+        # filtra. A lista só aparece depois que o cliente carrega.
+        expect(agachamento).to_be_visible()
+        f.page.wait_for_function(
+            "el => Object.keys(el).some(k => k.startsWith('__reactProps'))",
+            arg=f.el("trein.buscar_exercicios").element_handle(),
+        )
+        f.el("trein.buscar_exercicios").fill("Supino")
+        expect(supino).to_be_visible()
+        expect(agachamento).to_be_hidden()
+        supino.click()
+        expect(f.page.get_by_role("heading", name="Supino reto", level=1)).to_be_visible()
+
+    with f.passo("deep link /app/treinamento/programas/novo abre direto"):
+        f.page.goto(f.url("/app/treinamento/programas/novo"))
+        expect(f.el("trein.novo_programa")).to_be_visible()
+        f.sem_overflow_horizontal()
 
 
 # ======================================================== F08 perfil
@@ -777,4 +836,5 @@ FLUXOS = [
     ("F12", "app-shell", "médio", [DESK, MOB], "COMPLETO", f12_shell),
     ("F13", "pagina-404", "médio", [DESK], None, f13_404),
     ("F14", "responsivo", "médio", [MOB], None, f14_responsivo),
+    ("F16", "treinamento", "alto", [DESK], "COMPLETO", f16_treinamento),
 ]
