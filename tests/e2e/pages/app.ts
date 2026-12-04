@@ -112,6 +112,8 @@ export class TempoLivrePage {
   // Biblioteca
   readonly bibliotecaTitulo = () => el(this.page, 'bib.titulo');
   readonly busca = () => el(this.page, 'bib.busca');
+  /** Heading of the collections block, rendered only once the collections are loaded. */
+  readonly minhasListas = () => el(this.page, 'bib.minhas_listas');
 
   // Lugares
   readonly lugaresTitulo = () => el(this.page, 'lugares.titulo');

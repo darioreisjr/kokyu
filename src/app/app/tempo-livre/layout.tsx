@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import { LeisureInitialData } from '@/features/leisure/components/LeisureInitialData/LeisureInitialData';
 import { LeisureTabs } from '@/features/leisure/components/LeisureTabs/LeisureTabs';
-import { getInitialLeisureItems } from '@/features/leisure/services/getInitialLeisureItems.server';
+import { getInitialLeisureItems } from '@/features/leisure/services/initialLeisureData.server';
 
 /**
  * Shared by every `/app/tempo-livre/*` route — the internal tab bar,

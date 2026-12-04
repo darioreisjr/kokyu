@@ -437,6 +437,10 @@
       "role": "textbox",
       "name": "Buscar na biblioteca"
     },
+    "bib.minhas_listas": {
+      "text": "Minhas listas",
+      "exact": true
+    },
     "notas.titulo": {
       "role": "heading",
       "name": "Notas"

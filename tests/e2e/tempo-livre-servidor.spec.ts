@@ -28,6 +28,9 @@ test.describe('Tempo Livre: dados iniciais no servidor', () => {
       const biblioteca = new TempoLivrePage(pagina);
       await expect(biblioteca.bibliotecaTitulo()).toBeVisible();
       await expect(biblioteca.item(titulo)).toBeVisible();
+      // As coleções também vêm do servidor: sem elas, "Minhas listas" entraria depois
+      // da hidratação, acima dos itens já pintados, e os empurraria para baixo.
+      await expect(biblioteca.minhasListas()).toBeVisible();
       // Antes, o HTML trazia seis skeletons no lugar da grade de itens.
       await expect(pagina.locator(SKELETON)).toHaveCount(0);
     } finally {
@@ -48,15 +51,18 @@ test.describe('Tempo Livre: dados iniciais no servidor', () => {
     // servidor. Sem a mudança, a grade ficaria em skeleton durante toda a espera.
     let liberar = () => {};
     const liberada = new Promise<void>((resolve) => (liberar = resolve));
-    await page.route('**/api/v1/leisure/items', async (rota) => {
-      await liberada;
-      await rota.continue();
-    });
+    for (const rotaSegurada of ['**/api/v1/leisure/items', '**/api/v1/leisure/collections']) {
+      await page.route(rotaSegurada, async (rota) => {
+        await liberada;
+        await rota.continue();
+      });
+    }
 
     await page.goto('/app/tempo-livre/biblioteca');
     await aguardarHidratacao(tempoLivre.abaParaDepois());
-    // Contagem sem nova tentativa: vale para este instante, com a busca ainda presa.
+    // Contagem sem nova tentativa: vale para este instante, com as buscas ainda presas.
     expect(await page.locator(SKELETON).count()).toBe(0);
+    expect(await tempoLivre.minhasListas().isVisible()).toBe(true);
     await tempoLivre.abaParaDepois().click();
     await expect(page).toHaveURL(/\/para-depois$/);
     expect(await page.locator(SKELETON).count()).toBe(0);
