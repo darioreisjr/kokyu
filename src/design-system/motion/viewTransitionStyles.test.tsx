@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { duration, easing } from '../tokens/primitives/motion';
 import { ViewTransition } from './ViewTransition';
-import { viewTransitionClass, ViewTransitionStyles } from './viewTransitions';
+import { viewTransitionClass, ViewTransitionStyles } from './viewTransitionStyles';
 
 function globalCss() {
   return [...document.head.querySelectorAll('style')].map((style) => style.textContent).join('\n');
@@ -19,6 +19,7 @@ describe('ViewTransitionStyles', () => {
       expect(css).toContain(`::view-transition-new(.${className})`);
     }
     expect(css).toContain(duration.slower);
+    expect(css).toContain(duration.normal);
     expect(css).toContain(easing.enter);
     expect(css).toContain(easing.exit);
   });

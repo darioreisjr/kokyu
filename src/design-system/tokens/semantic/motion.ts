@@ -1,4 +1,4 @@
-import { ambientDuration, duration, motionEasing, msToSeconds } from '../primitives/motion';
+import { ambientDuration, duration, easing, motionEasing, msToSeconds } from '../primitives/motion';
 
 export interface AmbientMotionToken {
   /** Seconds — matches Motion's `transition.duration` unit. */
@@ -22,14 +22,31 @@ export const ambientMotion = {
 } as const satisfies Record<string, AmbientMotionToken>;
 
 /**
- * The login ↔ create-account whole-screen swap. `enterEase`/`exitEase`
- * mirror the CSS `easing.enter`/`easing.exit` tokens (Motion needs the
- * array form) so entering and leaving content don't share one curve.
+ * Whole-panel transitions animated with Motion (e.g. switching sections in
+ * Settings). `enterEase`/`exitEase` mirror the CSS `easing.enter`/
+ * `easing.exit` tokens (Motion needs the array form) so entering and
+ * leaving content don't share one curve. Route changes use
+ * `routeTransitionMotion` (View Transitions) instead.
  */
 export const pageTransitionMotion = {
   duration: msToSeconds(duration.slower),
   enterEase: motionEasing.enter,
   exitEase: motionEasing.exit,
+} as const;
+
+/**
+ * Route-level view transitions (`design-system/motion/viewTransitionStyles`).
+ * Offsets are relative to the animated element's own box: a whole-screen
+ * slide travels `slideOffset` horizontally; the discreet drift moves
+ * `driftOffset` on both axes. `fadeDuration` is the reduced-motion swap.
+ */
+export const routeTransitionMotion = {
+  duration: duration.slower,
+  fadeDuration: duration.normal,
+  enterEase: easing.enter,
+  exitEase: easing.exit,
+  slideOffset: '6%',
+  driftOffset: '3%',
 } as const;
 
 /** The sidebar's expand/collapse width transition — quick and discreet, never a whole-screen change. */

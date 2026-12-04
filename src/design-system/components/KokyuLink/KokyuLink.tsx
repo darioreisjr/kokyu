@@ -12,7 +12,7 @@ export interface KokyuLinkProps extends Omit<MuiLinkProps, 'href' | 'component'>
   /**
    * Passed through to `next/link`: transition types added to this
    * navigation, which `<ViewTransition>` boundaries use to pick an
-   * animation (see `design-system/motion/viewTransitions`).
+   * animation (see `design-system/motion/viewTransitionStyles`).
    */
   transitionTypes?: string[];
 }

@@ -142,15 +142,24 @@ enquanto um timer está rodando. Animações respeitam `prefers-reduced-motion` 
 (`app/globals.css`) e a preferência "Reduzir movimento" (`useEffectiveReducedMotion`).
 
 Transições entre rotas usam o `<ViewTransition>` do React (View Transitions do Next 16), não o
-framer-motion. Ele é reexportado por `design-system/motion/ViewTransition.tsx`, que só renderiza os
-filhos quando o React em uso não tem o componente (Vitest e Storybook). As classes
-(`viewTransitionClass`: `slideFromEnd`, `slideFromStart`, `drift`, `fade`) e os keyframes ficam em
-`design-system/motion/viewTransitions.tsx`, montados com `duration`/`easing` dos tokens; renderize
-`<ViewTransitionStyles />` uma vez na árvore que usa as transições. Cada link marca a navegação com
-`transitionTypes` (o `KokyuLink` repassa ao `next/link`), e a feature traduz cada tipo numa classe
-nos props `enter`/`exit`. Navegações sem tipo (voltar do navegador) não animam. Com movimento
-reduzido, use `fade`. Como o navegador anima uma captura da tela antiga, só existe uma tela no DOM
-durante a troca. Exemplo: `features/auth/components/AuthTransition`.
+framer-motion. Ficam em `design-system/motion/`, uma camada própria (não são componentes visuais
+de `components/`):
+
+- `ViewTransition.tsx` reexporta o componente do React e só renderiza os filhos quando o React em
+  uso não o tem (Vitest e Storybook).
+- `viewTransitionStyles.tsx` define as classes (`viewTransitionClass`: `slideFromEnd`,
+  `slideFromStart`, `drift`, `fade`) e os keyframes, a partir de `routeTransitionMotion`
+  (`tokens/semantic/motion.ts`: duração, curvas, deslocamento do slide e do drift, duração do
+  fade). Renderize `<ViewTransitionStyles />` uma vez só, no layout mais alto que usa as
+  transições: as regras valem para o documento inteiro enquanto ele estiver montado.
+
+Cada link marca a navegação com `transitionTypes` (o `KokyuLink` repassa ao `next/link`), e a
+feature traduz cada tipo numa classe nos props `enter`/`exit`. Navegações sem tipo (voltar do
+navegador) não animam. A regra global de `prefers-reduced-motion` não alcança os pseudo-elementos
+`::view-transition-*`: com movimento reduzido, a feature mapeia todos os tipos para `fade`. Como o
+navegador anima uma captura da tela antiga, só existe uma tela no DOM durante a troca. O elemento
+animado não recebe cliques até a transição acabar (o teclado não é afetado). Exemplo:
+`features/auth/components/AuthTransition`.
 
 ### Componente
 
