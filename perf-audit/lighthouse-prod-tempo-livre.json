@@ -1,0 +1,182 @@
+{
+  "/app/tempo-livre": {
+    "runs": [
+      {
+        "score": 85,
+        "lcp": 1251.9125,
+        "tbt": 291,
+        "cls": 0.002447076277784267,
+        "tti": 4636.612500000001,
+        "observedLcp": 6668
+      },
+      {
+        "score": 89,
+        "lcp": 2759.3158,
+        "tbt": 292.5,
+        "cls": 0,
+        "tti": 4364.0658,
+        "observedLcp": 1180
+      },
+      {
+        "score": 85,
+        "lcp": 3760.8728,
+        "tbt": 211.5,
+        "cls": 0,
+        "tti": 4270.872800000001,
+        "observedLcp": 1243
+      }
+    ],
+    "median": {
+      "score": 85,
+      "lcp": 2759.3158,
+      "tbt": 291,
+      "cls": 0,
+      "tti": 4364.0658,
+      "observedLcp": 1243
+    }
+  },
+  "/app/tempo-livre/biblioteca": {
+    "runs": [
+      {
+        "score": 94,
+        "lcp": 2765.0986000000003,
+        "tbt": 168,
+        "cls": 0.0328599068396685,
+        "tti": 4538.948600000001,
+        "observedLcp": 1295
+      },
+      {
+        "score": 93,
+        "lcp": 1966.592,
+        "tbt": 270.0000000000001,
+        "cls": 0.03041283056188424,
+        "tti": 4309.592000000001,
+        "observedLcp": 1192
+      },
+      {
+        "score": 86,
+        "lcp": 3762.7161,
+        "tbt": 208,
+        "cls": 0.03041283056188424,
+        "tti": 4388.9161,
+        "observedLcp": 839
+      }
+    ],
+    "median": {
+      "score": 93,
+      "lcp": 2765.0986000000003,
+      "tbt": 208,
+      "cls": 0.03041283056188424,
+      "tti": 4388.9161,
+      "observedLcp": 1192
+    }
+  },
+  "/app/tempo-livre/para-depois": {
+    "runs": [
+      {
+        "score": 81,
+        "lcp": 4064.4769,
+        "tbt": 265.5,
+        "cls": 0,
+        "tti": 4271.9769,
+        "observedLcp": 915
+      },
+      {
+        "score": 83,
+        "lcp": 3913.7761,
+        "tbt": 257,
+        "cls": 0,
+        "tti": 4283.7761,
+        "observedLcp": 1219
+      },
+      {
+        "score": 84,
+        "lcp": 3762.3966,
+        "tbt": 260.5,
+        "cls": 0,
+        "tti": 4211.8966,
+        "observedLcp": 1217
+      }
+    ],
+    "median": {
+      "score": 83,
+      "lcp": 3913.7761,
+      "tbt": 260.5,
+      "cls": 0,
+      "tti": 4271.9769,
+      "observedLcp": 1217
+    }
+  },
+  "/app/tempo-livre/lugares": {
+    "runs": [
+      {
+        "score": 83,
+        "lcp": 3913.7099,
+        "tbt": 254.5,
+        "cls": 0,
+        "tti": 4221.2099,
+        "observedLcp": 1126
+      },
+      {
+        "score": 89,
+        "lcp": 3163.1916,
+        "tbt": 239,
+        "cls": 0,
+        "tti": 4291.1916,
+        "observedLcp": 743
+      },
+      {
+        "score": 86,
+        "lcp": 2907.5468,
+        "tbt": 380,
+        "cls": 0,
+        "tti": 4341.5468,
+        "observedLcp": 943
+      }
+    ],
+    "median": {
+      "score": 86,
+      "lcp": 3163.1916,
+      "tbt": 254.5,
+      "cls": 0,
+      "tti": 4291.1916,
+      "observedLcp": 943
+    }
+  },
+  "/app/tempo-livre/hobbies": {
+    "runs": [
+      {
+        "score": 87,
+        "lcp": 3312.3659,
+        "tbt": 251,
+        "cls": 0,
+        "tti": 4287.3659,
+        "observedLcp": 805
+      },
+      {
+        "score": 71,
+        "lcp": 3912.8451,
+        "tbt": 676.5,
+        "cls": 0,
+        "tti": 4598.945100000001,
+        "observedLcp": 947
+      },
+      {
+        "score": 84,
+        "lcp": 2862.7709,
+        "tbt": 433,
+        "cls": 0,
+        "tti": 4421.7708999999995,
+        "observedLcp": 1101
+      }
+    ],
+    "median": {
+      "score": 84,
+      "lcp": 3312.3659,
+      "tbt": 433,
+      "cls": 0,
+      "tti": 4421.7708999999995,
+      "observedLcp": 947
+    }
+  }
+}

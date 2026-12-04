@@ -97,7 +97,7 @@ export const getNavigationFlagsServer = cache(async (): Promise<Record<string, b
  * Handler — attaches the current session's access token automatically.
  * Prefer `getCurrentUserServer()` for `/me` itself; this is for
  * everything else a server-side caller needs (Tempo Livre's initial
- * item list, `features/leisure/services/getInitialLeisureItems.server.ts`).
+ * data, `features/leisure/services/initialLeisureData.server.ts`).
  */
 export async function apiFetchServer<T>(
   path: string,
