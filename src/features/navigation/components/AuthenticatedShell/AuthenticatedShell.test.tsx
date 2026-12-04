@@ -21,7 +21,7 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: mockPush }),
 }));
 
-vi.mock('../../utils/replaceLocation', () => ({ replaceLocation: mockReplaceLocation }));
+vi.mock('@/lib/navigation/replaceLocation', () => ({ replaceLocation: mockReplaceLocation }));
 
 vi.mock('../../../auth', () => ({
   authService: {

@@ -35,7 +35,7 @@ src/app/            # Composição e rotas (Next.js App Router). Não contém re
 src/features/       # Módulos de domínio isolados (UI e lógica de cada feature)
 src/design-system/  # Kokyu Design System: tokens, tema e componentes visuais base
 src/shared/         # Domínios e motores compartilhados puros (ex.: scheduling)
-src/lib/            # Utilitários globais (api, validação zod, supabase)
+src/lib/            # Utilitários globais (api, navegação de documento, validação zod, supabase)
 ```
 
 ## Comandos

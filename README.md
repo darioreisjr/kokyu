@@ -144,7 +144,7 @@ src/
 
   design-system/              Kokyu Design System (tokens, tema, providers, componentes e stories)
   shared/                     motores e utilitários de domínio compartilhados (ex.: scheduling)
-  lib/                        integração global (api, validação zod/mini, supabase)
+  lib/                        integração global (api, navegação de documento, validação zod/mini, supabase)
 
 test/                         setup e utilitário de render do Vitest
 e2e/ e tests/e2e/             suítes Playwright (original + Page Objects desktop/mobile)
