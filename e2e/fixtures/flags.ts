@@ -7,7 +7,14 @@ let flagsPromise: Promise<Record<string, boolean>> | null = null;
 /** The backend's navigation feature flags (public endpoint), fetched once per worker. */
 export function navigationFlags(): Promise<Record<string, boolean>> {
   flagsPromise ??= fetch(`${API_URL}/feature-flags/navigation`)
-    .then((response) => response.json() as Promise<{ flags: Record<string, boolean> }>)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(
+          `GET /feature-flags/navigation respondeu ${response.status}: a API está no ar?`,
+        );
+      }
+      return response.json() as Promise<{ flags: Record<string, boolean> }>;
+    })
     .then((body) => body.flags);
   return flagsPromise;
 }

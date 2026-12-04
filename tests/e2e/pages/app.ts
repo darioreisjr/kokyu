@@ -23,6 +23,7 @@ export class AppShell {
   readonly linkRespiracao = () => el(this.page, 'shell.link_respiracao');
   readonly linkTempoLivre = () => el(this.page, 'shell.link_tempo_livre');
   readonly linkPerfil = () => el(this.page, 'shell.link_perfil');
+  readonly linkTreinamento = () => el(this.page, 'shell.link_treinamento');
   readonly missoesBloqueado = () => el(this.page, 'shell.missoes_bloqueado');
 
   isMobile(): boolean {
@@ -47,6 +48,7 @@ export class HomePage {
   readonly saudacao = () => el(this.page, 'home.saudacao');
   readonly vazioGuardar = () => el(this.page, 'home.vazio_guardar');
   readonly vazioCriarMissao = () => el(this.page, 'home.vazio_criar_missao');
+  readonly vazioPlanejarTreino = () => el(this.page, 'home.vazio_planejar_treino');
   readonly secaoEmFoco = () => el(this.page, 'home.secao_em_foco');
   readonly fecharDialogo = () => el(this.page, 'home.fechar_dialog');
   readonly abrirTempoLivre = () => el(this.page, 'home.abrir_tempo_livre');
