@@ -579,6 +579,158 @@
     "menu.iniciar": {
       "role": "menuitem",
       "name": "Iniciar"
+    },
+    "tl.adicionar": {
+      "role": "button",
+      "name": "Adicionar",
+      "nth": 0
+    },
+    "tl.menu_hobby": {
+      "role": "menuitem",
+      "name": "Hobby"
+    },
+    "tl.vazio_encontrar": {
+      "role": "button",
+      "name": "Encontrar algo para fazer"
+    },
+    "tl.toast_iniciada": {
+      "text": "Atividade iniciada.",
+      "exact": true
+    },
+    "cabe.tempo": {
+      "role": "group",
+      "name": "Tempo disponível"
+    },
+    "cabe.humor": {
+      "role": "group",
+      "name": "Humor"
+    },
+    "cabe.contexto": {
+      "role": "group",
+      "name": "Contexto"
+    },
+    "cabe.minutos": {
+      "role": "spinbutton",
+      "name": "Minutos disponíveis"
+    },
+    "cabe.nada": {
+      "text": "Nada salvo cabe nesse tempo agora.",
+      "exact": true
+    },
+    "cabe.comecar": {
+      "role": "button",
+      "name": "Começar"
+    },
+    "item.titulo": {
+      "role": "textbox",
+      "name": "Título"
+    },
+    "item.status": {
+      "role": "combobox",
+      "name": "Status"
+    },
+    "item.duracao": {
+      "role": "combobox",
+      "name": "Duração"
+    },
+    "item.duracao_min": {
+      "role": "spinbutton",
+      "name": "Duração (min)"
+    },
+    "item.tags": {
+      "role": "combobox",
+      "name": "Tags (opcional)"
+    },
+    "item.editar": {
+      "role": "link",
+      "name": "Editar"
+    },
+    "item.form_editar": {
+      "role": "heading",
+      "name": "Editar item"
+    },
+    "item.toast_atualizado": {
+      "text": "Item atualizado.",
+      "exact": true
+    },
+    "item.nao_encontrado": {
+      "text": "Este item não foi encontrado.",
+      "exact": true
+    },
+    "item.concluir": {
+      "role": "button",
+      "name": "Marcar como concluído"
+    },
+    "item.dialog_registrar": {
+      "role": "dialog",
+      "name": "Registrar experiência"
+    },
+    "item.registrar": {
+      "role": "button",
+      "name": "Registrar"
+    },
+    "item.toast_concluido": {
+      "text": "Item concluído.",
+      "exact": true
+    },
+    "plan.form_editar": {
+      "role": "heading",
+      "name": "Editar planejamento"
+    },
+    "plan.titulo_input": {
+      "role": "textbox",
+      "name": "Título"
+    },
+    "plan.salvar": {
+      "role": "button",
+      "name": "Salvar"
+    },
+    "plan.arquivar": {
+      "role": "button",
+      "name": "Arquivar"
+    },
+    "plan.editar": {
+      "role": "link",
+      "name": "Editar"
+    },
+    "plan.arquivados": {
+      "role": "button",
+      "name": "Arquivados"
+    },
+    "plan.proxima_semana": {
+      "role": "button",
+      "name": "Próxima semana"
+    },
+    "plan.toast_criado": {
+      "text": "Atividade planejada.",
+      "exact": true
+    },
+    "plan.toast_atualizado": {
+      "text": "Planejamento atualizado.",
+      "exact": true
+    },
+    "plan.toast_arquivado": {
+      "text": "^Planejamento arquivado.",
+      "regex": true
+    },
+    "perfil.foto": {
+      "label": "Foto de perfil"
+    },
+    "perfil.dialog_foto": {
+      "role": "dialog",
+      "name": "Ajustar foto"
+    },
+    "perfil.usar_foto": {
+      "role": "button",
+      "name": "Usar esta foto"
+    },
+    "perfil.cancelar_foto": {
+      "role": "button",
+      "name": "Cancelar"
+    },
+    "perfil.remover_foto": {
+      "role": "button",
+      "name": "Remover foto"
     }
   },
   "rotas": {

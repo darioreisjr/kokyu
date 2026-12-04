@@ -66,6 +66,21 @@ export class PerfilPage {
   readonly salvar = () => el(this.page, 'perfil.salvar');
   readonly descartar = () => el(this.page, 'perfil.descartar');
   readonly sucesso = () => el(this.page, 'perfil.sucesso');
+
+  // Avatar
+  readonly foto = () => el(this.page, 'perfil.foto');
+  readonly dialogoFoto = () => el(this.page, 'perfil.dialog_foto');
+  readonly usarFoto = () => el(this.dialogoFoto(), 'perfil.usar_foto');
+  readonly cancelarFoto = () => el(this.dialogoFoto(), 'perfil.cancelar_foto');
+  readonly removerFoto = () => el(this.page, 'perfil.remover_foto');
+  readonly imagemAvatar = (nomeCompleto: string) =>
+    this.page.getByRole('img', { name: `Foto de perfil de ${nomeCompleto}` });
+
+  /** Picks `arquivo` in the avatar input; the crop dialog opens. */
+  async escolherFoto(arquivo: string): Promise<void> {
+    await this.foto().setInputFiles(arquivo);
+    await expect(this.dialogoFoto()).toBeVisible();
+  }
 }
 
 export class TempoLivrePage {
@@ -105,6 +120,49 @@ export class TempoLivrePage {
   readonly categoria = (escopo: Page | Locator = this.page) => el(escopo, 'dlg.categoria');
 
   readonly item = (titulo: string) => this.page.getByText(titulo, { exact: true });
+
+  // Hoje: "O que cabe agora?"
+  readonly adicionar = () => el(this.page, 'tl.adicionar');
+  readonly vazioEncontrar = () => el(this.page, 'tl.vazio_encontrar');
+  readonly toastIniciada = () => el(this.page, 'tl.toast_iniciada');
+  readonly tempo = (rotulo: string) =>
+    el(this.page, 'cabe.tempo').getByRole('button', { name: rotulo, exact: true });
+  readonly humor = (rotulo: string) =>
+    el(this.page, 'cabe.humor').getByRole('button', { name: rotulo, exact: true });
+  readonly contexto = (rotulo: string) =>
+    el(this.page, 'cabe.contexto').getByRole('button', { name: rotulo, exact: true });
+  readonly minutosDisponiveis = () => el(this.page, 'cabe.minutos');
+  readonly nadaCabe = () => el(this.page, 'cabe.nada');
+  /** A suggestion or in-progress card: a link whose accessible name starts with the title. */
+  readonly cartao = (titulo: string) =>
+    this.page.getByRole('link', { name: new RegExp(`^${titulo}\\b`) });
+
+  /** "Começar" next to the suggestion card of `titulo`. */
+  comecar(titulo: string): Locator {
+    return this.page
+      .locator('*')
+      .filter({ has: this.cartao(titulo) })
+      .filter({ has: el(this.page, 'cabe.comecar') })
+      .last()
+      .getByRole('button', { name: 'Começar', exact: true });
+  }
+
+  /** Adds a hobby from Hoje's "Adicionar" menu with a fixed duration and optional tags. */
+  async criarHobby(titulo: string, minutos: number, tags: string[] = []): Promise<void> {
+    await this.adicionar().click();
+    await el(this.page, 'tl.menu_hobby').click();
+    const dialogo = this.dialogoNovoItem();
+    await this.campoTitulo(dialogo).fill(titulo);
+    await el(dialogo, 'item.duracao').click();
+    await this.page.getByRole('option', { name: 'Fixa', exact: true }).click();
+    await el(dialogo, 'item.duracao_min').fill(String(minutos));
+    for (const tag of tags) {
+      await el(dialogo, 'item.tags').fill(tag);
+      await this.page.keyboard.press('Enter');
+    }
+    await this.salvar(dialogo).click();
+    await expect(dialogo).toBeHidden();
+  }
 
   /** The item row has no role: the smallest element holding the title and "Mais ações". */
   linha(titulo: string): Locator {
@@ -166,4 +224,63 @@ export class NaoEncontradoPage {
 
   readonly titulo = () => el(this.page, 'nf.titulo');
   readonly voltar = () => el(this.page, 'nf.voltar');
+}
+
+export class ItemPage {
+  constructor(readonly page: Page) {}
+
+  readonly titulo = (titulo: string) => this.page.getByRole('heading', { name: titulo, level: 1 });
+  readonly editar = () => el(this.page, 'item.editar');
+  readonly formEditar = () => el(this.page, 'item.form_editar');
+  readonly campoTitulo = () => el(this.page, 'item.titulo');
+  readonly status = () => el(this.page, 'item.status');
+  readonly duracao = () => el(this.page, 'item.duracao');
+  readonly duracaoMin = () => el(this.page, 'item.duracao_min');
+  readonly tags = () => el(this.page, 'item.tags');
+  readonly salvar = () => el(this.page, 'dlg.salvar');
+  readonly toastAtualizado = () => el(this.page, 'item.toast_atualizado');
+  readonly naoEncontrado = () => el(this.page, 'item.nao_encontrado');
+  readonly concluir = () => el(this.page, 'item.concluir');
+  readonly dialogoRegistrar = () => el(this.page, 'item.dialog_registrar');
+  readonly registrar = () => el(this.dialogoRegistrar(), 'item.registrar');
+  readonly toastConcluido = () => el(this.page, 'item.toast_concluido');
+
+  async escolher(campo: Locator, opcao: string): Promise<void> {
+    await campo.click();
+    await this.page.getByRole('option', { name: opcao, exact: true }).click();
+  }
+
+  /** MUI Rating draws the star over a visually hidden radio, so the click goes to the input. */
+  async avaliar(estrelas: number): Promise<void> {
+    await this.dialogoRegistrar()
+      .getByRole('radio', { name: `${estrelas} de 5 estrelas` })
+      .click({ force: true });
+  }
+}
+
+export class PlanejamentoPage {
+  constructor(readonly page: Page) {}
+
+  readonly titulo = () => el(this.page, 'plan.titulo');
+  readonly formEditar = () => el(this.page, 'plan.form_editar');
+  readonly campoTitulo = () => el(this.page, 'plan.titulo_input');
+  readonly inicio = () => el(this.page, 'plan.inicio');
+  readonly fim = () => el(this.page, 'plan.fim');
+  readonly salvar = () => el(this.page, 'plan.salvar');
+  readonly arquivar = () => el(this.page, 'plan.arquivar');
+  readonly arquivados = () => el(this.page, 'plan.arquivados');
+  readonly proximaSemana = () => el(this.page, 'plan.proxima_semana');
+  readonly toastCriado = () => el(this.page, 'plan.toast_criado');
+  readonly toastAtualizado = () => el(this.page, 'plan.toast_atualizado');
+  readonly toastArquivado = () => el(this.page, 'plan.toast_arquivado');
+  readonly entrada = (titulo: string) =>
+    this.page.getByRole('button', { name: `Ver detalhes de ${titulo}`, exact: true });
+
+  /** Opens the entry's detail dialog and follows its "Editar" link. */
+  async abrirEdicao(titulo: string): Promise<void> {
+    await this.entrada(titulo).click();
+    const dialogo = this.page.getByRole('dialog', { name: titulo, exact: true });
+    await el(dialogo, 'plan.editar').click();
+    await expect(this.formEditar()).toBeVisible();
+  }
 }
