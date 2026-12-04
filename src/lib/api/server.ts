@@ -55,7 +55,6 @@ const FALLBACK_NAVIGATION_FLAGS: Record<string, boolean> = {
   respiracao: true,
   perfil: true,
   'tempo-livre': true,
-  treinamento: true,
 };
 
 /**
