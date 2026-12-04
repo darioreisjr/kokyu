@@ -5,15 +5,18 @@ import { render, screen, waitFor } from '../../../../test/test-utils';
 import { LoginForm } from '../components/LoginForm/LoginForm';
 import { authService } from '../services/authService';
 
-const { mockReplace, mockSearchParams } = vi.hoisted(() => ({
-  mockReplace: vi.fn(),
+const { mockReplaceLocation, mockSearchParams } = vi.hoisted(() => ({
+  mockReplaceLocation: vi.fn(),
   mockSearchParams: vi.fn(() => new URLSearchParams()),
 }));
 
 vi.mock('next/navigation', () => ({
-  useRouter: () => ({ replace: mockReplace }),
+  useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
   useSearchParams: mockSearchParams,
 }));
+
+// Login enters the app as a new document (no data from a previous user survives).
+vi.mock('@/lib/navigation/replaceLocation', () => ({ replaceLocation: mockReplaceLocation }));
 
 vi.mock('../services/authService', () => ({
   authService: {
@@ -47,7 +50,7 @@ describe('LoginForm', () => {
   beforeEach(() => {
     mockedSignIn.mockClear();
     mockedGoogleSignIn.mockClear();
-    mockReplace.mockClear();
+    mockReplaceLocation.mockClear();
     mockSearchParams.mockReturnValue(new URLSearchParams());
     mockResolvePostAuthDestinationClient.mockClear();
     mockResolvePostAuthDestinationClient.mockImplementation(async () => '/app');
@@ -189,7 +192,7 @@ describe('LoginForm', () => {
     await user.click(screen.getByRole('button', { name: 'Entrar' }));
 
     expect(await screen.findByText('Credenciais inválidas')).toBeInTheDocument();
-    expect(mockReplace).not.toHaveBeenCalled();
+    expect(mockReplaceLocation).not.toHaveBeenCalled();
   });
 
   it('navigates to /app once credentials sign-in succeeds', async () => {
@@ -200,7 +203,7 @@ describe('LoginForm', () => {
     await user.type(screen.getByLabelText('Senha'), 'super-secret');
     await user.click(screen.getByRole('button', { name: 'Entrar' }));
 
-    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/app'));
+    await waitFor(() => expect(mockReplaceLocation).toHaveBeenCalledWith('/app'));
   });
 
   it('navigates to /perfil/completar instead of /app when the resolver says the profile is incomplete', async () => {
@@ -212,7 +215,7 @@ describe('LoginForm', () => {
     await user.type(screen.getByLabelText('Senha'), 'super-secret');
     await user.click(screen.getByRole('button', { name: 'Entrar' }));
 
-    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/perfil/completar'));
+    await waitFor(() => expect(mockReplaceLocation).toHaveBeenCalledWith('/perfil/completar'));
   });
 
   it('calls the Google sign-in callback when the Google button is clicked', async () => {
@@ -232,6 +235,6 @@ describe('LoginForm', () => {
 
     await user.click(screen.getByRole('button', { name: /Continuar com Google/ }));
 
-    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/app'));
+    await waitFor(() => expect(mockReplaceLocation).toHaveBeenCalledWith('/app'));
   });
 });

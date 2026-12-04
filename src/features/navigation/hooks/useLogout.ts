@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { authService } from '@/features/auth';
 import { useCurrentUser } from '@/features/current-user';
 
-import { replaceLocation } from '../utils/replaceLocation';
+import { replaceLocation } from '@/lib/navigation/replaceLocation';
 
 /**
  * Shared by `Sidebar` and `NavigationDrawer`'s "Sair" item — calls

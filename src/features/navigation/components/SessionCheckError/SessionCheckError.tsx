@@ -8,6 +8,7 @@ import { useState } from 'react';
 
 import { KokyuButton } from '@/design-system/components';
 import { authService } from '@/features/auth';
+import { replaceLocation } from '@/lib/navigation/replaceLocation';
 
 /**
  * Rendered by `app/app/layout.tsx` in place of the authenticated shell
@@ -38,8 +39,10 @@ export function SessionCheckError() {
   function handleSignOut() {
     if (isSigningOut) return;
     setIsSigningOut(true);
+    // A new document, as in the shell's own logout (`useLogout`): the next
+    // user to sign in on this tab must not inherit anything cached here.
     authService.signOut().finally(() => {
-      router.push('/login');
+      replaceLocation('/login');
     });
   }
 
