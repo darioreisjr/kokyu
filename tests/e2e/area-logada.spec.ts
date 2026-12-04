@@ -2,7 +2,6 @@ import { randomUUID } from 'node:crypto';
 
 import { DESLOGADO, expect, test } from './fixtures';
 import { aguardarHidratacao } from './pages/app';
-import { unico } from './pages/auth';
 import { COMPLETO_USERNAME, sufixo } from './support/contas';
 import { secaoLiberada } from './support/flags';
 
@@ -333,6 +332,6 @@ test.describe('404', () => {
     await expect(naoEncontrado.titulo()).toBeVisible();
     await naoEncontrado.voltar().click();
     await expect(page).toHaveURL(/\/login$/);
-    await expect(await unico(login.titulo())).toBeVisible();
+    await expect(login.titulo()).toBeVisible();
   });
 });

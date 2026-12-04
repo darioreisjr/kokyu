@@ -11,25 +11,7 @@ import {
 
 export type LoadStatus = 'loading' | 'ready' | 'error';
 
-/**
- * Base cache keys for every Tempo Livre read. The item list in particular
- * is shared by Para depois, Biblioteca, Lugares, Hobbies, Hoje,
- * Planejamento, Notas and Histórico: one cache entry means switching
- * between those tabs renders the list straight away (and revalidates in
- * the background) instead of showing a skeleton and fetching it again.
- */
-export const leisureKeys = {
-  items: ['leisure/items'],
-  item: (id: string) => ['leisure/item', id],
-  plan: (startKey: string, endKey: string) => ['leisure/plan', startKey, endKey],
-  planForDate: (dateKey: string) => ['leisure/plan/date', dateKey],
-  planEntry: (id: string) => ['leisure/plan/entry', id],
-  archivedPlan: ['leisure/plan/archived'],
-  history: ['leisure/history'],
-  notes: ['leisure/notes'],
-  note: (id: string) => ['leisure/note', id],
-  collections: ['leisure/collections'],
-} satisfies Record<string, string[] | ((...args: string[]) => string[])>;
+export { leisureKeys } from '../constants/leisureSwrKeys';
 
 /**
  * Same refresh triggers the hand-rolled hooks had — when a screen mounts

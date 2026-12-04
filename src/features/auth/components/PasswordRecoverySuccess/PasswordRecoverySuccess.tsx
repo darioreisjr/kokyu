@@ -11,6 +11,7 @@ import { KokyuButton } from '@/design-system/components';
 import { themePalette } from '@/design-system/theme/useThemePalette';
 
 import { authText } from '../../constants/authText';
+import { authTransitionType } from '../../constants/authTransitionTypes';
 
 const text = authText.forgotPassword;
 
@@ -85,7 +86,14 @@ export function PasswordRecoverySuccess({
       </Stack>
 
       <Stack spacing={1.5} sx={{ width: '100%' }}>
-        <Button component={NextLink} href="/login" variant="contained" size="large" fullWidth>
+        <Button
+          component={NextLink}
+          href="/login"
+          transitionTypes={[authTransitionType.micro]}
+          variant="contained"
+          size="large"
+          fullWidth
+        >
           {text.backToLogin}
         </Button>
         <KokyuButton

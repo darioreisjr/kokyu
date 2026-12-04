@@ -226,8 +226,10 @@ test.describe('Tempo Livre — Lugar', () => {
     await page.goto('/app/tempo-livre/lugares');
     await expect(page.getByRole('heading', { name: 'Lugares & Passeios' })).toBeVisible();
 
-    // 1. Adicionar lugar.
-    await page.getByRole('button', { name: 'Adicionar' }).click();
+    // 1. Adicionar lugar. Sem lugares salvos, o estado vazio traz um segundo
+    // "Adicionar"; a lista vem do servidor, então os dois já estão na primeira
+    // pintura. Usa o do cabeçalho, que vem antes no DOM e existe sempre.
+    await page.getByRole('button', { name: 'Adicionar' }).first().click();
     const addDialog = page.getByRole('dialog', { name: 'Novo item' });
     await expect(addDialog).toBeVisible();
     await addDialog.getByLabel('Tipo').click();

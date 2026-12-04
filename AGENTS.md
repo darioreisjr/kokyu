@@ -65,7 +65,7 @@ Rules from Vercel's `react-best-practices` that apply to this codebase (Next.js 
 
 - **Waterfalls:** Async independente roda com `Promise.all`. Nunca usar `await` dentro de loop sobre itens independentes.
 - **Bundle:** `"sideEffects": ["*.css"]`. Heavy UI com `next/dynamic` + `ssr: false` e preload.
-- **Data fetching:** Leituras de Tempo Livre via `useLeisureSWR`; mutações via `leisureApiFetch`.
+- **Data fetching:** Leituras de Tempo Livre via `useLeisureSWR`; mutações via `leisureApiFetch`. Dado inicial buscado no servidor entra como `fallback` do SWR, com a mesma chave e versão (ex.: `LeisureInitialData`), e nunca derruba a página se falhar.
 - **Re-renders:** Sem `useMemo`/`useCallback` desnecessários; estado derivado durante render; sem `useEffect` que só chama `setState`. Listeners globais com `useEffectEvent`.
 - **First paint:** Layout determinístico na primeira pintura; skeletons com mesma altura do conteúdo; fontes auto-hospedadas.
 - **Storage:** Acessos a `localStorage`/`sessionStorage` protegidos com try/catch e payloads versionados.
