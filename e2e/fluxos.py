@@ -41,13 +41,6 @@ def digitar_data(f: Fluxo, alias_dia: str, ddmmaaaa: str) -> None:
     f.page.keyboard.type(ddmmaaaa)
 
 
-def unico(loc):
-    """Espera sobrar um só elemento: a transição entre telas de auth renderiza a
-    tela nova duas vezes por ~400ms (achado registrado no relatório)."""
-    expect(loc).to_have_count(1)
-    return loc
-
-
 def sufixo() -> str:
     return f"{int(time.time()) % 1_000_000}"
 
@@ -159,7 +152,7 @@ def f03_cadastro(f: Fluxo, ctx: dict) -> None:
         f.page.goto(f.url("/login"))
         f.el("login.criar_conta").click()
         expect(f.page).to_have_url(f.url("/create-account"))
-        expect(unico(f.el("cadastro.titulo"))).to_be_visible()
+        expect(f.el("cadastro.titulo")).to_be_visible()
 
     with f.passo("enviar vazio mostra erro em todos os campos obrigatórios"):
         f.el("cadastro.criar").click()
@@ -273,7 +266,7 @@ def f05_logout(f: Fluxo, ctx: dict) -> None:
             f.el("shell.abrir_menu").click()
         f.el("shell.sair").click()
         expect(f.page).to_have_url(f.url("/login"), timeout=15_000)
-        expect(unico(f.el("login.titulo"))).to_be_visible()
+        expect(f.el("login.titulo")).to_be_visible()
 
     with f.passo("voltar do navegador não mostra a área logada"):
         # O que importa é o que o usuário vê: nenhuma página de /app pode reaparecer.
@@ -297,7 +290,7 @@ def f06_recuperacao(f: Fluxo, ctx: dict) -> None:
         f.page.goto(f.url("/login"))
         f.el("login.esqueci").click()
         expect(f.page).to_have_url(f.url("/forgot-password"))
-        expect(unico(f.el("esqueci.titulo"))).to_be_visible()
+        expect(f.el("esqueci.titulo")).to_be_visible()
 
     with f.passo("validações: vazio e e-mail inválido"):
         f.el("esqueci.enviar").click()
@@ -737,7 +730,7 @@ def f13_404(f: Fluxo, ctx: dict) -> None:
     with f.passo("CTA volta ao início (login, sem sessão)"):
         f.el("nf.voltar").click()
         expect(f.page).to_have_url(f.url("/login"))
-        expect(unico(f.el("login.titulo"))).to_be_visible()
+        expect(f.el("login.titulo")).to_be_visible()
 
 
 # ======================================================== F14 responsivo

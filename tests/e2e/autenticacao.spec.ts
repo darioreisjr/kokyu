@@ -1,5 +1,6 @@
-import { unico } from './pages/auth';
 import { DESLOGADO, expect, test } from './fixtures';
+import { aguardarHidratacao } from './pages/app';
+import { medirTransicao } from './pages/auth';
 import { idsMailpit, linkMailpit, novaSenha, sufixo } from './support/contas';
 
 test.use(DESLOGADO);
@@ -86,6 +87,39 @@ test.describe('Login', () => {
   });
 });
 
+test.describe('Login: transição entre telas de auth', () => {
+  // Regressão da #41: a transição antiga mantinha as duas telas no DOM por ~400 ms
+  // (dois formulários, dois #auth-heading e overflow horizontal).
+  for (const movimento of ['no-preference', 'reduce'] as const) {
+    test(`uma tela só durante a troca (movimento ${movimento})`, async ({
+      page,
+      login,
+      cadastro,
+      esqueci,
+    }) => {
+      await page.emulateMedia({ reducedMotion: movimento });
+      await login.abrir();
+
+      const passos = [
+        { link: login.criarConta(), destino: cadastro.titulo(), url: /\/create-account$/ },
+        { link: cadastro.entrar(), destino: login.titulo(), url: /\/login$/ },
+        { link: login.esqueci(), destino: esqueci.titulo(), url: /\/forgot-password$/ },
+      ];
+      for (const { link, destino, url } of passos) {
+        await aguardarHidratacao(link);
+        const medicao = await medirTransicao(page, link);
+        await expect(page).toHaveURL(url);
+        expect(medicao.titulos).toBe(1);
+        expect(medicao.formularios).toBe(1);
+        expect(medicao.overflow).toBe(false);
+        expect(medicao.viewTransitions).toBeGreaterThan(0);
+        await expect(destino).toBeVisible();
+        await expect(page.locator('#auth-heading')).toBeFocused();
+      }
+    });
+  }
+});
+
 test.describe('Cadastro', () => {
   test('valida vazio, senha fraca, username em uso e menor de idade', async ({
     page,
@@ -94,7 +128,7 @@ test.describe('Cadastro', () => {
   }) => {
     await login.abrir();
     await login.criarConta().click();
-    await expect(await unico(cadastro.titulo())).toBeVisible();
+    await expect(cadastro.titulo()).toBeVisible();
     await cadastro.criar().click();
     for (const campo of [
       cadastro.email(),
@@ -235,7 +269,7 @@ test.describe('Recuperação de senha', () => {
     const nova = novaSenha();
     await login.abrir();
     await login.esqueci().click();
-    await expect(await unico(esqueci.titulo())).toBeVisible();
+    await expect(esqueci.titulo()).toBeVisible();
     await esqueci.enviar().click();
     await expect(page.getByText('Informe seu e-mail', { exact: true })).toBeVisible();
 
