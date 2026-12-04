@@ -1,5 +1,7 @@
 import { apiFetchClient, type ClientRequestInit } from '@/lib/api/client';
 
+import { INITIAL_LEISURE_DATA_VERSION } from '../constants/leisureSwrKeys';
+
 /**
  * Version of every Tempo Livre read cached by the hooks (it's part of each
  * SWR key, see `hooks/leisureSwr.ts`). Bumping it makes every screen
@@ -7,7 +9,7 @@ import { apiFetchClient, type ClientRequestInit } from '@/lib/api/client';
  * unreachable — so after a write nobody is shown a list from before it,
  * while switching tabs without writing still renders from cache.
  */
-let version = 0;
+let version = INITIAL_LEISURE_DATA_VERSION;
 const listeners = new Set<() => void>();
 let bumpScheduled = false;
 
