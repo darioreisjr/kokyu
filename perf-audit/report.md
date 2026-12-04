@@ -345,14 +345,14 @@ Primeira tela migrada da issue #30 (branch `perf/dados-iniciais-servidor`). Temp
 ### O que mudou
 
 - `app/app/tempo-livre/layout.tsx` busca `GET /leisure/items` no servidor
-  (`getInitialLeisureItems.server.ts`, via `apiFetchServer`) e entrega a lista ao SWR como `fallback`
+  (`initialLeisureData.server.ts`, via `apiFetchServer`) e entrega a lista ao SWR como `fallback`
   (`LeisureInitialData`). Para depois, Biblioteca, Lugares e Hobbies pintam os itens no HTML, sem skeleton; o
   SWR revalida depois da hidratação, como antes.
 - **Chave e versão:** o `fallback` usa a mesma chave de `useLeisureSWR(leisureKeys.items)` com a versão inicial
   (`INITIAL_LEISURE_DATA_VERSION`, em `constants/leisureSwrKeys.ts`). Depois de qualquer escrita a versão muda e
   o dado do servidor não aparece mais.
 - **Falha não quebra a página:** sem sessão, erro do backend ou mais de 1,5 s
-  (`INITIAL_LEISURE_ITEMS_TIMEOUT_MS`), a lista vem `null` e as telas voltam a buscar no navegador.
+  (`INITIAL_LEISURE_DATA_TIMEOUT_MS`), a lista vem `null` e as telas voltam a buscar no navegador.
 - **Sem waterfall:** o layout de Tempo Livre renderiza em paralelo com o de `/app` (`/me` + flags). O token da
   sessão (`getServerAccessToken`) fica em `React.cache`, então os dois leem o cookie uma vez por requisição.
 - **`await` com timeout, sem `<Suspense>`:** todas as telas abaixo do layout precisam da lista no primeiro paint.
@@ -375,8 +375,7 @@ Primeira tela migrada da issue #30 (branch `perf/dados-iniciais-servidor`). Temp
   skeleton nem erro de hidratação.
 - Sem sessão, a busca no servidor nem chega ao backend (o layout de `/app` redireciona de qualquer jeito).
 - Orçamento de bundle: mediana 422,9 KB / 439, rota mais pesada 499,7 KB / 529 (sem recalibrar).
-- **Pendente:** medir o LCP em produção depois do deploy (critério da #30: LCP mobile ≤ 2,5 s e CLS 0), com o
-  procedimento da seção 8.
+- Medição em produção depois do deploy: seção 11.
 
 ## 10. Treinamento em produção (#31)
 
@@ -411,3 +410,46 @@ valor simulado que entra na nota; "LCP observado" é o da execução real, sem e
 
 Nenhuma rota passa de 3,5 s no LCP observado. O que pesa no simulado é o mesmo da observação da seção 8: o JS do
 cliente e os dados buscados no navegador.
+
+## 11. Tempo Livre em produção (#30)
+
+Medido depois do release da seção 9 (`main` em `b2e6101`), com o procedimento da seção 7: sessão real num Chrome
+comum e Lighthouse conectado pela porta de depuração.
+
+| Rota                           | Nota | LCP    | LCP observado | TBT    | CLS   | TTI    |
+| ------------------------------ | ---- | ------ | ------------- | ------ | ----- | ------ |
+| `/app/tempo-livre`             | 85   | 2,76 s | 1,24 s        | 291 ms | 0,000 | 4,36 s |
+| `/app/tempo-livre/biblioteca`  | 93   | 2,77 s | 1,19 s        | 208 ms | 0,030 | 4,39 s |
+| `/app/tempo-livre/para-depois` | 83   | 3,91 s | 1,22 s        | 261 ms | 0,000 | 4,27 s |
+| `/app/tempo-livre/lugares`     | 86   | 3,16 s | 0,94 s        | 255 ms | 0,000 | 4,29 s |
+| `/app/tempo-livre/hobbies`     | 84   | 3,31 s | 0,95 s        | 433 ms | 0,000 | 4,42 s |
+
+Mediana de 3 execuções; dados em `lighthouse-prod-tempo-livre.json`. Antes do release, `/app/tempo-livre` tinha
+LCP de 2,86 s (seção 7): a diferença está dentro da variação entre execuções.
+
+### Critério de LCP: valor observado
+
+O critério da #30 (LCP mobile ≤ 2,5 s) passa a ser conferido no **LCP observado**, por decisão do autor. Em todas
+as rotas o elemento de LCP é o subtítulo da página, que já vem no HTML do servidor; o valor simulado põe a execução
+do JS do cliente antes dessa pintura (o mesmo caso do calendário do Treinamento, seção 10). Reduzir o simulado
+depende de diminuir o JS do cliente, não dos dados. No observado, todas as rotas ficam entre 0,9 e 1,3 s.
+
+### CLS da Biblioteca
+
+A Biblioteca tinha um deslocamento de 0,030 nas três execuções. Os itens já chegavam com o HTML, mas as coleções
+eram buscadas só no navegador: quando chegavam, o bloco "Minhas listas" entrava acima dos itens já pintados e os
+empurrava para baixo.
+
+Correção (branch `perf/colecoes-servidor`):
+
+- `services/initialLeisureData.server.ts` reúne a busca inicial no servidor (`getInitialLeisureItems` e
+  `getInitialLeisureCollections`), com o mesmo timeout de 1,5 s (`INITIAL_LEISURE_DATA_TIMEOUT_MS`) e `null` em
+  qualquer falha.
+- `app/app/tempo-livre/biblioteca/page.tsx` busca as coleções e as entrega por um `LeisureInitialData` aninhado.
+  O SWR combina o `fallback` aninhado com o do layout, então os itens continuam valendo. Só a Biblioteca usa as
+  coleções; as outras abas não ganham chamada a mais.
+- Se a busca das coleções falhar, a tela volta a buscá-las no navegador e o deslocamento volta só nesse caso.
+- `tests/e2e/tempo-livre-servidor.spec.ts`: sem JavaScript, "Minhas listas" já está no HTML; com as buscas do
+  navegador seguradas, o bloco já aparece depois da hidratação.
+
+**Pendente:** confirmar o CLS 0 da Biblioteca em produção depois do próximo release.
