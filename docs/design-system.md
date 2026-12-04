@@ -156,7 +156,9 @@ de `components/`):
 Cada link marca a navegação com `transitionTypes` (o `KokyuLink` repassa ao `next/link`), e a
 feature traduz cada tipo numa classe nos props `enter`/`exit`. Navegações sem tipo (voltar do
 navegador) não animam. A regra global de `prefers-reduced-motion` não alcança os pseudo-elementos
-`::view-transition-*`: com movimento reduzido, a feature mapeia todos os tipos para `fade`. Como o
+`::view-transition-*`: com movimento reduzido ou com "Transições entre páginas" desligada, a feature
+mapeia os tipos para `'none'` (troca instantânea, como a configuração promete) ou, se fizer
+sentido, para `fade`. Como o
 navegador anima uma captura da tela antiga, só existe uma tela no DOM durante a troca. O elemento
 animado não recebe cliques até a transição acabar (o teclado não é afetado). Exemplo:
 `features/auth/components/AuthTransition`.

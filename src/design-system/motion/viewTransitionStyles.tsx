@@ -17,7 +17,7 @@ export const viewTransitionClass = {
   slideFromStart: 'kokyu-vt-slide-from-start',
   /** Discreet diagonal drift between screens of the same flow. */
   drift: 'kokyu-vt-drift',
-  /** Plain crossfade: used when motion is reduced. */
+  /** Plain crossfade, for a consumer that still wants a cue with reduced motion. */
   fade: 'kokyu-vt-fade',
 } as const;
 
@@ -82,8 +82,8 @@ const styles = {
  * is unaffected).
  *
  * The global `prefers-reduced-motion` rule in `app/globals.css` doesn't
- * reach `::view-transition-*` pseudo-elements: the consumer maps every
- * type to `fade` when motion is reduced.
+ * reach `::view-transition-*` pseudo-elements: when motion is reduced
+ * the consumer maps every type to `'none'` (or to `fade`).
  */
 export function ViewTransitionStyles() {
   return <GlobalStyles styles={styles} />;

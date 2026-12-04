@@ -88,7 +88,7 @@ describe('AuthTransition', () => {
 
 describe('getAuthTransitionClasses', () => {
   it('slides across flows and drifts within the sign-in flow', () => {
-    const { enter, exit } = getAuthTransitionClasses(false);
+    const { enter, exit } = getAuthTransitionClasses(true);
 
     expect(enter[authTransitionType.toSignUp]).toBe(viewTransitionClass.slideFromEnd);
     expect(enter[authTransitionType.toSignIn]).toBe(viewTransitionClass.slideFromStart);
@@ -96,12 +96,13 @@ describe('getAuthTransitionClasses', () => {
     expect(exit).toEqual(enter);
   });
 
-  it('falls back to a plain fade when motion is reduced', () => {
-    const { enter } = getAuthTransitionClasses(true);
+  it('does not animate when motion is reduced or page transitions are off', () => {
+    const { enter, exit } = getAuthTransitionClasses(false);
 
-    expect(enter[authTransitionType.toSignUp]).toBe(viewTransitionClass.fade);
-    expect(enter[authTransitionType.toSignIn]).toBe(viewTransitionClass.fade);
-    expect(enter[authTransitionType.micro]).toBe(viewTransitionClass.fade);
+    expect(enter[authTransitionType.toSignUp]).toBe('none');
+    expect(enter[authTransitionType.toSignIn]).toBe('none');
+    expect(enter[authTransitionType.micro]).toBe('none');
+    expect(exit).toEqual(enter);
   });
 
   it('does not animate navigations without a type', () => {

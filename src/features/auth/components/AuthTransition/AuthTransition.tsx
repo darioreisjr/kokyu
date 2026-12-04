@@ -55,25 +55,26 @@ type TransitionClassMap = ViewTransitionClassPerType;
 
 /**
  * Which view-transition class each auth transition type gets, for the
- * screen arriving (`enter`) and the one leaving (`exit`). With reduced
- * motion every type collapses to the same plain fade. Untyped
- * navigations (`default`) don't animate.
+ * screen arriving (`enter`) and the one leaving (`exit`). With
+ * `animate` off (reduced motion, or "Transições entre páginas" turned off)
+ * no type animates: the screens swap instantly. Untyped navigations
+ * (`default`) never animate.
  */
-export function getAuthTransitionClasses(shouldReduceMotion: boolean): {
+export function getAuthTransitionClasses(animate: boolean): {
   enter: TransitionClassMap;
   exit: TransitionClassMap;
 } {
-  const classes: TransitionClassMap = shouldReduceMotion
+  const classes: TransitionClassMap = animate
     ? {
-        [authTransitionType.toSignUp]: viewTransitionClass.fade,
-        [authTransitionType.toSignIn]: viewTransitionClass.fade,
-        [authTransitionType.micro]: viewTransitionClass.fade,
-        default: 'none',
-      }
-    : {
         [authTransitionType.toSignUp]: viewTransitionClass.slideFromEnd,
         [authTransitionType.toSignIn]: viewTransitionClass.slideFromStart,
         [authTransitionType.micro]: viewTransitionClass.drift,
+        default: 'none',
+      }
+    : {
+        [authTransitionType.toSignUp]: 'none',
+        [authTransitionType.toSignIn]: 'none',
+        [authTransitionType.micro]: 'none',
         default: 'none',
       };
 
@@ -95,14 +96,15 @@ export function getAuthTransitionClasses(shouldReduceMotion: boolean): {
  * The animation comes from the transition type each link puts on its
  * navigation (`authTransitionType`): crossing between sign-in and sign-up
  * slides the whole screen; login ↔ forgot/reset password drifts subtly.
- * "Transições entre páginas" (Settings → Navegação) off folds into the
- * same plain fade `prefers-reduced-motion` gets.
+ * As the "Transições entre páginas" setting (Settings → Navegação) says,
+ * the swap doesn't animate when that setting is off or when the system
+ * (or the app's own "Reduzir movimento") asks for less motion.
  */
 export function AuthTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { preferences } = usePreferences();
-  const shouldReduceMotion = useEffectiveReducedMotion() || !preferences.navigation.transitions;
-  const { enter, exit } = getAuthTransitionClasses(shouldReduceMotion);
+  const animate = !useEffectiveReducedMotion() && preferences.navigation.transitions;
+  const { enter, exit } = getAuthTransitionClasses(animate);
 
   // Move focus to the new screen's heading after every navigation inside
   // the auth group — never on first load, when nothing changed screen.

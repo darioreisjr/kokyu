@@ -112,7 +112,10 @@ test.describe('Login: transição entre telas de auth', () => {
         expect(medicao.titulos).toBe(1);
         expect(medicao.formularios).toBe(1);
         expect(medicao.overflow).toBe(false);
-        expect(medicao.viewTransitions).toBeGreaterThan(0);
+        // Com menos movimento a troca é instantânea, como promete a configuração
+        // "Transições entre páginas".
+        if (movimento === 'reduce') expect(medicao.animacoes).toBe(0);
+        else expect(medicao.animacoes).toBeGreaterThan(0);
         await expect(destino).toBeVisible();
         await expect(page.locator('#auth-heading')).toBeFocused();
       }

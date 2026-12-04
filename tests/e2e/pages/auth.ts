@@ -11,6 +11,8 @@ export interface MedicaoTransicao {
   overflow: boolean;
   /** How many view transitions the browser started. */
   viewTransitions: number;
+  /** Most `kokyu-vt-*` animations running at once on view-transition pseudo-elements. */
+  animacoes: number;
 }
 
 /**
@@ -37,7 +39,13 @@ export async function medirTransicao(
         }) as typeof original;
       }
 
-      const medicao = { titulos: 0, formularios: 0, overflow: false, viewTransitions: 0 };
+      const medicao = {
+        titulos: 0,
+        formularios: 0,
+        overflow: false,
+        viewTransitions: 0,
+        animacoes: 0,
+      };
       const amostrar = () => {
         medicao.titulos = Math.max(
           medicao.titulos,
@@ -46,6 +54,15 @@ export async function medirTransicao(
         medicao.formularios = Math.max(
           medicao.formularios,
           document.querySelectorAll('form').length,
+        );
+        medicao.animacoes = Math.max(
+          medicao.animacoes,
+          document
+            .getAnimations()
+            .filter(
+              (animacao) =>
+                animacao instanceof CSSAnimation && animacao.animationName.startsWith('kokyu-vt'),
+            ).length,
         );
         medicao.overflow ||=
           document.documentElement.scrollWidth > document.documentElement.clientWidth;
