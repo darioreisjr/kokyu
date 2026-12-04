@@ -113,4 +113,5 @@ export class OnboardingPage {
   readonly username = () => el(this.page, 'onb.username');
   readonly dia = () => el(this.page, 'onb.dia');
   readonly continuar = () => el(this.page, 'onb.continuar');
+  readonly usernameDisponivel = () => el(this.page, 'cadastro.username_disponivel');
 }

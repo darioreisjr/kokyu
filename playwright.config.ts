@@ -51,11 +51,11 @@ export default defineConfig({
       dependencies: ['pw-setup'],
     },
     {
-      // Critical flows (auth) plus the app shell, at phone width.
+      // Critical flows (auth), the app shell and the avatar crop, at phone width.
       name: 'e2e-mobile',
       testDir: './tests/e2e',
-      testMatch: /(autenticacao|area-logada)\.spec\.ts/,
-      grep: /Proteção de rotas|Login|Cadastro|Perfil incompleto|Logout|Recuperação|App shell/,
+      testMatch: /(autenticacao|area-logada|perfil-avatar)\.spec\.ts/,
+      grep: /Proteção de rotas|Login|Cadastro|Perfil incompleto|Logout|Recuperação|App shell|Avatar/,
       use: { ...mobile390, storageState: SESSAO_COMPLETA },
       dependencies: ['pw-setup'],
     },

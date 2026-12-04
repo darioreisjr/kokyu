@@ -3,9 +3,11 @@ import { test as base } from '@playwright/test';
 import {
   AppShell,
   HomePage,
+  ItemPage,
   NaoEncontradoPage,
   NotasPage,
   PerfilPage,
+  PlanejamentoPage,
   TempoLivrePage,
 } from './pages/app';
 import {
@@ -38,6 +40,8 @@ interface Fixtures {
   perfil: PerfilPage;
   tempoLivre: TempoLivrePage;
   notas: NotasPage;
+  item: ItemPage;
+  planejamento: PlanejamentoPage;
   treinamento: TreinamentoPage;
   naoEncontrado: NaoEncontradoPage;
   /** A fresh account for specs that change or revoke it (logout, recovery, onboarding). */
@@ -55,6 +59,8 @@ export const test = base.extend<Fixtures>({
   perfil: async ({ page }, fornecer) => fornecer(new PerfilPage(page)),
   tempoLivre: async ({ page }, fornecer) => fornecer(new TempoLivrePage(page)),
   notas: async ({ page }, fornecer) => fornecer(new NotasPage(page)),
+  item: async ({ page }, fornecer) => fornecer(new ItemPage(page)),
+  planejamento: async ({ page }, fornecer) => fornecer(new PlanejamentoPage(page)),
   treinamento: async ({ page }, fornecer) => fornecer(new TreinamentoPage(page)),
   naoEncontrado: async ({ page }, fornecer) => fornecer(new NaoEncontradoPage(page)),
 
