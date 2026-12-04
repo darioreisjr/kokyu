@@ -377,3 +377,37 @@ Primeira tela migrada da issue #30 (branch `perf/dados-iniciais-servidor`). Temp
 - Orçamento de bundle: mediana 422,9 KB / 439, rota mais pesada 499,7 KB / 529 (sem recalibrar).
 - **Pendente:** medir o LCP em produção depois do deploy (critério da #30: LCP mobile ≤ 2,5 s e CLS 0), com o
   procedimento da seção 8.
+
+## 10. Treinamento em produção (#31)
+
+Treinamento foi liberado em produção (`treinamento: true`) e medido com o mesmo procedimento da seção 7: sessão
+real num Chrome comum e Lighthouse conectado pela porta de depuração. O frontend em produção é a `main`
+(`a7a33a6`), sem as mudanças da `develop`. Hábitos continua bloqueado (`habitos: false`) e fica para quando for
+liberado.
+
+| Rota                            | Nota | LCP    | LCP observado | TBT    | CLS   | TTI    |
+| ------------------------------- | ---- | ------ | ------------- | ------ | ----- | ------ |
+| `/app/treinamento`              | 87   | 3,51 s | 1,55 s        | 182 ms | 0,000 | 3,86 s |
+| `/app/treinamento/calendario`   | 87   | 3,62 s | 1,05 s        | 293 ms | 0,000 | 4,31 s |
+| `/app/treinamento/exercicios`   | 87   | 3,17 s | 0,87 s        | 262 ms | 0,000 | 3,67 s |
+| `/app/treinamento/treinos/novo` | 88   | 2,41 s | 0,88 s        | 268 ms | 0,000 | 4,08 s |
+
+Mediana de 3 execuções (mobile, throttling simulado); dados em `lighthouse-prod-treinamento.json`. "LCP" é o
+valor simulado que entra na nota; "LCP observado" é o da execução real, sem estrangulamento. A sessão
+(`/sessao/[id]`) ficou de fora: o mock não tem id persistente.
+
+**CLS:** 0 em todas as rotas e execuções.
+
+**LCP acima de 3,5 s** (critério da #31), nas duas rotas no limite:
+
+- **`/app/treinamento`:** o elemento de LCP é o estado vazio ("Você ainda não possui rotinas…"), que não vem no
+  HTML do servidor. O servidor manda o `Skeleton` (`status === 'loading'`) e o texto só aparece depois que o
+  cliente carrega os dados. É o mesmo caso que a seção 9 resolveu em Tempo Livre; vale repetir quando o módulo
+  ler a API real (#43). Com mocks em memória, não há o que buscar no servidor.
+- **`/app/treinamento/calendario`:** o elemento de LCP é o subtítulo ("Treinos planejados, concluídos…"), que
+  já vem no HTML. As miniaturas do Lighthouse mostram a tela completa em 1,5 s e não há erro de hidratação no
+  console. O valor simulado põe a execução do pacote principal de JS (~1 s de CPU) antes dessa pintura, por isso
+  oscila tanto entre execuções (1,66 s, 3,62 s e 3,76 s). Não é atraso visível; nada a corrigir na tela.
+
+Nenhuma rota passa de 3,5 s no LCP observado. O que pesa no simulado é o mesmo da observação da seção 8: o JS do
+cliente e os dados buscados no navegador.
