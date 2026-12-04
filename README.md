@@ -8,10 +8,13 @@ O objetivo final do Kokyu é ser uma central para gerenciar a vida cotidiana: tr
 academia, alimentação, saúde, tarefas, compromissos, hábitos, metas, finanças, filmes/séries,
 lazer e rotina diária.
 
-**Esta primeira etapa não implementa nenhuma dessas funcionalidades.** Ela constrói a fundação:
-arquitetura de frontend, Design System, tokens, infraestrutura de testes, Storybook, layout base
-e a tela de login. Não há backend nesta fase — o login é validado no cliente e a autenticação é
-mockada por trás de um contrato (`AuthService`) pronto para receber um provedor real depois.
+Este repositório contém o frontend do Kokyu (Next.js 16 + React 19 + Kokyu Design System sobre
+Material UI 9). A autenticação (login, cadastro, recuperação de senha e sessão) e a API de domínio
+integram-se ao Supabase e ao backend [`kokyu-sam`](https://github.com/darioreisjr/kokyu-sam). As
+seções da área logada (`/app`) são liberadas progressivamente por feature flags servidas pelo
+backend (`GET /feature-flags/navigation`), com **Respiração**, **Tempo Livre** e **Perfil** ativos
+em produção e demais módulos (`missions`, `daily-rhythm`, `training`, `nutrition`, `habits`,
+`goals`, `settings`) em desenvolvimento incremental.
 
 ## Stack
 
@@ -123,38 +126,30 @@ configurados na toolbar do Storybook (`.storybook/preview.tsx`).
 
 ```
 src/
-  app/                        composição e roteamento (App Router)
-    layout.tsx                 html, fontes, metadata, <Providers>
-    page.tsx                   redireciona "/" → "/login"
-    providers.tsx               agrega os providers da aplicação
-    (auth)/login/page.tsx       tela de login (Server Component)
+  app/                        composição e roteamento (Next.js App Router)
+    (auth)/                   login, criação de conta, recuperação e redefinição de senha
+    app/                      área logada (Respiração, Tempo Livre, Perfil e módulos por flag)
+    auth/callback/            troca do código de sessão do Supabase
+    perfil/completar/         onboarding de perfil
 
-  features/
-    auth/
-      components/               LoginForm, LoginFormPanel, LoginVisualPanel, LoginFooter
-      hooks/                     useLoginForm
-      schemas/                   loginSchema (Zod)
-      services/                  authService (contrato + mock)
-      types/                     AuthCredentials, AuthUser, AuthResult, AuthService
-      constants/                 authText (todo texto pt-BR)
-      __tests__/                 testes de comportamento
+  features/                   módulos de domínio isolados (UI, hooks, schemas, serviços e testes)
+    auth/                     autenticação e recuperação de senha
+    current-user/             sessão e perfil atual
+    home/                     Respiração (síntese do dia)
+    leisure/                  Tempo Livre (biblioteca, para depois, planejamento, notas, lugares)
+    navigation/               shell autenticado e feature flags de navegação
+    onboarding/               completar perfil inicial
+    profile/                  gestão de perfil e avatar
+    daily-rhythm/, goals/, habits/, missions/, nutrition/, settings/, training/, error-pages/
 
-  design-system/
-    tokens/
-      primitives/                cor, espaçamento, borda, sombra, motion, opacidade, z-index,
-                                  breakpoint, container, tipografia
-      semantic/                  tokens de cor com significado de uso (light + dark)
-      component/                 tokens específicos de botão/input/card
-    theme/                       createKokyuTheme(), fontes (next/font), augmentação de tipos
-    providers/                   ThemeRegistry (MUI + App Router)
-    components/                  KokyuButton, KokyuTextField, KokyuPasswordField, KokyuCheckbox,
-                                  KokyuLink, KokyuDivider, KokyuLogo, KokyuAuthCard,
-                                  KokyuGoogleButton
-    foundations/                 stories de documentação visual dos tokens
+  design-system/              Kokyu Design System (tokens, tema, providers, componentes e stories)
+  shared/                     motores e utilitários de domínio compartilhados (ex.: scheduling)
+  lib/                        integração global (api, validação zod/mini, supabase)
 
-test/                          setup e utilitário de render do Vitest
-e2e/                            testes Playwright
-docs/                           arquitetura e Design System em detalhe
+test/                         setup e utilitário de render do Vitest
+e2e/ e tests/e2e/             suítes Playwright (original + Page Objects desktop/mobile)
+perf-audit/                   orçamento de bundle (`bundle-budget.json`) e scripts de medição
+docs/                         arquitetura, Design System, domínios e setup dos agentes de IA
 ```
 
 Detalhes de arquitetura (regra de dependência entre `app`/`features`/`design-system`, quando um

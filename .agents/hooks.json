@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node scripts/ai-hooks/guard-generated.mjs",
+            "command": "node ../scripts/ai-hooks/guard-generated.mjs",
             "timeout": 15
           }
         ]
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node scripts/ai-hooks/format-edited.mjs",
+            "command": "node ../scripts/ai-hooks/format-edited.mjs",
             "timeout": 60
           }
         ]

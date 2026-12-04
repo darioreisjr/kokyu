@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { SIGNED_OUT } from './fixtures/auth';
+import { COMPLETE_PROFILE_USER, SIGNED_OUT } from './fixtures/auth';
 
 // Starts without a session: this spec covers public pages or logs in itself.
 test.use(SIGNED_OUT);
@@ -39,8 +39,8 @@ test.describe('Login flow', () => {
 
     await expect(page.getByText('Informe um e-mail válido')).toBeVisible();
 
-    await email.fill('usuario@example.com');
-    await page.getByLabel('Senha', { exact: true }).fill('super-secreta');
+    await email.fill(COMPLETE_PROFILE_USER.email);
+    await page.getByLabel('Senha', { exact: true }).fill(COMPLETE_PROFILE_USER.password);
     await page.getByRole('button', { name: 'Entrar' }).click();
 
     await expect(page.getByText('Informe um e-mail válido')).toHaveCount(0);
@@ -51,8 +51,8 @@ test.describe('Login flow', () => {
   }) => {
     await page.goto('/login');
 
-    await page.getByLabel('E-mail').fill('usuario@example.com');
-    await page.getByLabel('Senha', { exact: true }).fill('super-secreta');
+    await page.getByLabel('E-mail').fill(COMPLETE_PROFILE_USER.email);
+    await page.getByLabel('Senha', { exact: true }).fill(COMPLETE_PROFILE_USER.password);
     await page.getByRole('button', { name: 'Entrar' }).click();
 
     await expect(page).toHaveURL(/\/app$/);
@@ -63,7 +63,7 @@ test.describe('Login flow', () => {
     await page.goto('/login');
 
     const password = page.getByLabel('Senha', { exact: true });
-    await password.fill('super-secreta');
+    await password.fill(COMPLETE_PROFILE_USER.password);
     await expect(password).toHaveAttribute('type', 'password');
 
     await page.getByRole('button', { name: 'Mostrar senha' }).click();
