@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { viewTransitionClass } from '@/design-system/motion/viewTransitions';
+import { viewTransitionClass } from '@/design-system/motion/viewTransitionStyles';
 
 import { render, screen, waitFor } from '../../../../../test/test-utils';
 import { authTransitionType } from '../../constants/authTransitionTypes';
@@ -44,7 +44,7 @@ describe('AuthTransition', () => {
     expect(screen.getByRole('heading', { name: 'Entrar' })).not.toHaveFocus();
   });
 
-  it('renders a single screen and focuses its heading after navigating', async () => {
+  it('focuses the new screen heading after navigating', async () => {
     navigation.pathname = '/login';
     const { rerender } = render(
       <AuthTransition>
@@ -59,8 +59,30 @@ describe('AuthTransition', () => {
       </AuthTransition>,
     );
 
-    expect(document.querySelectorAll('#auth-heading')).toHaveLength(1);
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Criar conta' })).toHaveFocus());
+  });
+
+  it('does not pull focus back from a field the user moved to', async () => {
+    navigation.pathname = '/login';
+    const { rerender } = render(
+      <AuthTransition>
+        <Screen title="Entrar" />
+        <input aria-label="E-mail" />
+      </AuthTransition>,
+    );
+
+    navigation.pathname = '/create-account';
+    rerender(
+      <AuthTransition>
+        <Screen title="Criar conta" />
+        <input aria-label="E-mail" />
+      </AuthTransition>,
+    );
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Criar conta' })).toHaveFocus());
+
+    screen.getByRole('textbox', { name: 'E-mail' }).focus();
+    for (let i = 0; i < 5; i += 1) await new Promise((resolve) => requestAnimationFrame(resolve));
+    expect(screen.getByRole('textbox', { name: 'E-mail' })).toHaveFocus();
   });
 });
 

@@ -4,7 +4,10 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, type ReactNode, type ViewTransitionClassPerType } from 'react';
 
 import { ViewTransition } from '@/design-system/motion/ViewTransition';
-import { viewTransitionClass, ViewTransitionStyles } from '@/design-system/motion/viewTransitions';
+import {
+  viewTransitionClass,
+  ViewTransitionStyles,
+} from '@/design-system/motion/viewTransitionStyles';
 import { useEffectiveReducedMotion } from '@/design-system/providers/MotionPreferenceProvider';
 import { usePreferences } from '@/features/settings/providers/PreferencesProvider';
 
@@ -13,32 +16,39 @@ import { authTransitionType } from '../../constants/authTransitionTypes';
 /** Generous upper bound on how many paints `focusNewHeading` will keep re-asserting focus for. */
 const FOCUS_RETRY_FRAME_BUDGET = 15;
 
-function focusNewHeading() {
-  // Only one screen is ever in the DOM (the outgoing one survives only as
-  // the browser's view-transition snapshot), so `#auth-heading` already
-  // is the new screen's heading. A single deferred `.focus()` measured
-  // flaky in practice (some navigations need more paints before the old
-  // focus target is gone), so this re-asserts focus every frame until it
-  // sticks (verified on the next frame) or the budget runs out.
+/** Whether focus was lost (nobody else, e.g. the user or a password manager, has taken it). */
+function focusIsLost(): boolean {
+  const active = document.activeElement;
+  return !active || active === document.body || !active.isConnected;
+}
+
+/**
+ * Focuses the new screen's `#auth-heading` and returns a cancel function.
+ *
+ * Only one screen is ever in the DOM (the outgoing one survives only as the
+ * browser's view-transition snapshot), so `#auth-heading` already is the
+ * new screen's heading. A single deferred `.focus()` measured flaky in
+ * practice (some navigations need more paints before the old focus target
+ * is gone), so this retries on the next frames while focus is still lost,
+ * up to a budget — never pulling focus back from something that took it.
+ */
+function focusNewHeading(): () => void {
   let attemptsLeft = FOCUS_RETRY_FRAME_BUDGET;
+  let frame = 0;
 
   function attempt() {
-    const heading = document.getElementById('auth-heading');
     attemptsLeft -= 1;
-    if (!heading) {
-      if (attemptsLeft > 0) requestAnimationFrame(attempt);
-      return;
-    }
-
-    heading.focus();
+    const heading = document.getElementById('auth-heading');
+    if (heading && document.activeElement !== heading) heading.focus();
     if (attemptsLeft <= 0) return;
 
-    requestAnimationFrame(() => {
-      if (document.activeElement !== heading) attempt();
+    frame = requestAnimationFrame(() => {
+      if (!heading || focusIsLost()) attempt();
     });
   }
 
-  requestAnimationFrame(attempt);
+  frame = requestAnimationFrame(attempt);
+  return () => cancelAnimationFrame(frame);
 }
 
 type TransitionClassMap = ViewTransitionClassPerType;
@@ -100,7 +110,7 @@ export function AuthTransition({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (focusedPathname.current === pathname) return;
     focusedPathname.current = pathname;
-    focusNewHeading();
+    return focusNewHeading();
   }, [pathname]);
 
   return (
