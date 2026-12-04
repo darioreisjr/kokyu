@@ -738,6 +738,236 @@
     "perfil.remover_foto": {
       "role": "button",
       "name": "Remover foto"
+    },
+    "shell.link_treinamento": {
+      "role": "link",
+      "name": "Treinamento"
+    },
+    "home.vazio_planejar_treino": {
+      "role": "button",
+      "name": "Planejar treino"
+    },
+    "trein.titulo": {
+      "role": "heading",
+      "name": "Treinamento",
+      "level": 1
+    },
+    "trein.tab_hoje": {
+      "role": "tab",
+      "name": "Hoje"
+    },
+    "trein.tab_calendario": {
+      "role": "tab",
+      "name": "Calendário"
+    },
+    "trein.tab_treinos": {
+      "role": "tab",
+      "name": "Meus treinos"
+    },
+    "trein.tab_programas": {
+      "role": "tab",
+      "name": "Programas"
+    },
+    "trein.tab_exercicios": {
+      "role": "tab",
+      "name": "Exercícios"
+    },
+    "trein.tab_progresso": {
+      "role": "tab",
+      "name": "Progresso"
+    },
+    "trein.tab_historico": {
+      "role": "tab",
+      "name": "Histórico"
+    },
+    "trein.criar_treino": {
+      "role": "link",
+      "name": "Criar treino"
+    },
+    "trein.nome": {
+      "role": "textbox",
+      "name": "Nome"
+    },
+    "trein.adicionar_exercicio": {
+      "role": "button",
+      "name": "Adicionar exercício"
+    },
+    "trein.dialog_exercicio": {
+      "role": "dialog",
+      "name": "Adicionar exercício"
+    },
+    "trein.buscar_exercicio": {
+      "role": "textbox",
+      "name": "Buscar exercício"
+    },
+    "trein.adicionar_serie": {
+      "role": "button",
+      "name": "Adicionar série"
+    },
+    "trein.salvar_treino": {
+      "role": "button",
+      "name": "Criar treino"
+    },
+    "trein.planejar": {
+      "role": "button",
+      "name": "Planejar treino"
+    },
+    "trein.dialog_planejar": {
+      "role": "dialog",
+      "name": "Planejar treino"
+    },
+    "trein.rotina": {
+      "role": "combobox",
+      "name": "Rotina"
+    },
+    "trein.confirmar_planejar": {
+      "role": "button",
+      "name": "Planejar"
+    },
+    "trein.proximo_periodo": {
+      "role": "button",
+      "name": "Próximo período"
+    },
+    "trein.menu_reagendar": {
+      "role": "menuitem",
+      "name": "Reagendar"
+    },
+    "trein.menu_pular": {
+      "role": "menuitem",
+      "name": "Pular"
+    },
+    "trein.dialog_reagendar": {
+      "role": "dialog",
+      "name": "Reagendar treino"
+    },
+    "trein.mover": {
+      "role": "button",
+      "name": "Mover para outra data"
+    },
+    "trein.treino_de_hoje": {
+      "text": "Treino de hoje",
+      "exact": true
+    },
+    "trein.iniciar": {
+      "role": "button",
+      "name": "Iniciar treino"
+    },
+    "trein.iniciar_livre": {
+      "role": "button",
+      "name": "Iniciar treino livre"
+    },
+    "trein.concluir_serie": {
+      "role": "button",
+      "name": "Concluir série"
+    },
+    "trein.descanso_mais15": {
+      "role": "button",
+      "name": "+15s"
+    },
+    "trein.pular_descanso": {
+      "role": "button",
+      "name": "Pular descanso"
+    },
+    "trein.proximo_exercicio": {
+      "role": "button",
+      "name": "Próximo"
+    },
+    "trein.finalizar": {
+      "role": "button",
+      "name": "Finalizar"
+    },
+    "trein.dialog_como_foi": {
+      "role": "dialog",
+      "name": "Como foi o treino?"
+    },
+    "trein.finalizar_treino": {
+      "role": "button",
+      "name": "Finalizar treino"
+    },
+    "trein.pular_avaliacao": {
+      "role": "button",
+      "name": "Pular"
+    },
+    "trein.dialog_resumo": {
+      "role": "dialog",
+      "name": "Treino concluído"
+    },
+    "trein.concluir_resumo": {
+      "role": "button",
+      "name": "Concluir"
+    },
+    "trein.salvar_como_rotina": {
+      "role": "button",
+      "name": "Salvar como rotina"
+    },
+    "trein.historico_titulo": {
+      "role": "heading",
+      "name": "Histórico"
+    },
+    "trein.progresso_titulo": {
+      "role": "heading",
+      "name": "Progresso"
+    },
+    "trein.total_treinos": {
+      "text": "Total de treinos",
+      "exact": true
+    },
+    "trein.novo_programa": {
+      "role": "heading",
+      "name": "Novo programa"
+    },
+    "trein.duracao_semanas": {
+      "label": "Duração (semanas)"
+    },
+    "trein.adicionar_bloco": {
+      "role": "button",
+      "name": "Adicionar bloco"
+    },
+    "trein.adicionar_semana": {
+      "role": "button",
+      "name": "Adicionar semana"
+    },
+    "trein.criar_programa": {
+      "role": "button",
+      "name": "Criar programa"
+    },
+    "trein.iniciar_programa": {
+      "role": "button",
+      "name": "Iniciar programa"
+    },
+    "trein.exercicios_titulo": {
+      "role": "heading",
+      "name": "Exercícios"
+    },
+    "trein.buscar_exercicios": {
+      "label": "Buscar exercícios"
+    },
+    "trein.musculo": {
+      "label": "Músculo"
+    },
+    "trein.favoritar": {
+      "role": "button",
+      "name": "Adicionar aos favoritos"
+    },
+    "trein.desfavoritar": {
+      "role": "button",
+      "name": "Remover dos favoritos"
+    },
+    "trein.novo_programa_link": {
+      "role": "link",
+      "name": "^(Novo programa|Criar programa)$",
+      "regex": true
+    },
+    "trein.dia_seg": {
+      "label": "Seg"
+    },
+    "trein.status_ativo": {
+      "text": "Ativo",
+      "exact": true
+    },
+    "trein.reagendar_dia": {
+      "role": "spinbutton",
+      "name": "Dia"
     }
   },
   "rotas": {

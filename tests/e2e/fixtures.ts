@@ -17,6 +17,7 @@ import {
   OnboardingPage,
   RedefinirSenhaPage,
 } from './pages/auth';
+import { TreinamentoPage } from './pages/treinamento';
 import { criarConta, type Conta } from './support/contas';
 
 /** `test.use(DESLOGADO)` for specs that must start without a session. */
@@ -41,6 +42,7 @@ interface Fixtures {
   notas: NotasPage;
   item: ItemPage;
   planejamento: PlanejamentoPage;
+  treinamento: TreinamentoPage;
   naoEncontrado: NaoEncontradoPage;
   /** A fresh account for specs that change or revoke it (logout, recovery, onboarding). */
   contaNova: (opcoes: { completo: boolean }) => Promise<Conta>;
@@ -59,6 +61,7 @@ export const test = base.extend<Fixtures>({
   notas: async ({ page }, fornecer) => fornecer(new NotasPage(page)),
   item: async ({ page }, fornecer) => fornecer(new ItemPage(page)),
   planejamento: async ({ page }, fornecer) => fornecer(new PlanejamentoPage(page)),
+  treinamento: async ({ page }, fornecer) => fornecer(new TreinamentoPage(page)),
   naoEncontrado: async ({ page }, fornecer) => fornecer(new NaoEncontradoPage(page)),
 
   // Playwright exige o padrão desestruturado no primeiro argumento.
