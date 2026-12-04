@@ -31,10 +31,16 @@ sempre passa (`1x00000000000000000000AA`), igual ao CI; o Supabase local não ex
 
 ## Feature flags no backend local
 
-`respiracao`, `tempo-livre` e `perfil` estão **ligadas**. `missoes`, `ritmo-diario`, `treinamento`,
+`respiracao`, `tempo-livre` e `perfil` estão **ligadas**. `missoes`, `ritmo-diario`,
 `nutricao`, `habitos`, `metas` e `configuracoes` estão **desligadas** (constante
 `NAVIGATION_FEATURE_FLAGS` no backend). Os módulos desligados usam mocks em memória no front e
 não são alcançáveis pela UI nem por URL: só dá para testar o redirect de bloqueio.
+
+`treinamento` está ligada na branch `feat/liberar-treinamento` do kokyu-sam e desligada na
+`develop`. Os testes leem a flag do backend (`GET /feature-flags/navigation`): com ela ligada
+rodam `tests/e2e/treinamento.spec.ts` e o F16; com ela desligada, o redirect de bloqueio. O
+módulo ainda lê um mock em memória no navegador (o que se cria some no reload), e a home não
+mostra treinos reais: os dois ficam pendentes até a feature usar a API.
 
 ## Rotas
 
@@ -69,7 +75,7 @@ perfil completo, **O** exige login com perfil incompleto, **F** bloqueada por fl
 | `/app/tempo-livre/item/[id]/editar`         | L      | dinâmica                                                                          |
 | `/app/missoes/**` (13 rotas)                | F      | inbox, próximas, aguardando, backlog, concluídas, revisão, projetos, nova, `[id]` |
 | `/app/ritmo-diario/**` (7 rotas)            | F      | calendário, foco, inbox, revisão, rotinas, semana                                 |
-| `/app/treinamento/**` (17 rotas)            | F      | programas, treinos, exercícios, sessão, histórico, progresso, recuperação         |
+| `/app/treinamento/**` (17 rotas)            | F/L    | programas, treinos, exercícios, sessão, histórico, progresso, recuperação         |
 | `/app/nutricao/**` (8 rotas)                | F      | receitas, planejamento, compras, despensa                                         |
 | `/app/habitos/**` (13 rotas)                | F      | rotinas, calendário, progresso, revisões, arquivados                              |
 | `/app/metas/**` (9 rotas)                   | F      | check-ins, concluídas, em andamento, histórico, planejamento                      |
@@ -78,28 +84,35 @@ perfil completo, **O** exige login com perfil incompleto, **F** bloqueada por fl
 
 ## Fluxos
 
-| #   | Fluxo                                                   | Prioridade | Pré-condições                 | O que cobre                                                                                                  |
-| --- | ------------------------------------------------------- | ---------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| F01 | Proteção de rotas e redirects                           | crítico    | deslogado e logado            | regras 1, 2, 3, 6; deep link protegido                                                                       |
-| F02 | Login                                                   | crítico    | usuário completo              | caminho feliz, vazio, e-mail inválido, senha errada, mostrar senha, persistência após reload, voltar/avançar |
-| F03 | Cadastro + confirmação por e-mail + onboarding          | crítico    | Mailpit acessível             | validações (vazio, <18 anos, senha fraca), cadastro, link do e-mail, `/perfil/completar`, chegada em `/app`  |
-| F04 | Gate de perfil incompleto                               | crítico    | usuário com perfil incompleto | deep link `/app/tempo-livre` → `/perfil/completar?returnTo=…` → volta à rota pedida                          |
-| F05 | Logout                                                  | crítico    | usuário dedicado              | sair, sessão destruída, `/app` volta a exigir login, botão voltar não reabre a área logada                   |
-| F06 | Recuperação de senha                                    | crítico    | Mailpit                       | validações, envio, e-mail recebido, link, `/reset-password`, nova senha, login com ela                       |
-| F07 | Respiração (home)                                       | alto       | logado                        | renderização, seções, personalização                                                                         |
-| F08 | Perfil                                                  | alto       | logado                        | carregar, editar nome, validar idade, persistência após reload, descartar, avatar                            |
-| F09 | Tempo Livre — captura e organização                     | alto       | logado                        | captura rápida, Para depois, organizar, Biblioteca, detalhe do item, item inexistente                        |
-| F10 | Tempo Livre — Notas (CRUD)                              | alto       | logado                        | criar, validar vazio, editar, persistir, arquivar                                                            |
-| F11 | Tempo Livre — Planejamento, Hobbies, Lugares, Histórico | médio      | logado                        | criação e listagem em cada sub-rota                                                                          |
-| F12 | Navegação do app shell                                  | médio      | logado                        | sidebar desktop, drawer mobile, item ativo, módulos bloqueados                                               |
-| F13 | 404                                                     | médio      | nenhum                        | rota desconhecida, CTA de volta                                                                              |
-| F14 | Responsivo (overflow horizontal)                        | médio      | logado e deslogado            | todas as rotas acessíveis em 390×844                                                                         |
+| #   | Fluxo                                                   | Prioridade | Pré-condições                 | O que cobre                                                                                                                                                     |
+| --- | ------------------------------------------------------- | ---------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F01 | Proteção de rotas e redirects                           | crítico    | deslogado e logado            | regras 1, 2, 3, 6; deep link protegido                                                                                                                          |
+| F02 | Login                                                   | crítico    | usuário completo              | caminho feliz, vazio, e-mail inválido, senha errada, mostrar senha, persistência após reload, voltar/avançar                                                    |
+| F03 | Cadastro + confirmação por e-mail + onboarding          | crítico    | Mailpit acessível             | validações (vazio, <18 anos, senha fraca), cadastro, link do e-mail, `/perfil/completar`, chegada em `/app`                                                     |
+| F04 | Gate de perfil incompleto                               | crítico    | usuário com perfil incompleto | deep link `/app/tempo-livre` → `/perfil/completar?returnTo=…` → volta à rota pedida                                                                             |
+| F05 | Logout                                                  | crítico    | usuário dedicado              | sair, sessão destruída, `/app` volta a exigir login, botão voltar não reabre a área logada                                                                      |
+| F06 | Recuperação de senha                                    | crítico    | Mailpit                       | validações, envio, e-mail recebido, link, `/reset-password`, nova senha, login com ela                                                                          |
+| F07 | Respiração (home)                                       | alto       | logado                        | renderização, seções, personalização                                                                                                                            |
+| F08 | Perfil                                                  | alto       | logado                        | carregar, editar nome, validar idade, persistência após reload, descartar, avatar (recortar, cancelar, salvar e remover com persistência; também no onboarding) |
+| F09 | Tempo Livre — captura e organização                     | alto       | logado                        | captura rápida, Para depois, organizar, Biblioteca, detalhe do item, edição do item (status, duração, tags), item inexistente                                   |
+| F10 | Tempo Livre — Notas (CRUD)                              | alto       | logado                        | criar, validar vazio, editar, persistir, arquivar                                                                                                               |
+| F11 | Tempo Livre — Planejamento, Hobbies, Lugares, Histórico | médio      | logado                        | criação e listagem em cada sub-rota; edição e arquivamento de plano; "O que cabe agora?" com filtros; nota e Histórico                                          |
+| F12 | Navegação do app shell                                  | médio      | logado                        | sidebar desktop, drawer mobile, item ativo, módulos bloqueados                                                                                                  |
+| F13 | 404                                                     | médio      | nenhum                        | rota desconhecida, CTA de volta                                                                                                                                 |
+| F14 | Responsivo (overflow horizontal)                        | médio      | logado e deslogado            | todas as rotas acessíveis em 390×844                                                                                                                            |
+| F15 | Flags na navegação client-side                          | alto       | logado                        | home sem atalho para módulo bloqueado, sidebar com módulos bloqueados desabilitados                                                                             |
+| F16 | Treinamento                                             | alto       | logado; flag `treinamento`    | sidebar, biblioteca de exercícios, deep link de novo programa; com a flag desligada, o redirect                                                                 |
 
 Fluxos críticos (F01–F06) rodam em desktop 1440×900 e mobile 390×844.
+
+Na suíte `tests/e2e`, F08 (avatar) e F09/F11 (edição e sugestões, #42) ficam em `perfil-avatar.spec.ts` e `tempo-livre.spec.ts`; o avatar roda também no mobile.
 
 ### Fora do alcance
 
 - Login com Google (OAuth real de terceiros, sem provedor local).
 - Módulos bloqueados por flag: só o redirect é testável.
+- Treinamento: persistência e home com dados reais (o módulo ainda usa mock em memória).
+- Treinamento em Firefox, WebKit e tablet: o antigo `e2e/training.spec.ts` rodava nesses projetos;
+  `tests/e2e/treinamento.spec.ts` roda só em `e2e-desktop` (o caso mobile emula 390×844 no Chromium).
 - Troca de tema e idioma: ficam em `/app/configuracoes`, que está bloqueada.
 - PWA/offline: não há service worker nem manifest de PWA no projeto.

@@ -2,14 +2,96 @@ import { expect, type Locator, type Page } from '@playwright/test';
 
 import { el } from '../support/seletores';
 
+export interface MedicaoTransicao {
+  /** Most `#auth-heading` elements seen at once during the window. */
+  titulos: number;
+  /** Most `<form>` elements seen at once during the window. */
+  formularios: number;
+  /** Whether the document scrolled horizontally at any point. */
+  overflow: boolean;
+  /** How many view transitions the browser started. */
+  viewTransitions: number;
+  /** Most `kokyu-vt-*` animations running at once on view-transition pseudo-elements. */
+  animacoes: number;
+}
+
 /**
- * Navigating between auth screens renders the incoming screen twice for
- * ~400ms (AuthTransition's exit animation receives the new children), so
- * wait until a single copy is left before interacting.
+ * Clicks `link` and samples the DOM on every frame until the URL changes,
+ * then for `janelaMs` more (the whole swap animation), to catch anything
+ * that only exists while the screens are swapping. Fails after `limiteMs`
+ * if the navigation never happens.
  */
-export async function unico(locator: Locator): Promise<Locator> {
-  await expect(locator).toHaveCount(1);
-  return locator;
+export async function medirTransicao(
+  page: Page,
+  link: Locator,
+  janelaMs = 600,
+  limiteMs = 10_000,
+): Promise<MedicaoTransicao> {
+  const alvo = await link.elementHandle();
+  return page.evaluate(
+    async ({ alvo, janelaMs, limiteMs }) => {
+      let viewTransitions = 0;
+      const original = document.startViewTransition?.bind(document);
+      if (original) {
+        document.startViewTransition = ((...args: Parameters<typeof original>) => {
+          viewTransitions += 1;
+          return original(...args);
+        }) as typeof original;
+      }
+
+      const medicao = {
+        titulos: 0,
+        formularios: 0,
+        overflow: false,
+        viewTransitions: 0,
+        animacoes: 0,
+      };
+      const amostrar = () => {
+        medicao.titulos = Math.max(
+          medicao.titulos,
+          document.querySelectorAll('#auth-heading').length,
+        );
+        medicao.formularios = Math.max(
+          medicao.formularios,
+          document.querySelectorAll('form').length,
+        );
+        medicao.animacoes = Math.max(
+          medicao.animacoes,
+          document
+            .getAnimations()
+            .filter(
+              (animacao) =>
+                animacao instanceof CSSAnimation && animacao.animationName.startsWith('kokyu-vt'),
+            ).length,
+        );
+        medicao.overflow ||=
+          document.documentElement.scrollWidth > document.documentElement.clientWidth;
+      };
+
+      const origem = location.pathname;
+      const limite = performance.now() + limiteMs;
+      let fim = Number.POSITIVE_INFINITY;
+      (alvo as HTMLElement).click();
+      await new Promise<void>((pronto, falha) => {
+        const quadro = () => {
+          amostrar();
+          const agora = performance.now();
+          if (fim === Number.POSITIVE_INFINITY && location.pathname !== origem) {
+            fim = agora + janelaMs;
+          }
+          if (agora >= fim) pronto();
+          else if (agora >= limite)
+            falha(new Error(`navegação a partir de ${origem} não aconteceu`));
+          else requestAnimationFrame(quadro);
+        };
+        requestAnimationFrame(quadro);
+      });
+
+      if (original) document.startViewTransition = original;
+      return { ...medicao, viewTransitions };
+    },
+    { alvo, janelaMs, limiteMs },
+  );
 }
 
 /** MUI date field: typing into the Day section advances through Month and Year. */
@@ -33,7 +115,7 @@ export class LoginPage {
 
   async abrir(): Promise<void> {
     await this.page.goto('/login');
-    await expect(await unico(this.titulo())).toBeVisible();
+    await expect(this.titulo()).toBeVisible();
   }
 
   async entrarCom(email: string, senha: string): Promise<void> {
@@ -55,6 +137,7 @@ export class CadastroPage {
   readonly senha = () => el(this.page, 'cadastro.senha');
   readonly confirmar = () => el(this.page, 'cadastro.confirmar');
   readonly criar = () => el(this.page, 'cadastro.criar');
+  readonly entrar = () => el(this.page, 'cadastro.entrar');
   readonly requisitos = () => el(this.page, 'cadastro.requisitos');
   readonly sucesso = () => el(this.page, 'cadastro.sucesso');
   readonly usernameDisponivel = () => el(this.page, 'cadastro.username_disponivel');
@@ -113,4 +196,5 @@ export class OnboardingPage {
   readonly username = () => el(this.page, 'onb.username');
   readonly dia = () => el(this.page, 'onb.dia');
   readonly continuar = () => el(this.page, 'onb.continuar');
+  readonly usernameDisponivel = () => el(this.page, 'cadastro.username_disponivel');
 }

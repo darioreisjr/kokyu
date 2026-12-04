@@ -4,7 +4,7 @@ export const duration = {
   fast: '150ms',
   normal: '200ms',
   slow: '360ms',
-  /** Whole-screen transitions (e.g. login ↔ create account) — longer than any single-element feedback duration. */
+  /** Whole-screen transitions (route view transitions, panel swaps) — longer than any single-element feedback duration. */
   slower: '480ms',
 } as const;
 

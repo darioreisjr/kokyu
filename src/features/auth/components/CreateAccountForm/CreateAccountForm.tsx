@@ -27,6 +27,7 @@ import type { UsernameAvailability } from '../../types/createAccount.types';
 import { PasswordRequirements } from '../PasswordRequirements/PasswordRequirements';
 import { PasswordStrength } from '../PasswordStrength/PasswordStrength';
 import { Turnstile } from '../Turnstile/Turnstile';
+import { authTransitionType } from '../../constants/authTransitionTypes';
 
 const text = authText.createAccount;
 
@@ -222,6 +223,7 @@ export function CreateAccountForm() {
               <Button
                 component={Link}
                 href="/login"
+                transitionTypes={[authTransitionType.toSignIn]}
                 color="inherit"
                 size="small"
                 sx={{

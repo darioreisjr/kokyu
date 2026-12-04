@@ -13,26 +13,38 @@ export type CurrentUserServerResult =
   | { status: 'error'; error: unknown };
 
 /**
- * Server Component/Route Handler helper — reads the Supabase session
- * cookie (already refreshed by `proxy.ts` on every request) and, if one
- * exists, calls the backend's `GET /me` with it. `getSession()` (not
- * `getUser()`) is deliberate here: the access token is only ever handed
- * to *our own* backend, which independently verifies the JWT — there's
- * no need to pay for a second round trip to Supabase just to read a
- * token back out of an already-trusted cookie jar.
+ * The current session's access token, read from the Supabase session
+ * cookie (already refreshed by `proxy.ts` on every request), or `null`
+ * without a session. `getSession()` (not `getUser()`) is deliberate: the
+ * token is only ever handed to *our own* backend, which independently
+ * verifies the JWT — no need for a second round trip to Supabase just to
+ * read a token back out of an already-trusted cookie jar.
+ *
+ * Wrapped in React's `cache()`: the `/app` layout (`/me`) and a section
+ * layout loading its initial data render in parallel on the same request,
+ * and share one read of the cookie jar.
  */
-export async function getCurrentUserServer(): Promise<CurrentUserServerResult> {
+export const getServerAccessToken = cache(async (): Promise<string | null> => {
   const supabase = await createClient();
   const {
     data: { session },
   } = await supabase.auth.getSession();
+  return session?.access_token ?? null;
+});
 
-  if (!session) {
+/**
+ * Server Component/Route Handler helper — calls the backend's `GET /me`
+ * with the session's access token, if there is a session.
+ */
+export async function getCurrentUserServer(): Promise<CurrentUserServerResult> {
+  const accessToken = await getServerAccessToken();
+
+  if (!accessToken) {
     return { status: 'unauthenticated' };
   }
 
   try {
-    const currentUser = await apiRequest<CurrentUser>('/me', { accessToken: session.access_token });
+    const currentUser = await apiRequest<CurrentUser>('/me', { accessToken });
     return { status: 'authenticated', currentUser };
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
@@ -84,17 +96,12 @@ export const getNavigationFlagsServer = cache(async (): Promise<Record<string, b
  * Generic authenticated backend call from a Server Component/Route
  * Handler — attaches the current session's access token automatically.
  * Prefer `getCurrentUserServer()` for `/me` itself; this is for
- * everything else a server-side caller needs (none yet, but kept
- * alongside it rather than duplicated per call site later).
+ * everything else a server-side caller needs (Tempo Livre's initial
+ * item list, `features/leisure/services/getInitialLeisureItems.server.ts`).
  */
 export async function apiFetchServer<T>(
   path: string,
   init: Omit<ApiRequestInit, 'accessToken'> = {},
 ): Promise<T> {
-  const supabase = await createClient();
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-
-  return apiRequest<T>(path, { ...init, accessToken: session?.access_token ?? null });
+  return apiRequest<T>(path, { ...init, accessToken: await getServerAccessToken() });
 }

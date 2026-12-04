@@ -17,6 +17,7 @@ import {
 import { authText } from '../../constants/authText';
 import { useLoginForm } from '../../hooks/useLoginForm';
 import { Turnstile } from '../Turnstile/Turnstile';
+import { authTransitionType } from '../../constants/authTransitionTypes';
 
 const text = authText.login;
 
@@ -81,7 +82,11 @@ export function LoginForm() {
         direction="row"
         sx={{ alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', rowGap: 1 }}
       >
-        <KokyuLink href="/forgot-password" variant="body2">
+        <KokyuLink
+          href="/forgot-password"
+          transitionTypes={[authTransitionType.micro]}
+          variant="body2"
+        >
           {text.forgotPassword}
         </KokyuLink>
       </Stack>

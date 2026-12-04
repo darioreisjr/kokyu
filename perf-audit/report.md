@@ -336,3 +336,78 @@ nas duas rodadas; a diferença está dentro da variação entre execuções. Dad
 Nenhum item pendente. Fica como observação para o futuro: o LCP das rotas `/app` continua dominado pelo JS do
 cliente e pelos dados buscados no navegador; o próximo passo natural, quando os mocks virarem API real, é levar a
 busca inicial de dados para o servidor.
+
+## 9. Dados iniciais no servidor: Tempo Livre (#30)
+
+Primeira tela migrada da issue #30 (branch `perf/dados-iniciais-servidor`). Tempo Livre é a única feature de
+`/app` que já lê a API real; as demais continuam com mocks em memória e seguem bloqueadas.
+
+### O que mudou
+
+- `app/app/tempo-livre/layout.tsx` busca `GET /leisure/items` no servidor
+  (`getInitialLeisureItems.server.ts`, via `apiFetchServer`) e entrega a lista ao SWR como `fallback`
+  (`LeisureInitialData`). Para depois, Biblioteca, Lugares e Hobbies pintam os itens no HTML, sem skeleton; o
+  SWR revalida depois da hidratação, como antes.
+- **Chave e versão:** o `fallback` usa a mesma chave de `useLeisureSWR(leisureKeys.items)` com a versão inicial
+  (`INITIAL_LEISURE_DATA_VERSION`, em `constants/leisureSwrKeys.ts`). Depois de qualquer escrita a versão muda e
+  o dado do servidor não aparece mais.
+- **Falha não quebra a página:** sem sessão, erro do backend ou mais de 1,5 s
+  (`INITIAL_LEISURE_ITEMS_TIMEOUT_MS`), a lista vem `null` e as telas voltam a buscar no navegador.
+- **Sem waterfall:** o layout de Tempo Livre renderiza em paralelo com o de `/app` (`/me` + flags). O token da
+  sessão (`getServerAccessToken`) fica em `React.cache`, então os dois leem o cookie uma vez por requisição.
+- **`await` com timeout, sem `<Suspense>`:** todas as telas abaixo do layout precisam da lista no primeiro paint.
+  Com streaming, o HTML chegaria com o skeleton do mesmo jeito.
+
+### Limites
+
+- **Hoje** (`/app/tempo-livre`) também usa o plano do dia (`planForDate`), cuja chave depende da data no fuso do
+  navegador. Buscá-lo no servidor arriscaria divergência na hidratação perto da meia-noite, então ele continua no
+  cliente: Hoje mostra o skeleton até o plano chegar, mas a lista de itens já está em cache.
+- **Navegação client-side:** entrar em Tempo Livre vindo de outra seção espera a lista no servidor (até 1,5 s)
+  antes de trocar a tela, em vez de trocar na hora e mostrar o skeleton.
+- **Perfil:** já resolvido antes desta mudança. O formulário recebe o usuário do `/me` que o layout de `/app` já
+  buscou.
+
+### Verificação
+
+- `tests/e2e/tempo-livre-servidor.spec.ts`: com JavaScript desligado, a Biblioteca chega com o item no HTML e sem
+  skeleton; com JavaScript e a busca do navegador segurada, a tela hidratada e a troca de aba não mostram
+  skeleton nem erro de hidratação.
+- Sem sessão, a busca no servidor nem chega ao backend (o layout de `/app` redireciona de qualquer jeito).
+- Orçamento de bundle: mediana 422,9 KB / 439, rota mais pesada 499,7 KB / 529 (sem recalibrar).
+- **Pendente:** medir o LCP em produção depois do deploy (critério da #30: LCP mobile ≤ 2,5 s e CLS 0), com o
+  procedimento da seção 8.
+
+## 10. Treinamento em produção (#31)
+
+Treinamento foi liberado em produção (`treinamento: true`) e medido com o mesmo procedimento da seção 7: sessão
+real num Chrome comum e Lighthouse conectado pela porta de depuração. O frontend em produção é a `main`
+(`a7a33a6`), sem as mudanças da `develop`. Hábitos continua bloqueado (`habitos: false`) e fica para quando for
+liberado.
+
+| Rota                            | Nota | LCP    | LCP observado | TBT    | CLS   | TTI    |
+| ------------------------------- | ---- | ------ | ------------- | ------ | ----- | ------ |
+| `/app/treinamento`              | 87   | 3,51 s | 1,55 s        | 182 ms | 0,000 | 3,86 s |
+| `/app/treinamento/calendario`   | 87   | 3,62 s | 1,05 s        | 293 ms | 0,000 | 4,31 s |
+| `/app/treinamento/exercicios`   | 87   | 3,17 s | 0,87 s        | 262 ms | 0,000 | 3,67 s |
+| `/app/treinamento/treinos/novo` | 88   | 2,41 s | 0,88 s        | 268 ms | 0,000 | 4,08 s |
+
+Mediana de 3 execuções (mobile, throttling simulado); dados em `lighthouse-prod-treinamento.json`. "LCP" é o
+valor simulado que entra na nota; "LCP observado" é o da execução real, sem estrangulamento. A sessão
+(`/sessao/[id]`) ficou de fora: o mock não tem id persistente.
+
+**CLS:** 0 em todas as rotas e execuções.
+
+**LCP acima de 3,5 s** (critério da #31), nas duas rotas no limite:
+
+- **`/app/treinamento`:** o elemento de LCP é o estado vazio ("Você ainda não possui rotinas…"), que não vem no
+  HTML do servidor. O servidor manda o `Skeleton` (`status === 'loading'`) e o texto só aparece depois que o
+  cliente carrega os dados. É o mesmo caso que a seção 9 resolveu em Tempo Livre; vale repetir quando o módulo
+  ler a API real (#43). Com mocks em memória, não há o que buscar no servidor.
+- **`/app/treinamento/calendario`:** o elemento de LCP é o subtítulo ("Treinos planejados, concluídos…"), que
+  já vem no HTML. As miniaturas do Lighthouse mostram a tela completa em 1,5 s e não há erro de hidratação no
+  console. O valor simulado põe a execução do pacote principal de JS (~1 s de CPU) antes dessa pintura, por isso
+  oscila tanto entre execuções (1,66 s, 3,62 s e 3,76 s). Não é atraso visível; nada a corrigir na tela.
+
+Nenhuma rota passa de 3,5 s no LCP observado. O que pesa no simulado é o mesmo da observação da seção 8: o JS do
+cliente e os dados buscados no navegador.
