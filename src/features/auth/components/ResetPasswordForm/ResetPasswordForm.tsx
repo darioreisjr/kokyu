@@ -17,6 +17,7 @@ import { authText } from '../../constants/authText';
 import { useResetPasswordForm } from '../../hooks/useResetPasswordForm';
 import { PasswordRequirements } from '../PasswordRequirements/PasswordRequirements';
 import { PasswordStrength } from '../PasswordStrength/PasswordStrength';
+import { authTransitionType } from '../../constants/authTransitionTypes';
 
 const text = authText.resetPassword;
 
@@ -68,6 +69,7 @@ export function ResetPasswordForm({ hasValidSession }: ResetPasswordFormProps) {
         <Button
           component={NextLink}
           href="/forgot-password"
+          transitionTypes={[authTransitionType.micro]}
           variant="contained"
           size="large"
           fullWidth
@@ -95,7 +97,14 @@ export function ResetPasswordForm({ hasValidSession }: ResetPasswordFormProps) {
             {text.successDescription}
           </Typography>
         </Stack>
-        <Button component={NextLink} href="/login" variant="contained" size="large" fullWidth>
+        <Button
+          component={NextLink}
+          href="/login"
+          transitionTypes={[authTransitionType.micro]}
+          variant="contained"
+          size="large"
+          fullWidth
+        >
           {text.goToLogin}
         </Button>
       </Stack>

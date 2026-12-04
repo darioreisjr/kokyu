@@ -9,9 +9,23 @@ export interface KokyuLinkProps extends Omit<MuiLinkProps, 'href' | 'component'>
    * browser doesn't prefetch it and log a 404.
    */
   prefetch?: boolean;
+  /**
+   * Passed through to `next/link`: transition types added to this
+   * navigation, which `<ViewTransition>` boundaries use to pick an
+   * animation (see `design-system/motion/viewTransitionStyles`).
+   */
+  transitionTypes?: string[];
 }
 
 /** Styled `next/link` — use for every in-app or external navigational link. */
-export function KokyuLink({ href, prefetch, ...props }: KokyuLinkProps) {
-  return <MuiLink component={NextLink} href={href} prefetch={prefetch} {...props} />;
+export function KokyuLink({ href, prefetch, transitionTypes, ...props }: KokyuLinkProps) {
+  return (
+    <MuiLink
+      component={NextLink}
+      href={href}
+      prefetch={prefetch}
+      transitionTypes={transitionTypes}
+      {...props}
+    />
+  );
 }
