@@ -60,6 +60,18 @@ describe('TrainingCalendarPage', () => {
     expect(await screen.findByRole('menuitem', { name: 'Reagendar' })).toBeInTheDocument();
   });
 
+  it('exposes workout cards as native keyboard-operable buttons with Portuguese labels', async () => {
+    const user = userEvent.setup();
+    render(<TrainingCalendarPage />);
+
+    const cardButton = await screen.findByRole('button', { name: /Pull A — / });
+    expect(cardButton.tagName).toBe('BUTTON');
+    cardButton.focus();
+    await user.keyboard('{Enter}');
+
+    expect(await screen.findByRole('menuitem', { name: 'Reagendar' })).toBeInTheDocument();
+  });
+
   it('displays the dynamic month/year period label in the header', async () => {
     render(<TrainingCalendarPage />);
 

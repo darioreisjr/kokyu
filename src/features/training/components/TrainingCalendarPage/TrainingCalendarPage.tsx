@@ -53,6 +53,15 @@ function getStatusAccentColor(status: TrainingScheduleEntryStatus, theme: Theme)
   }
 }
 
+const STATUS_LABELS_PT: Record<TrainingScheduleEntryStatus, string> = {
+  completed: 'concluído',
+  planned: 'planejado',
+  rescheduled: 'reagendado',
+  missed: 'não realizado',
+  rest: 'descanso',
+  skipped: 'pulado',
+};
+
 function CalendarEventCard({
   entry,
   isDeloadWeek,
@@ -66,31 +75,37 @@ function CalendarEventCard({
 
   return (
     <Box
+      component="button"
+      type="button"
       onClick={onClick}
-      role="button"
-      tabIndex={0}
-      aria-label={`${entry.label} - ${entry.status}`}
+      aria-label={`${entry.label} — ${STATUS_LABELS_PT[entry.status]}`}
       sx={(theme) => {
         const accent = getStatusAccentColor(entry.status, theme);
+        const palette = themePalette(theme).kokyu;
         return {
           display: 'flex',
           flexDirection: 'column',
           gap: 0.25,
           padding: '6px 8px',
           borderRadius: '6px',
-          backgroundColor: themePalette(theme).kokyu.surface.primary,
-          border: `1px solid ${themePalette(theme).kokyu.border.subtle}`,
+          backgroundColor: palette.surface.primary,
+          border: `1px solid ${palette.border.subtle}`,
           borderLeft: `3px solid ${accent}`,
+          font: 'inherit',
           cursor: 'pointer',
           textAlign: 'left',
           width: '100%',
           boxSizing: 'border-box',
           transition: 'all 0.15s ease',
           '&:hover': {
-            backgroundColor: themePalette(theme).kokyu.background.subtle,
-            borderColor: themePalette(theme).kokyu.border.strong,
+            backgroundColor: palette.background.subtle,
+            borderColor: palette.border.strong,
             borderLeft: `3px solid ${accent}`,
             transform: 'translateY(-1px)',
+          },
+          '&:focus-visible': {
+            outline: `2px solid ${palette.border.focus}`,
+            outlineOffset: '2px',
           },
         };
       }}
@@ -163,27 +178,36 @@ function MonthEventPill({
 }) {
   return (
     <Box
+      component="button"
+      type="button"
       onClick={onClick}
-      role="button"
-      tabIndex={0}
-      aria-label={`${entry.label} - ${entry.status}`}
+      aria-label={`${entry.label} — ${STATUS_LABELS_PT[entry.status]}`}
       sx={(theme) => {
         const accent = getStatusAccentColor(entry.status, theme);
+        const palette = themePalette(theme).kokyu;
         return {
           display: 'flex',
           alignItems: 'center',
           gap: 0.5,
           padding: '2px 6px',
           borderRadius: '4px',
-          backgroundColor: themePalette(theme).kokyu.surface.primary,
+          backgroundColor: palette.surface.primary,
+          border: 'none',
           borderLeft: `2.5px solid ${accent}`,
+          font: 'inherit',
+          textAlign: 'left',
+          width: '100%',
           cursor: 'pointer',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
           whiteSpace: 'nowrap',
           boxSizing: 'border-box',
           '&:hover': {
-            backgroundColor: themePalette(theme).kokyu.background.subtle,
+            backgroundColor: palette.background.subtle,
+          },
+          '&:focus-visible': {
+            outline: `2px solid ${palette.border.focus}`,
+            outlineOffset: '1px',
           },
         };
       }}
