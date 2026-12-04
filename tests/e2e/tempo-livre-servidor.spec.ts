@@ -1,4 +1,4 @@
-import { TempoLivrePage } from './pages/app';
+import { aguardarHidratacao, TempoLivrePage } from './pages/app';
 import { expect, test } from './fixtures';
 import { SESSAO_COMPLETA, sufixo } from './support/contas';
 
@@ -35,20 +35,33 @@ test.describe('Tempo Livre: dados iniciais no servidor', () => {
     }
   });
 
-  test('a hidratação usa os mesmos dados do servidor, sem erro', async ({ page, tempoLivre }) => {
+  test('depois da hidratação, sem esperar a busca do navegador: nenhum skeleton e nenhum erro', async ({
+    page,
+    tempoLivre,
+  }) => {
     const erros: string[] = [];
     page.on('pageerror', (erro) => erros.push(erro.message));
     page.on('console', (mensagem) => {
       if (mensagem.type() === 'error') erros.push(mensagem.text());
     });
+    // Segura a revalidação do SWR no navegador: tudo o que aparece até liberar veio do
+    // servidor. Sem a mudança, a grade ficaria em skeleton durante toda a espera.
+    let liberar = () => {};
+    const liberada = new Promise<void>((resolve) => (liberar = resolve));
+    await page.route('**/api/v1/leisure/items', async (rota) => {
+      await liberada;
+      await rota.continue();
+    });
 
     await page.goto('/app/tempo-livre/biblioteca');
-    await expect(tempoLivre.bibliotecaTitulo()).toBeVisible();
-    await expect(page.locator(SKELETON)).toHaveCount(0);
-    // Uma troca de aba depois da hidratação continua servindo a lista do cache.
+    await aguardarHidratacao(tempoLivre.abaParaDepois());
+    // Contagem sem nova tentativa: vale para este instante, com a busca ainda presa.
+    expect(await page.locator(SKELETON).count()).toBe(0);
     await tempoLivre.abaParaDepois().click();
     await expect(page).toHaveURL(/\/para-depois$/);
-    await expect(page.locator(SKELETON)).toHaveCount(0);
+    expect(await page.locator(SKELETON).count()).toBe(0);
+
+    liberar();
     expect(erros.filter((texto) => /hydrat|did not match/i.test(texto))).toEqual([]);
   });
 });

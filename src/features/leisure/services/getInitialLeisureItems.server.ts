@@ -1,4 +1,4 @@
-import { apiFetchServer } from '@/lib/api/server';
+import { apiFetchServer, getServerAccessToken } from '@/lib/api/server';
 
 import type { LeisureItem } from '../types/leisureItem.types';
 
@@ -20,6 +20,9 @@ export const INITIAL_LEISURE_ITEMS_TIMEOUT_MS = 1500;
  * `next/headers`: import it directly, never from a Client Component.
  */
 export async function getInitialLeisureItems(): Promise<LeisureItem[] | null> {
+  // Without a session the `/app` layout redirects anyway: skip the call that
+  // would only come back 401. The token read is shared (`React.cache`).
+  if (!(await getServerAccessToken())) return null;
   try {
     return await apiFetchServer<LeisureItem[]>('/leisure/items', {
       signal: AbortSignal.timeout(INITIAL_LEISURE_ITEMS_TIMEOUT_MS),

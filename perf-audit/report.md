@@ -371,7 +371,9 @@ Primeira tela migrada da issue #30 (branch `perf/dados-iniciais-servidor`). Temp
 ### Verificação
 
 - `tests/e2e/tempo-livre-servidor.spec.ts`: com JavaScript desligado, a Biblioteca chega com o item no HTML e sem
-  skeleton; com JavaScript, a hidratação não gera erro e a troca de aba continua sem skeleton.
+  skeleton; com JavaScript e a busca do navegador segurada, a tela hidratada e a troca de aba não mostram
+  skeleton nem erro de hidratação.
+- Sem sessão, a busca no servidor nem chega ao backend (o layout de `/app` redireciona de qualquer jeito).
 - Orçamento de bundle: mediana 422,9 KB / 439, rota mais pesada 499,7 KB / 529 (sem recalibrar).
 - **Pendente:** medir o LCP em produção depois do deploy (critério da #30: LCP mobile ≤ 2,5 s e CLS 0), com o
   procedimento da seção 8.
