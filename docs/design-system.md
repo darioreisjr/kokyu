@@ -141,6 +141,17 @@ em loop por decoração: a única animação contínua do app é a respiração 
 enquanto um timer está rodando. Animações respeitam `prefers-reduced-motion` globalmente
 (`app/globals.css`) e a preferência "Reduzir movimento" (`useEffectiveReducedMotion`).
 
+Transições entre rotas usam o `<ViewTransition>` do React (View Transitions do Next 16), não o
+framer-motion. Ele é reexportado por `design-system/motion/ViewTransition.tsx`, que só renderiza os
+filhos quando o React em uso não tem o componente (Vitest e Storybook). As classes
+(`viewTransitionClass`: `slideFromEnd`, `slideFromStart`, `drift`, `fade`) e os keyframes ficam em
+`design-system/motion/viewTransitions.tsx`, montados com `duration`/`easing` dos tokens; renderize
+`<ViewTransitionStyles />` uma vez na árvore que usa as transições. Cada link marca a navegação com
+`transitionTypes` (o `KokyuLink` repassa ao `next/link`), e a feature traduz cada tipo numa classe
+nos props `enter`/`exit`. Navegações sem tipo (voltar do navegador) não animam. Com movimento
+reduzido, use `fade`. Como o navegador anima uma captura da tela antiga, só existe uma tela no DOM
+durante a troca. Exemplo: `features/auth/components/AuthTransition`.
+
 ### Componente
 
 `design-system/tokens/component/` — hoje `button.ts`, `input.ts`, `card.ts`. Existem porque
