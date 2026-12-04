@@ -101,7 +101,7 @@ perfil completo, **O** exige login com perfil incompleto, **F** bloqueada por fl
 | F13 | 404                                                     | médio      | nenhum                        | rota desconhecida, CTA de volta                                                                                                                                 |
 | F14 | Responsivo (overflow horizontal)                        | médio      | logado e deslogado            | todas as rotas acessíveis em 390×844                                                                                                                            |
 | F15 | Flags na navegação client-side                          | alto       | logado                        | home sem atalho para módulo bloqueado, sidebar com módulos bloqueados desabilitados                                                                             |
-| F16 | Treinamento                                             | alto       | logado; flag `treinamento`    | sidebar, biblioteca de exercícios, deep link de novo programa; com a flag desligada, o redirect                                                                 |
+| F16 | Treinamento                                             | alto       | logado; flag `treinamento`    | sidebar, biblioteca de exercícios, deep link de novo programa, home mostra o treino planejado (sem reload: dados em memória); com a flag desligada, o redirect  |
 
 Fluxos críticos (F01–F06) rodam em desktop 1440×900 e mobile 390×844.
 

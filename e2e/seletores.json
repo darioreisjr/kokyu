@@ -751,6 +751,15 @@
       "role": "button",
       "name": "Planejar treino"
     },
+    "home.card_treinamento_titulo": {
+      "role": "heading",
+      "name": "Treinamento",
+      "level": 3
+    },
+    "home.abrir_treinamento": {
+      "role": "button",
+      "name": "Abrir Treinamento"
+    },
     "trein.titulo": {
       "role": "heading",
       "name": "Treinamento",

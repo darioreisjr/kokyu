@@ -212,9 +212,35 @@ test.describe('Treinamento: mobile', () => {
 });
 
 test.describe('Treinamento: home', () => {
-  test.fixme('a home mostra os treinos reais do usuário', async () => {
-    // Pendente: Treinamento ainda lê um mock em memória no navegador; o que se
-    // cria some no reload. Quando a feature usar a API real, este teste passa a
-    // conferir que o card "Treinamento" em "Áreas de hoje" mostra o treino planejado.
+  test('a home mostra o treino planejado para hoje e leva de volta ao Treinamento', async ({
+    page,
+    shell,
+    home,
+    treinamento,
+  }) => {
+    const rotina = `Home PW ${Date.now()}`;
+    await page.goto('/app/treinamento');
+    await expect(treinamento.titulo()).toBeVisible();
+    await treinamento.criarRotina(rotina, ['Supino reto']);
+    await treinamento.planejarRotina(rotina);
+
+    // Volta para a home pela barra lateral, sem recarregar: sem API de treino no backend,
+    // o mock vive na memória do navegador e um reload apagaria a rotina planejada.
+    await shell.linkRespiracao().click();
+    await expect(home.titulo()).toBeVisible({ timeout: 15_000 });
+    const cartao = home.cartaoTreinamento();
+    await expect(cartao.getByText(rotina, { exact: true })).toBeVisible();
+    // "Hoje • Planejado", com o horário no meio quando o treino tem um.
+    await expect(cartao.getByText(/^Hoje( • \d{2}:\d{2})? • Planejado$/)).toBeVisible();
+
+    await home.abrirTreinamento().click();
+    await expect(page).toHaveURL(/\/app\/treinamento$/, { timeout: 15_000 });
+    await expect(treinamento.titulo()).toBeVisible();
+  });
+
+  test.fixme('o treino planejado continua na home depois de recarregar', async () => {
+    // Pendente: sem API de treino no backend (kokyu-sam), Treinamento lê um mock em
+    // memória no navegador e o que se cria some no reload. Quando a API existir, este
+    // teste repete o de cima com um reload antes de conferir o card.
   });
 });
