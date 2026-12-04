@@ -8,6 +8,11 @@ import { LOGOUT_USER, loginAs, SIGNED_OUT } from './fixtures/auth';
 test.use(SIGNED_OUT);
 
 test.describe('Logout', () => {
+  // Both tests share LOGOUT_USER, and signing out ends every session of the
+  // user: run in parallel (`fullyParallel: true`), one test's logout kills
+  // the session the other has just opened, and it lands back on /login.
+  test.describe.configure({ mode: 'serial' });
+
   test('logs out from the desktop sidebar', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await loginAs(page, LOGOUT_USER);
