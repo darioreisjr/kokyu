@@ -50,6 +50,14 @@ export class HomePage {
   readonly vazioGuardar = () => el(this.page, 'home.vazio_guardar');
   readonly vazioCriarMissao = () => el(this.page, 'home.vazio_criar_missao');
   readonly vazioPlanejarTreino = () => el(this.page, 'home.vazio_planejar_treino');
+  /** The Treinamento card of "Áreas de hoje": the smallest element holding its title and its button. */
+  readonly cartaoTreinamento = () =>
+    this.page
+      .locator('div')
+      .filter({ has: el(this.page, 'home.card_treinamento_titulo') })
+      .filter({ has: el(this.page, 'home.abrir_treinamento') })
+      .last();
+  readonly abrirTreinamento = () => el(this.page, 'home.abrir_treinamento');
   readonly secaoEmFoco = () => el(this.page, 'home.secao_em_foco');
   readonly fecharDialogo = () => el(this.page, 'home.fechar_dialog');
   readonly abrirTempoLivre = () => el(this.page, 'home.abrir_tempo_livre');
