@@ -14,6 +14,7 @@ import { KokyuLink } from '@/design-system/components';
 
 import { authText } from '../../constants/authText';
 import { useForgotPasswordProgress } from '../ForgotPasswordProgress/ForgotPasswordProgress';
+import { authTransitionType } from '../../constants/authTransitionTypes';
 
 const text = authText.forgotPassword;
 
@@ -24,7 +25,7 @@ export function ForgotPasswordFooter() {
 
   return (
     <Stack direction="row" sx={{ justifyContent: 'center' }}>
-      <KokyuLink href="/login" variant="body2">
+      <KokyuLink href="/login" transitionTypes={[authTransitionType.micro]} variant="body2">
         {text.backToLogin}
       </KokyuLink>
     </Stack>

@@ -10,6 +10,7 @@ import { KokyuLink } from '@/design-system/components';
 import { themePalette } from '@/design-system/theme/useThemePalette';
 
 import { authText } from '../../constants/authText';
+import { authTransitionType } from '../../constants/authTransitionTypes';
 
 const text = authText.login;
 
@@ -22,7 +23,11 @@ export function LoginFooter() {
       >
         {text.noAccount}
       </Typography>
-      <KokyuLink href="/create-account" variant="body2">
+      <KokyuLink
+        href="/create-account"
+        transitionTypes={[authTransitionType.toSignUp]}
+        variant="body2"
+      >
         {text.createAccount}
       </KokyuLink>
     </Stack>
