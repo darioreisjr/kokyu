@@ -452,4 +452,22 @@ Correção (branch `perf/colecoes-servidor`):
 - `tests/e2e/tempo-livre-servidor.spec.ts`: sem JavaScript, "Minhas listas" já está no HTML; com as buscas do
   navegador seguradas, o bloco já aparece depois da hidratação.
 
-**Pendente:** confirmar o CLS 0 da Biblioteca em produção depois do próximo release.
+### Confirmação em produção
+
+Medido depois do release da correção (`main` em `45edb41`), com o mesmo procedimento; dados em
+`lighthouse-prod-biblioteca-pos.json`.
+
+| Execução | CLS   | LCP    | LCP observado | Resposta do HTML |
+| -------- | ----- | ------ | ------------- | ---------------- |
+| 1ª       | 0,038 | 1,71 s | 5,30 s        | 5,1 s            |
+| 2ª       | 0,000 | 3,16 s | 1,18 s        | normal           |
+| 3ª       | 0,000 | 2,27 s | 0,94 s        | normal           |
+
+Mediana: nota 90, LCP 2,27 s, TBT 180 ms, **CLS 0**, TTI 4,27 s. Antes da correção, o CLS era 0,030 nas três
+execuções.
+
+A 1ª execução foi o primeiro acesso depois do deploy: o HTML levou 5,1 s, a busca inicial no servidor passou do
+timeout de 1,5 s e a tela caiu na busca pelo navegador, com o deslocamento de volta (o caso previsto acima). Com o
+servidor aquecido, CLS 0.
+
+Critério da #30 atendido: LCP observado ≤ 2,5 s em todas as rotas e CLS 0 na Biblioteca.
