@@ -29,7 +29,7 @@ export const SIGNED_OUT = { storageState: { cookies: [], origins: [] } };
  */
 export const COMPLETE_PROFILE_USER = {
   email: process.env.E2E_COMPLETE_USER_EMAIL ?? 'usuario@example.com',
-  password: process.env.E2E_COMPLETE_USER_PASSWORD ?? 'super-secreta',
+  password: process.env.E2E_COMPLETE_USER_PASSWORD ?? 'Aa1!E2eSuite2026',
 };
 
 /**
@@ -40,7 +40,7 @@ export const COMPLETE_PROFILE_USER = {
  */
 export const LOGOUT_USER = {
   email: process.env.E2E_LOGOUT_USER_EMAIL ?? 'logout-e2e@example.com',
-  password: process.env.E2E_LOGOUT_USER_PASSWORD ?? 'super-secreta',
+  password: process.env.E2E_LOGOUT_USER_PASSWORD ?? 'Aa1!E2eSuite2026',
 };
 
 /** Logs in via the real login form and waits for the post-login redirect to resolve. */
