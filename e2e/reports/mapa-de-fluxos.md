@@ -78,24 +78,26 @@ perfil completo, **O** exige login com perfil incompleto, **F** bloqueada por fl
 
 ## Fluxos
 
-| #   | Fluxo                                                   | Prioridade | Pré-condições                 | O que cobre                                                                                                  |
-| --- | ------------------------------------------------------- | ---------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| F01 | Proteção de rotas e redirects                           | crítico    | deslogado e logado            | regras 1, 2, 3, 6; deep link protegido                                                                       |
-| F02 | Login                                                   | crítico    | usuário completo              | caminho feliz, vazio, e-mail inválido, senha errada, mostrar senha, persistência após reload, voltar/avançar |
-| F03 | Cadastro + confirmação por e-mail + onboarding          | crítico    | Mailpit acessível             | validações (vazio, <18 anos, senha fraca), cadastro, link do e-mail, `/perfil/completar`, chegada em `/app`  |
-| F04 | Gate de perfil incompleto                               | crítico    | usuário com perfil incompleto | deep link `/app/tempo-livre` → `/perfil/completar?returnTo=…` → volta à rota pedida                          |
-| F05 | Logout                                                  | crítico    | usuário dedicado              | sair, sessão destruída, `/app` volta a exigir login, botão voltar não reabre a área logada                   |
-| F06 | Recuperação de senha                                    | crítico    | Mailpit                       | validações, envio, e-mail recebido, link, `/reset-password`, nova senha, login com ela                       |
-| F07 | Respiração (home)                                       | alto       | logado                        | renderização, seções, personalização                                                                         |
-| F08 | Perfil                                                  | alto       | logado                        | carregar, editar nome, validar idade, persistência após reload, descartar, avatar                            |
-| F09 | Tempo Livre — captura e organização                     | alto       | logado                        | captura rápida, Para depois, organizar, Biblioteca, detalhe do item, item inexistente                        |
-| F10 | Tempo Livre — Notas (CRUD)                              | alto       | logado                        | criar, validar vazio, editar, persistir, arquivar                                                            |
-| F11 | Tempo Livre — Planejamento, Hobbies, Lugares, Histórico | médio      | logado                        | criação e listagem em cada sub-rota                                                                          |
-| F12 | Navegação do app shell                                  | médio      | logado                        | sidebar desktop, drawer mobile, item ativo, módulos bloqueados                                               |
-| F13 | 404                                                     | médio      | nenhum                        | rota desconhecida, CTA de volta                                                                              |
-| F14 | Responsivo (overflow horizontal)                        | médio      | logado e deslogado            | todas as rotas acessíveis em 390×844                                                                         |
+| #   | Fluxo                                                   | Prioridade | Pré-condições                 | O que cobre                                                                                                                                                     |
+| --- | ------------------------------------------------------- | ---------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F01 | Proteção de rotas e redirects                           | crítico    | deslogado e logado            | regras 1, 2, 3, 6; deep link protegido                                                                                                                          |
+| F02 | Login                                                   | crítico    | usuário completo              | caminho feliz, vazio, e-mail inválido, senha errada, mostrar senha, persistência após reload, voltar/avançar                                                    |
+| F03 | Cadastro + confirmação por e-mail + onboarding          | crítico    | Mailpit acessível             | validações (vazio, <18 anos, senha fraca), cadastro, link do e-mail, `/perfil/completar`, chegada em `/app`                                                     |
+| F04 | Gate de perfil incompleto                               | crítico    | usuário com perfil incompleto | deep link `/app/tempo-livre` → `/perfil/completar?returnTo=…` → volta à rota pedida                                                                             |
+| F05 | Logout                                                  | crítico    | usuário dedicado              | sair, sessão destruída, `/app` volta a exigir login, botão voltar não reabre a área logada                                                                      |
+| F06 | Recuperação de senha                                    | crítico    | Mailpit                       | validações, envio, e-mail recebido, link, `/reset-password`, nova senha, login com ela                                                                          |
+| F07 | Respiração (home)                                       | alto       | logado                        | renderização, seções, personalização                                                                                                                            |
+| F08 | Perfil                                                  | alto       | logado                        | carregar, editar nome, validar idade, persistência após reload, descartar, avatar (recortar, cancelar, salvar e remover com persistência; também no onboarding) |
+| F09 | Tempo Livre — captura e organização                     | alto       | logado                        | captura rápida, Para depois, organizar, Biblioteca, detalhe do item, edição do item (status, duração, tags), item inexistente                                   |
+| F10 | Tempo Livre — Notas (CRUD)                              | alto       | logado                        | criar, validar vazio, editar, persistir, arquivar                                                                                                               |
+| F11 | Tempo Livre — Planejamento, Hobbies, Lugares, Histórico | médio      | logado                        | criação e listagem em cada sub-rota; edição e arquivamento de plano; "O que cabe agora?" com filtros; nota e Histórico                                          |
+| F12 | Navegação do app shell                                  | médio      | logado                        | sidebar desktop, drawer mobile, item ativo, módulos bloqueados                                                                                                  |
+| F13 | 404                                                     | médio      | nenhum                        | rota desconhecida, CTA de volta                                                                                                                                 |
+| F14 | Responsivo (overflow horizontal)                        | médio      | logado e deslogado            | todas as rotas acessíveis em 390×844                                                                                                                            |
 
 Fluxos críticos (F01–F06) rodam em desktop 1440×900 e mobile 390×844.
+
+Na suíte `tests/e2e`, F08 (avatar) e F09/F11 (edição e sugestões, #42) ficam em `perfil-avatar.spec.ts` e `tempo-livre.spec.ts`; o avatar roda também no mobile.
 
 ### Fora do alcance
 
