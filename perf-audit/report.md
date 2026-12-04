@@ -336,3 +336,42 @@ nas duas rodadas; a diferença está dentro da variação entre execuções. Dad
 Nenhum item pendente. Fica como observação para o futuro: o LCP das rotas `/app` continua dominado pelo JS do
 cliente e pelos dados buscados no navegador; o próximo passo natural, quando os mocks virarem API real, é levar a
 busca inicial de dados para o servidor.
+
+## 9. Dados iniciais no servidor: Tempo Livre (#30)
+
+Primeira tela migrada da issue #30 (branch `perf/dados-iniciais-servidor`). Tempo Livre é a única feature de
+`/app` que já lê a API real; as demais continuam com mocks em memória e seguem bloqueadas.
+
+### O que mudou
+
+- `app/app/tempo-livre/layout.tsx` busca `GET /leisure/items` no servidor
+  (`getInitialLeisureItems.server.ts`, via `apiFetchServer`) e entrega a lista ao SWR como `fallback`
+  (`LeisureInitialData`). Para depois, Biblioteca, Lugares e Hobbies pintam os itens no HTML, sem skeleton; o
+  SWR revalida depois da hidratação, como antes.
+- **Chave e versão:** o `fallback` usa a mesma chave de `useLeisureSWR(leisureKeys.items)` com a versão inicial
+  (`INITIAL_LEISURE_DATA_VERSION`, em `constants/leisureSwrKeys.ts`). Depois de qualquer escrita a versão muda e
+  o dado do servidor não aparece mais.
+- **Falha não quebra a página:** sem sessão, erro do backend ou mais de 1,5 s
+  (`INITIAL_LEISURE_ITEMS_TIMEOUT_MS`), a lista vem `null` e as telas voltam a buscar no navegador.
+- **Sem waterfall:** o layout de Tempo Livre renderiza em paralelo com o de `/app` (`/me` + flags). O token da
+  sessão (`getServerAccessToken`) fica em `React.cache`, então os dois leem o cookie uma vez por requisição.
+- **`await` com timeout, sem `<Suspense>`:** todas as telas abaixo do layout precisam da lista no primeiro paint.
+  Com streaming, o HTML chegaria com o skeleton do mesmo jeito.
+
+### Limites
+
+- **Hoje** (`/app/tempo-livre`) também usa o plano do dia (`planForDate`), cuja chave depende da data no fuso do
+  navegador. Buscá-lo no servidor arriscaria divergência na hidratação perto da meia-noite, então ele continua no
+  cliente: Hoje mostra o skeleton até o plano chegar, mas a lista de itens já está em cache.
+- **Navegação client-side:** entrar em Tempo Livre vindo de outra seção espera a lista no servidor (até 1,5 s)
+  antes de trocar a tela, em vez de trocar na hora e mostrar o skeleton.
+- **Perfil:** já resolvido antes desta mudança. O formulário recebe o usuário do `/me` que o layout de `/app` já
+  buscou.
+
+### Verificação
+
+- `tests/e2e/tempo-livre-servidor.spec.ts`: com JavaScript desligado, a Biblioteca chega com o item no HTML e sem
+  skeleton; com JavaScript, a hidratação não gera erro e a troca de aba continua sem skeleton.
+- Orçamento de bundle: mediana 422,9 KB / 439, rota mais pesada 499,7 KB / 529 (sem recalibrar).
+- **Pendente:** medir o LCP em produção depois do deploy (critério da #30: LCP mobile ≤ 2,5 s e CLS 0), com o
+  procedimento da seção 8.
