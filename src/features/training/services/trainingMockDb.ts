@@ -25,10 +25,13 @@ import type {
   WorkoutSession,
 } from '../types';
 
+const isTestEnv = process.env.NODE_ENV === 'test';
+
 /**
  * The in-memory "backend" for Treinamento — mirrors `features/goals/services/goalMockDb.ts` and
  * `features/nutrition/services/nutritionMockDb.ts`: a plain object of arrays, seeded once at
  * module load. Never imported by a component directly — always go through a `*Service` function.
+ * In development/production, user collections start clean (empty) so the app renders true empty states.
  */
 export const trainingDb: {
   exercises: Exercise[];
@@ -46,13 +49,13 @@ export const trainingDb: {
   exercises: [...mockExercises],
   equipment: [...mockEquipment],
   locations: [...mockTrainingLocations],
-  routines: [...mockRoutines],
-  programs: createMockPrograms(),
-  sessions: createMockSessions(),
-  performedSets: createMockPerformedSets(),
-  personalRecords: createMockPersonalRecords(),
-  scheduleEntries: createMockScheduleEntries(),
-  recoveryCheckIns: createMockRecoveryCheckIns(),
+  routines: isTestEnv ? [...mockRoutines] : [],
+  programs: isTestEnv ? createMockPrograms() : [],
+  sessions: isTestEnv ? createMockSessions() : [],
+  performedSets: isTestEnv ? createMockPerformedSets() : [],
+  personalRecords: isTestEnv ? createMockPersonalRecords() : [],
+  scheduleEntries: isTestEnv ? createMockScheduleEntries() : [],
+  recoveryCheckIns: isTestEnv ? createMockRecoveryCheckIns() : [],
   preferences: { ...mockTrainingPreferences },
 };
 
@@ -68,12 +71,12 @@ export function resetTrainingDb(): void {
   trainingDb.exercises = [...mockExercises];
   trainingDb.equipment = [...mockEquipment];
   trainingDb.locations = [...mockTrainingLocations];
-  trainingDb.routines = [...mockRoutines];
-  trainingDb.programs = createMockPrograms();
-  trainingDb.sessions = createMockSessions();
-  trainingDb.performedSets = createMockPerformedSets();
-  trainingDb.personalRecords = createMockPersonalRecords();
-  trainingDb.scheduleEntries = createMockScheduleEntries();
-  trainingDb.recoveryCheckIns = createMockRecoveryCheckIns();
+  trainingDb.routines = isTestEnv ? [...mockRoutines] : [];
+  trainingDb.programs = isTestEnv ? createMockPrograms() : [];
+  trainingDb.sessions = isTestEnv ? createMockSessions() : [];
+  trainingDb.performedSets = isTestEnv ? createMockPerformedSets() : [];
+  trainingDb.personalRecords = isTestEnv ? createMockPersonalRecords() : [];
+  trainingDb.scheduleEntries = isTestEnv ? createMockScheduleEntries() : [];
+  trainingDb.recoveryCheckIns = isTestEnv ? createMockRecoveryCheckIns() : [];
   trainingDb.preferences = { ...mockTrainingPreferences };
 }
