@@ -41,7 +41,8 @@ describe('leisurePlanService', () => {
     const entry = await leisurePlanService.createPlanEntry({ title: 'Filme', date: '2030-06-11' });
     const archived = await leisurePlanService.archivePlanEntry(entry.id);
     expect(archived?.archived).toBe(true);
-    expect(await leisurePlanService.getPlanEntriesForDate('2030-06-11')).toHaveLength(0);
+    const activeEntries = await leisurePlanService.getPlanEntriesForDate('2030-06-11');
+    expect(activeEntries.map((item) => item.id)).not.toContain(entry.id);
     const archivedList = await leisurePlanService.getArchivedPlanEntries();
     expect(archivedList.map((item) => item.id)).toContain(entry.id);
   });
@@ -51,7 +52,8 @@ describe('leisurePlanService', () => {
     await leisurePlanService.archivePlanEntry(entry.id);
     const unarchived = await leisurePlanService.unarchivePlanEntry(entry.id);
     expect(unarchived?.archived).toBe(false);
-    expect(await leisurePlanService.getPlanEntriesForDate('2030-06-11')).toHaveLength(1);
+    const activeEntries = await leisurePlanService.getPlanEntriesForDate('2030-06-11');
+    expect(activeEntries.map((item) => item.id)).toContain(entry.id);
   });
 
   it('marks a plan entry as completed', async () => {

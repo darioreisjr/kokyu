@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 
+import { COMPLETE_PROFILE_USER } from './fixtures/auth';
 import { skipUnlessSectionEnabled } from './fixtures/flags';
 
 // Configurações is behind a navigation feature flag; skipped while it's off.
@@ -81,8 +82,8 @@ test.describe('Settings — Geral', () => {
     await page.getByRole('option', { name: 'Missões' }).click();
 
     await page.goto('/login');
-    await page.getByLabel('E-mail').fill('usuario@example.com');
-    await page.getByLabel('Senha', { exact: true }).fill('super-secreta');
+    await page.getByLabel('E-mail').fill(COMPLETE_PROFILE_USER.email);
+    await page.getByLabel('Senha', { exact: true }).fill(COMPLETE_PROFILE_USER.password);
     await page.getByRole('button', { name: 'Entrar' }).click();
 
     await expect(page).toHaveURL(/\/app\/missoes$/);

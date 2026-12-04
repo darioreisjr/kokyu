@@ -318,7 +318,7 @@ export function plan() {
       timeout: seconds * 1000,
       description: hook.purpose,
     });
-    add('antigravity', { type: 'command', command: `node ${hook.script}`, timeout: seconds });
+    add('antigravity', { type: 'command', command: `node ../${hook.script}`, timeout: seconds });
   }
   if (Object.keys(byTool.claude).length > 0) claudeSettings.hooks = byTool.claude;
   if (Object.keys(byTool.gemini).length > 0) geminiSettings.hooks = byTool.gemini;
