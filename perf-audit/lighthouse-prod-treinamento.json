@@ -1,0 +1,146 @@
+{
+  "/app/treinamento": {
+    "runs": [
+      {
+        "score": 84,
+        "lcp": 3510.3314,
+        "tbt": 284.5,
+        "cls": 0,
+        "tti": 3864.8314,
+        "observedLcp": 2016
+      },
+      {
+        "score": 91,
+        "lcp": 3050.8545,
+        "tbt": 181.9999999999999,
+        "cls": 0,
+        "tti": 3845.8545,
+        "observedLcp": 1304
+      },
+      {
+        "score": 87,
+        "lcp": 3656.3949000000002,
+        "tbt": 179.5,
+        "cls": 0,
+        "tti": 3857.8949000000002,
+        "observedLcp": 1549
+      }
+    ],
+    "median": {
+      "score": 87,
+      "lcp": 3510.3314,
+      "tbt": 181.9999999999999,
+      "cls": 0,
+      "tti": 3857.8949000000002,
+      "observedLcp": 1549
+    }
+  },
+  "/app/treinamento/calendario": {
+    "runs": [
+      {
+        "score": 87,
+        "lcp": 3617.2639,
+        "tbt": 180,
+        "cls": 0,
+        "tti": 4325.7639,
+        "observedLcp": 1049
+      },
+      {
+        "score": 93,
+        "lcp": 1663.4718,
+        "tbt": 293.0000000000002,
+        "cls": 0,
+        "tti": 4309.4718,
+        "observedLcp": 988
+      },
+      {
+        "score": 81,
+        "lcp": 3763.9304,
+        "tbt": 351.0000000000002,
+        "cls": 0,
+        "tti": 4313.930400000001,
+        "observedLcp": 1129
+      }
+    ],
+    "median": {
+      "score": 87,
+      "lcp": 3617.2639,
+      "tbt": 293.0000000000002,
+      "cls": 0,
+      "tti": 4313.930400000001,
+      "observedLcp": 1049
+    }
+  },
+  "/app/treinamento/exercicios": {
+    "runs": [
+      {
+        "score": 87,
+        "lcp": 3622.6937,
+        "tbt": 208.5,
+        "cls": 0,
+        "tti": 3669.4437,
+        "observedLcp": 1051
+      },
+      {
+        "score": 86,
+        "lcp": 2429.7,
+        "tbt": 460,
+        "cls": 0,
+        "tti": 3901.6,
+        "observedLcp": 868
+      },
+      {
+        "score": 88,
+        "lcp": 3170.9692999999997,
+        "tbt": 262,
+        "cls": 0,
+        "tti": 3633.1693,
+        "observedLcp": 810
+      }
+    ],
+    "median": {
+      "score": 87,
+      "lcp": 3170.9692999999997,
+      "tbt": 262,
+      "cls": 0,
+      "tti": 3669.4437,
+      "observedLcp": 868
+    }
+  },
+  "/app/treinamento/treinos/novo": {
+    "runs": [
+      {
+        "score": 80,
+        "lcp": 2329.1581,
+        "tbt": 745.5000000000001,
+        "cls": 0.002447076277784267,
+        "tti": 4613.158100000001,
+        "observedLcp": 877
+      },
+      {
+        "score": 88,
+        "lcp": 3462.3792,
+        "tbt": 218.99999999999977,
+        "cls": 0,
+        "tti": 4082.8792000000003,
+        "observedLcp": 876
+      },
+      {
+        "score": 92,
+        "lcp": 2413.8084,
+        "tbt": 268.4999999999999,
+        "cls": 0,
+        "tti": 4043.8084000000003,
+        "observedLcp": 870
+      }
+    ],
+    "median": {
+      "score": 88,
+      "lcp": 2413.8084,
+      "tbt": 268.4999999999999,
+      "cls": 0,
+      "tti": 4082.8792000000003,
+      "observedLcp": 876
+    }
+  }
+}
