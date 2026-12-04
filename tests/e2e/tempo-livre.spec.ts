@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 
 import { expect, test } from './fixtures';
 import { sufixo } from './support/contas';
+import { escaparRegex } from './support/texto';
 
 // Starts signed in (project storageState = tests/e2e/.auth/completo.json). Fluxos
 // que dependem de a conta estar vazia entram com uma conta nova.
@@ -46,15 +47,26 @@ test.describe('Tempo Livre: O que cabe agora?', () => {
     const fora = `Fora ${s}`;
     const casa = `Casa ${s}`;
     const longo = `Longo ${s}`;
+    const calmo = `Calmo ${s}`;
     await tempoLivre.criarHobby(fora, 18, ['fora-de-casa']);
     await tempoLivre.criarHobby(casa, 20);
+    await tempoLivre.criarHobby(calmo, 15, ['relaxar']);
     await tempoLivre.criarHobby(longo, 50);
+    // Todos os cartões desta conta levam o sufixo; antes de começar algo, são só sugestões.
+    const sugestoes = page.getByRole('link', { name: new RegExp(escaparRegex(s)) });
 
-    // 30 min: cabem os dois curtos, não o de 50.
+    // 30 min: cabem os curtos, não o de 50.
     await tempoLivre.tempo('30 min').click();
     await expect(tempoLivre.tempo('30 min')).toHaveAttribute('aria-pressed', 'true');
     await expect(tempoLivre.cartao(fora)).toBeVisible();
     await expect(tempoLivre.cartao(casa)).toBeVisible();
+    await expect(tempoLivre.cartao(calmo)).toBeVisible();
+    await expect(tempoLivre.cartao(longo)).toBeHidden();
+
+    // 1 hora: o de 50 passa a caber.
+    await tempoLivre.tempo('1 hora').click();
+    await expect(tempoLivre.cartao(longo)).toBeVisible();
+    await tempoLivre.tempo('30 min').click();
     await expect(tempoLivre.cartao(longo)).toBeHidden();
 
     // Em casa: some o que é marcado como fora de casa.
@@ -62,17 +74,22 @@ test.describe('Tempo Livre: O que cabe agora?', () => {
     await expect(tempoLivre.cartao(fora)).toBeHidden();
     await expect(tempoLivre.cartao(casa)).toBeVisible();
 
-    // Humor só reordena: o item que cabe continua aparecendo.
+    // Sem humor, o mais longo que cabe vem primeiro; "Relaxar" sobe o item com a tag
+    // `relaxar` sem esconder os outros.
+    await expect(sugestoes.first()).toHaveAccessibleName(new RegExp(`^${escaparRegex(casa)}\\b`));
     await tempoLivre.humor('Relaxar').click();
+    await expect(sugestoes.first()).toHaveAccessibleName(new RegExp(`^${escaparRegex(calmo)}\\b`));
     await expect(tempoLivre.cartao(casa)).toBeVisible();
 
     await tempoLivre.comecar(casa).click();
     await expect(tempoLivre.toastIniciada()).toBeVisible();
     // Hobby em andamento aparece como "Praticando", na seção "Em andamento" de Hoje.
-    const praticando = page.getByRole('link', { name: new RegExp(`^${casa}.*Praticando$`) });
+    const praticando = page.getByRole('link', {
+      name: new RegExp(`^${escaparRegex(casa)}.*Praticando$`),
+    });
+    // Logo depois de começar, o cartão pode aparecer na sugestão e na seção Em andamento.
     await expect(praticando.first()).toBeVisible();
     await page.reload();
-    await expect(page.getByText('Em andamento', { exact: true })).toBeVisible();
     // Sem tempo escolhido não há sugestões: o único cartão é o da seção Em andamento.
     await expect(praticando).toHaveCount(1);
 
@@ -158,8 +175,10 @@ test.describe('Tempo Livre: edição de item', () => {
     await expect(item.toastAtualizado()).toBeVisible();
 
     await expect(page).toHaveURL(/\/item\/[0-9a-f-]{36}$/);
-    await expect(page.getByText('Filme · Em andamento', { exact: false })).toBeVisible();
+    await expect(item.subtitulo('Filme · Em andamento · 1h35')).toBeVisible();
+    await expect(item.tagsDoDetalhe()).toContainText(tag);
     await page.reload();
+    await expect(item.subtitulo('Filme · Em andamento · 1h35')).toBeVisible();
     await item.editar().click();
     await expect(item.status()).toHaveText('Em andamento');
     await expect(item.duracaoMin()).toHaveValue('95');
@@ -190,8 +209,8 @@ test.describe('Tempo Livre: avaliação e histórico', () => {
 
     await tempoLivre.abaHistorico().click();
     await expect(page).toHaveURL(/\/historico$/);
-    await expect(page.getByText(titulo, { exact: true })).toBeVisible();
+    await expect(tempoLivre.entradaHistoricoComNota5(titulo)).toBeVisible();
     await page.reload();
-    await expect(page.getByText(titulo, { exact: true })).toBeVisible();
+    await expect(tempoLivre.entradaHistoricoComNota5(titulo)).toBeVisible();
   });
 });

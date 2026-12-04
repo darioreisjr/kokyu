@@ -72,7 +72,7 @@ test.describe('Avatar no onboarding', () => {
     await onboarding.nome().fill('Avatar');
     await onboarding.sobrenome().fill('Onboarding');
     await onboarding.username().fill(`pw_av_${sufixo()}`);
-    await expect(page.getByText('Username disponível', { exact: true })).toBeVisible();
+    await expect(onboarding.usernameDisponivel()).toBeVisible();
     await onboarding.dia().click();
     await page.keyboard.type('20061988');
     // O form valida no blur (mode onBlur): o usuário sai do campo de data.

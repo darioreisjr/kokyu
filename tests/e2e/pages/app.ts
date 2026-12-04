@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
 import { el } from '../support/seletores';
+import { escaparRegex } from '../support/texto';
 
 /**
  * Waits until React has hydrated `locator`'s element. The home shortcuts are
@@ -90,6 +91,13 @@ export class TempoLivrePage {
   readonly abaParaDepois = () => el(this.page, 'tl.tab_para_depois');
   readonly abaBiblioteca = () => el(this.page, 'tl.tab_biblioteca');
   readonly abaHistorico = () => el(this.page, 'tl.tab_historico');
+  /** A Histórico entry: the smallest element holding the title and a 5-star rating. */
+  readonly entradaHistoricoComNota5 = (titulo: string) =>
+    this.page
+      .locator('*')
+      .filter({ has: this.page.getByText(titulo, { exact: true }) })
+      .filter({ has: el(this.page, 'hist.nota_5') })
+      .last();
 
   // Para depois
   readonly paraDepoisTitulo = () => el(this.page, 'pd.titulo');
@@ -135,7 +143,7 @@ export class TempoLivrePage {
   readonly nadaCabe = () => el(this.page, 'cabe.nada');
   /** A suggestion or in-progress card: a link whose accessible name starts with the title. */
   readonly cartao = (titulo: string) =>
-    this.page.getByRole('link', { name: new RegExp(`^${titulo}\\b`) });
+    this.page.getByRole('link', { name: new RegExp(`^${escaparRegex(titulo)}\\b`) });
 
   /** "Começar" next to the suggestion card of `titulo`. */
   comecar(titulo: string): Locator {
@@ -244,17 +252,25 @@ export class ItemPage {
   readonly dialogoRegistrar = () => el(this.page, 'item.dialog_registrar');
   readonly registrar = () => el(this.dialogoRegistrar(), 'item.registrar');
   readonly toastConcluido = () => el(this.page, 'item.toast_concluido');
+  readonly tagsDoDetalhe = () => el(this.page, 'item.detalhe_tags');
+  /** Detail subtitle: "<tipo> · <status>[ · <duração>]". */
+  readonly subtitulo = (texto: string) => this.page.getByText(texto, { exact: true });
 
   async escolher(campo: Locator, opcao: string): Promise<void> {
     await campo.click();
     await this.page.getByRole('option', { name: opcao, exact: true }).click();
   }
 
-  /** MUI Rating draws the star over a visually hidden radio, so the click goes to the input. */
+  /**
+   * MUI Rating draws each star as a `<label for>` next to a visually hidden radio. A
+   * forced click on the radio lands on the first star, so the click goes to the label.
+   */
   async avaliar(estrelas: number): Promise<void> {
-    await this.dialogoRegistrar()
-      .getByRole('radio', { name: `${estrelas} de 5 estrelas` })
-      .click({ force: true });
+    const dialogo = this.dialogoRegistrar();
+    const estrela = dialogo.getByRole('radio', { name: `${estrelas} de 5 estrelas` });
+    const id = await estrela.getAttribute('id');
+    await dialogo.locator(`label[for="${id}"]`).click();
+    await expect(estrela).toBeChecked();
   }
 }
 

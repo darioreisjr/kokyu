@@ -673,6 +673,13 @@
       "text": "Item concluído.",
       "exact": true
     },
+    "item.detalhe_tags": {
+      "label": "Tags"
+    },
+    "hist.nota_5": {
+      "role": "img",
+      "name": "5 de 5 estrelas"
+    },
     "plan.form_editar": {
       "role": "heading",
       "name": "Editar planejamento"
